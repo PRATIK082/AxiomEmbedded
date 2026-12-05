@@ -6,5 +6,6 @@
     "avoid unsafe implicit conversions",
     "define ownership/lifetime",
     "minimize undefined behavior risk"
-  ]
+  ],
+  "applies_to": ["**/*.c", "**/*.h"]
 }

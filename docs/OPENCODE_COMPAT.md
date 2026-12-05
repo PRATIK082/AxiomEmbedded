@@ -205,3 +205,11 @@ launcher work in this phase confirms them against a pinned OpenCode.
   breaking changes, and bump the "tested version" line above.
 - On any OpenCode major (v2+): full re-survey, new compat section,
   no silent carry-over of v1 assumptions.
+
+## Local version update (2026-12-05)
+
+- Local OpenCode is now **2.4.5**, outside the surveyed **2.1.0-2.1.4**
+  line. `axiom doctor` reports this as a warning and the launcher fails
+  closed unless `AXIOM_ALLOW_UNTESTED_OPENCODE=1` is set.
+- Do not widen the supported range until the v2 docs tree and changelog
+  are re-surveyed for the 2.2-2.4 line.

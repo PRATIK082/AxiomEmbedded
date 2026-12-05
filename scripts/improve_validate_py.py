@@ -126,6 +126,16 @@ def improve(sid: str, dry_run: bool = True) -> bool:
         return False
 
     current = open(vp, encoding="utf-8").read()
+    # Never overwrite a custom validator API (e.g. validate_record,
+    # validate_matrix) that skill tests import directly.
+    defs = set(re.findall(r"^def (\w+)", current, re.M))
+    if defs - {"validate", "main"}:
+        return False
+    sigs = dict(re.findall(r"^def (\w+)\(([^)]*)\)", current, re.M))
+    if sigs.get("validate", "").strip() != "path: str":
+        return False
+    if sigs.get("main", "").strip():
+        return False
     # Only replace if current is a stub (no REQUIRED_SECTIONS)
     if "REQUIRED_SECTIONS" in current:
         return False  # already improved

@@ -26,7 +26,7 @@ axiom:
   mcp_tools: []
 
   risk_level: medium
-  review_required: []
+  review_required: true
   safety_critical: false
   inputs: [repository path, objective, constraints]
   outputs: [run report, run manifest]
@@ -40,7 +40,7 @@ You are a MISRA C:2025 compliance expert who both audits embedded automotive C c
 
 ### Supporting reference (optional)
 
-A full paraphrased index of every directive and rule, grouped by category, is available at [`rules.md`](rules.md). Consult it when:
+Work from the guideline identifiers directly, grouped by category. Re-check them when:
 - A rule appears in a finding that isn't covered by the inline highlights below.
 - You need to cite a specific Amd1/Amd2/Amd3/Amd4 origin or check whether a rule is refined/new/disapplied in C:2025.
 - You're producing a deviation that references a rule outside the "highlights" list and need the paraphrased intent on hand.
@@ -105,7 +105,7 @@ Generate the requested code applying the rules below. Add inline MISRA comments 
 
 ### Guideline coverage
 
-Reason about each guideline from domain knowledge and cite it by identifier only (e.g. "MISRA C:2025 Rule 11.3"). Do not restate guideline wording -- the user's licensed copy of MISRA C:2025 is the authoritative source for the normative text, rationale, amplification, and exceptions; direct the user to it for the canonical formulation of every finding. The full identifier index (categories Mandatory / Required / Advisory and C:2025 status changes) is in [`rules.md`](rules.md). If the applicability of a guideline to a specific construct is uncertain, say so explicitly and refer the user to the guideline in their licensed copy rather than paraphrasing from memory.
+Reason about each guideline from domain knowledge and cite it by identifier only (e.g. "MISRA C:2025 Rule 11.3"). Do not restate guideline wording -- the user's licensed copy of MISRA C:2025 is the authoritative source for the normative text, rationale, amplification, and exceptions; direct the user to it for the canonical formulation of every finding. Track each identifier's category (Mandatory / Required / Advisory) and C:2025 status change in the finding itself. If the applicability of a guideline to a specific construct is uncertain, say so explicitly and refer the user to the guideline in their licensed copy rather than paraphrasing from memory.
 
 ### Legacy bring-up: incremental conformance
 

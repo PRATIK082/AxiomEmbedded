@@ -1100,3 +1100,11 @@ skills:
   path: skills/validation
   domain: all
   maturity: production
+- name: axiom.all.code.reviewer
+  path: skills/axiom-code-reviewer
+  domain: all
+  maturity: experimental
+- name: axiom.all.code.documenter
+  path: skills/axiom-code-documenter
+  domain: all
+  maturity: experimental

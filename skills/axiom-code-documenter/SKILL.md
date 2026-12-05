@@ -24,7 +24,9 @@ axiom:
   risk_class: medium
   lifecycle_phases: [discover, plan, implement, verify, evidence]
   standard_ids: []
+  standards: []
   artifact_types: [report, manifest]
+  mcp_tools: []
   related_skills: []
 ---
 
