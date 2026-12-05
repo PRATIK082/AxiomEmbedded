@@ -9,8 +9,8 @@ Every item below is verified against the actual tree; no assumption-only claims.
 - [x] `python -m pytest -q` -- 263 passed
 - [x] `python -m axiom_cli doctor` -- PASS (repo PASS, tests SKIPPED ok)
 - [x] `python -m axiom_cli repo validate` -- PASS
-- [x] `python scripts/skill_pipeline.py --check` -- OK (275 skills)
-- [x] `python scripts/audit_client_compat.py` -- 275/275
+- [x] `python scripts/skill_pipeline.py --check` -- OK (277 skills)
+- [x] `python scripts/audit_client_compat.py` -- 277/277
 - [x] Version parity: pyproject / package.json / VERSION / configs/project.yaml all 0.2.0
 - [ ] `python -m twine check dist/*` -- not yet run (user-handled publish)
 - [ ] Tag `v1.3.0` push (user-handled)
@@ -20,9 +20,9 @@ Every item below is verified against the actual tree; no assumption-only claims.
 
 ## 1. Documentation accuracy (DONE in this pass)
 
-- [x] README skill counts updated (275 / 213 axiom-* / 62 legacy)
-- [x] README MCP tool count updated (38)
-- [x] BUILD_MANIFEST.json reconciled (275 skills, 30 agents, 0.2.0)
+- [x] README skill counts updated (277 / 215 axiom-* / 62 legacy)
+- [x] README MCP tool count updated (39)
+- [x] BUILD_MANIFEST.json reconciled (277 skills, 35 agents, 0.2.0)
 - [x] CHANGELOG.md entry added for 0.2.0 work
 - [ ] docs/current-state-assessment.md still references 2026-10 state -- update or archive
 - [ ] docs/AUDIT.md (2026-10-09) is stale -- mark superseded by this doc
@@ -46,16 +46,16 @@ Every item below is verified against the actual tree; no assumption-only claims.
 - [ ] Cloud/data/ML/web/mobile/observability domains -- partial coverage only
 - [ ] Aerospace deepening -- only 1 aerospace skill (aerospace-defense-safety-review) is thin
 - [ ] Cross-domain deepening -- only 1 (platform-architecture-review)
-- [ ] `axiom doctor` OpenCode version re-verify (2.3.2 newer than surveyed 2.1.4) -- warning only
+- [ ] `axiom doctor` OpenCode version re-verify (2.4.5 newer than surveyed 2.1.4) -- warning only
 
 ## 4. Skill content gaps (from master-production-plan sec.3)
 
-- [ ] tests/: only 2 skills have non-empty tests/ with real content (exemplars); 273 skills have stub evals only
-- [ ] scripts/: only ~13 skills have real validate.py; 262 are stubs
+- [ ] tests/: 8 skills have per-skill tests; the pipeline does not run them yet
+- [ ] scripts/: 7 skills have custom validate.py APIs; the rest use generated generic checks
 - [ ] references/: ~91 skills missing references
 - [ ] templates/: ~144 skills missing templates
 - [ ] contract fields: 64 legacy skills lack required_tools/inputs/outputs/artifact_types
-- [ ] maturity: 69 production, 4 beta, 202 experimental -- most should be promoted as content deepens
+- [ ] maturity: 69 production, 4 beta, 204 experimental -- most should be promoted as content deepens
 - [ ] Description quality lint not enforced for legacy skills
 - [ ] Progressive disclosure (body <= 500 lines) not enforced
 - [ ] Safety gating: review_required not required for safety_critical skills
@@ -97,7 +97,7 @@ Every item below is verified against the actual tree; no assumption-only claims.
 
 ## 9. External adoption / discoverability
 
-- [ ] MCP server registry submission (axiom_mcp/server.py, 38 tools) -- user-handled
+- [ ] MCP server registry submission (axiom_mcp/server.py, 39 tools) -- user-handled
 - [ ] PyPI publish -- user-handled
 - [ ] npm publish -- user-handled
 - [ ] GitHub Release on tag -- needs release.yml workflow

@@ -35,7 +35,7 @@
 ## 0.2 Distribution (done)
 
 - Installable wheel (pipx install ., axiom entry point) -- done.
-- axiom_mcp/ stdio server with typed tools (38 tools) -- done.
+- axiom_mcp/ stdio server with typed tools (39 tools) -- done.
 - skills/agents as single source of truth + generated client files + CI check -- done.
 - axiom install --client for 10 clients -- done.
 - OpenCode runtime layer (launcher, slash commands, policy plugin, subagents) -- done.

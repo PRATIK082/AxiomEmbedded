@@ -10,3 +10,8 @@ rules:
   - id: regression-test-required-on-fix
     severity: configurable
     automated: true
+applies_to:
+- "tests/**"
+- "**/test_*.py"
+- "**/*_test.c"
+- "**/*_test.cpp"

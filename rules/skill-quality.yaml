@@ -28,5 +28,7 @@ rules:
   - id: skill-safety-gating
     severity: blocking
     automated: true
-    description: safety_critical: true requires review_required: true and an impact assessment before apply
-PY
+    description: "safety_critical: true requires review_required: true and an impact assessment before apply"
+applies_to:
+- "skills/**/SKILL.md"
+- "skills/**/manifest.yaml"

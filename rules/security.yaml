@@ -13,3 +13,5 @@ rules:
   - id: input-boundary-validation
     severity: configurable
     automated: true
+applies_to:
+- "**/*"

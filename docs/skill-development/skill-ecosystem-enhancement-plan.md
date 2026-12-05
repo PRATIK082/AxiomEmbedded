@@ -4,7 +4,7 @@
 **Approach:** Phased, approval-gated, multi-agent (researcher → gap-finder → planner → implementer → validator).
 
 ## Phase 0 — Discovery (done)
-Inventory complete (200 skills, 30 agents, 10 workflows, 10 profiles, 13 rules, registries, evaluation).
+Inventory complete (277 skills, 35 agents, 13 workflows, 9 profiles, 13 rules, registries, evaluation).
 
 ## Phase 1 — Research (done)
 External skill ecosystems + AI-agent skill design/automation research captured in subagent reports.
@@ -62,7 +62,7 @@ Adopt from external ecosystems (original content, Apache-2.0), each with SKILL.m
 - axiom-skill-seekers (doc→SKILL conversion)
 
 ### Batch F2: Enhancement backfill (P2)
-- Backfill contract fields across all 200 skills (automated where missing, defaults by domain).
+- Backfill contract fields across all 277 skills (automated where missing, defaults by domain).
 - Convert checklists to YAML gate schema + add scripts/validate.py scaffold to production skills.
 - Add eval harness (packages/eval) + require >=3 evals for production.
 - Extend run manifest schema + autonomy KPI metrics.
@@ -93,7 +93,7 @@ As above; no merge without green gates. No remote push without approval.
 Final report; human approval for merge/push.
 
 ## Risks
-- Scope creep: 200 skills; backfill must be automated and incremental.
+- Scope creep: 277 skills; backfill must be automated and incremental.
 - Generated-file drift: always use pipeline apply, never hand-edit generated.
 - Safety: never bypass gates.
 - License: all new content original Apache-2.0; provenance recorded.

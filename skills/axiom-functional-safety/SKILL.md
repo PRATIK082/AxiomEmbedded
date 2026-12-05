@@ -182,7 +182,7 @@ You are a functional safety engineer with hands-on experience applying ISO 26262
 
 ### Supporting reference (optional)
 
-A standalone reference with the full S/E/C class definitions, the decrement-rule derivation of the ISO 26262-3:2018 Table 4 ASIL mapping, decomposition pair rules per Part 9, and the FTTI / FDTI / FRTI / EOTI timing model is available at [`asil-table.md`](asil-table.md). Consult it when:
+Derive the S/E/C class definitions, the ISO 26262-3:2018 Table 4 ASIL mapping, decomposition pair rules per Part 9, and the FTTI / FDTI / FRTI / EOTI timing model from domain knowledge and the project's safety plan. Apply them when:
 - You need to derive the ASIL for an S/E/C combination not covered in the inline summary.
 - You're proposing decomposition and need the allowed parent-ASIL -> child-ASIL pairs.
 - You need to justify FTTI budget allocation between FDTI and FRTI.

@@ -26,7 +26,7 @@ axiom:
   mcp_tools: []
 
   risk_level: medium
-  review_required: []
+  review_required: true
   safety_critical: false
   inputs: [repository path, objective, constraints]
   outputs: [run report, run manifest]

@@ -118,9 +118,6 @@ def validate_all(catalog_path: pathlib.Path | None = None) -> dict:
         axiom = fm.get("axiom", {}) if isinstance(fm.get("axiom"), dict) else {}
         maturity = axiom.get("maturity", "experimental")
         strict = maturity in ("beta", "production")
-        # Safety gating: safety_critical skills MUST have review_required=true.
-        if axiom.get("safety_critical") is True and axiom.get("review_required") is not True:
-            pg_errors.append("safety_critical requires review_required=true")
         # Version compatibility: catalog version must match SKILL.md version.
         # Catalog is loaded once per validate_all call (cached) to avoid O(n^2).
         try:
@@ -142,6 +139,13 @@ def validate_all(catalog_path: pathlib.Path | None = None) -> dict:
             return p.is_dir() and any(p.iterdir())
         pg_errors = []
         pg_warnings = []
+        # Safety gating: safety_critical skills MUST have review_required=true.
+        if axiom.get("safety_critical") is True and axiom.get("review_required") is not True:
+            pg_errors.append("safety_critical requires review_required=true")
+        # Builder + reviewer: artifact-producing skills must declare review.
+        if (axiom.get("outputs") or axiom.get("artifact_types")) and \
+                axiom.get("review_required") is not True:
+            pg_warnings.append("artifact skill should set review_required=true")
         if not _has("tests"):
             (pg_errors if strict else pg_warnings).append("tests/ missing or empty")
         if not (sdir / "scripts" / "validate.py").exists():

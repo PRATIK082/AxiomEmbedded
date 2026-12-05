@@ -4,7 +4,7 @@ Extensible, agent-neutral skill framework for AxiomEmbedded. Skills are authored
 
 ## Current inventory
 
-- `skills/catalog.yaml` -- **275 skills** (213 `axiom-*` entries and 62 legacy-compatible entries).
+- `skills/catalog.yaml` -- **277 skills** (215 `axiom-*` entries and 62 legacy-compatible entries).
 - `skills/registry.yaml` -- derived lightweight index (name, path, domain, maturity).
 - `skills/groups.yaml` -- rule-based views over the catalogue; groups are not physical folders.
 - `skills/<id>/SKILL.md` -- agent-readable instructions and workflow.

@@ -13,3 +13,5 @@ rules:
   - id: review-required-sensitive-change
     severity: configurable
     automated: true
+applies_to:
+- "**/*"

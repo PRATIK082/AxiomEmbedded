@@ -13,3 +13,6 @@ rules:
   - id: switch-default-policy
     severity: configurable
     automated: true
+applies_to:
+- "**/*.c"
+- "**/*.h"

@@ -7115,7 +7115,7 @@ skills:
   - evidence-pack
   mcp_tools: []
   risk_level: medium
-  review_required: []
+  review_required: true
   activity: sil-hil
   capability_kind: domain-specific
   primary_domain: all
@@ -7159,7 +7159,7 @@ skills:
   - evidence-pack
   mcp_tools: []
   risk_level: medium
-  review_required: []
+  review_required: true
   activity: coding-guidelines
   capability_kind: domain-specific
   primary_domain: all

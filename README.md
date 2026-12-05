@@ -7,8 +7,8 @@
 [![CI](https://github.com/PRATIK082/AxiomEmbedded/actions/workflows/ci.yml/badge.svg)](https://github.com/PRATIK082/AxiomEmbedded/actions/workflows/ci.yml)
 [![Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
-[![Skills](https://img.shields.io/badge/skills-275-16865b.svg)](skills/catalog.yaml)
-[![MCP tools](https://img.shields.io/badge/MCP_tools-38-16865b.svg)](axiom_mcp/server.py)
+[![Skills](https://img.shields.io/badge/skills-277-16865b.svg)](skills/catalog.yaml)
+[![MCP tools](https://img.shields.io/badge/MCP_tools-39-16865b.svg)](axiom_mcp/server.py)
 
 AxiomEmbedded brings domain-aware engineering skills, specialist agents, lifecycle workflows, platform knowledge and validation tools into one reusable engineering environment. It helps teams work across the product lifecycle—from requirements and architecture to implementation, verification, validation and maintenance—while keeping project context and engineering evidence connected.
 
@@ -18,14 +18,14 @@ The platform is designed to work with different AI coding agents and local engin
 
 | Capability | Current repository inventory |
 |---|---:|
-| Engineering skills | **275** |
-| Specialist agents | **30** |
+| Engineering skills | **277** |
+| Specialist agents | **35** |
 | Domains | **15** |
 | Platforms | **27** |
-| MCP tools | **38** |
+| MCP tools | **39** |
 | AI client integrations | **10** |
 
-The skill catalogue contains 213 `axiom-*` skills and 62 legacy-compatible entries. Skill maturity is tracked individually: 69 production, 4 beta and 202 experimental entries in the current registry. Maturity describes the state of the skill package; it is not a certification or compliance claim.
+The skill catalogue contains 213 `axiom-*` skills and 62 legacy-compatible entries. Skill maturity is tracked individually: 69 production, 4 beta and 204 experimental entries in the current registry. Maturity describes the state of the skill package; it is not a certification or compliance claim.
 
 ## What AxiomEmbedded provides
 

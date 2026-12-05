@@ -76,3 +76,32 @@ Use parallel subagents by skill category. Each subagent:
 - Positive: patterns correctly applied, validate_skill_doc passes
 - Negative: no normative text copied, no new skills created, no broken references
 - Cross: pipeline --check green, pytest green after all changes
+
+## Adoption Status (2026-12-05)
+
+- **P0.1 Progressive disclosure**: adopted. Every `SKILL.md` is under 500
+  lines; oversized detail lives in one-level `references/` files.
+- **P0.2 Copyright-safe standards**: adopted across the catalogue.
+- **P0.3 / P2.26 Builder + reviewer**: adopted through `review_required`
+  metadata. The validator now warns when an artifact-producing skill does not
+  set `review_required: true`, and the safety-gating check is enforced.
+- **P0.4 Impact tiers**: adopted.
+- **P0.5 Prefix-based rule taxonomy**: partial. Rule groups exist, but rule IDs
+  are not uniformly prefixed.
+- **P1 V&V items 6-22**: adopted in the nominated V&V skills.
+- **P2.23 Three-zone autonomy**: adopted in `AGENTS.md`.
+- **P2.24 Deviation management**: adopted.
+- **P2.25 Knowledge-base layering**: adopted. `rules/`, `knowledge-base/`,
+  `skills/`, `agents/`, `commands/`, `workflows/`, `hooks/` and `tools/` exist
+  with documented owners.
+- **P2.27 Cross-tool portability**: partial. `AGENTS.md` is canonical and
+  client mirrors are generated; extra root instruction files are an owner
+  decision.
+- **P2.28 Self-updating meta-rule**: adopted in `AGENTS.md`.
+- **P2.29 Glob-scoped activation**: adopted. Every rule group declares
+  `applies_to`, loaded by `packages/rules.py`.
+- **P2.30 Audit tooling**: adopted. `scripts/audit_instructions.py` reports
+  bloat, duplication and dangling links in instruction files.
+- **P3 Embedded-specific guidance**: present in the relevant skills; not yet
+  uniformly audited.
+

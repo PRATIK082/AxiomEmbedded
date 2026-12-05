@@ -2,13 +2,13 @@
 
 **Date:** 2026-11-09
 **Branch:** feat/embedded-skills-intelligence-initiative (extended)
-**Scope:** All 200 skills across all domains, plus framework, registries, agents, workflows, profiles, rules, evaluation.
+**Scope:** All 277 skills across all domains, plus framework, registries, agents, workflows, profiles, rules, evaluation.
 
 ## 1. Baseline inventory
-- 200 skills: 138 `axiom-*` (127 experimental, 7 production, 4 beta) + 62 legacy (production).
+- 277 skills: 215 `axiom-*` + 62 legacy (maturity tracked per skill in the catalog).
 - Domains: automotive 32, robotics 52, industrial 37, all 47, generic-embedded 16, platform 14, aerospace 1, cross-domain 1.
 - Structure: SKILL.md + manifest.yaml (all); checklists 195/200; references 161/200; scripts 28/200; templates 108/200.
-- 30 agents, 10 workflows, 10 profiles, 13 rules, 15 domains, 27 platforms, 43 standards, 9 technologies.
+- 35 agents, 13 workflows, 9 profiles, 13 rules, 15 domains, 27 platforms, 43 standards, 9 technologies.
 - Registries drift: agents.json omits 5 skill-* agents; profiles.json omits skill-update-profile; workflows.json omits embedded-skills-deep-update; platforms.json 26 vs 27 dirs.
 
 ## 2. Framework gaps (from inspection)

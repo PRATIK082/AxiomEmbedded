@@ -13,3 +13,10 @@ rules:
   - id: virtual-destructor-policy
     severity: configurable
     automated: true
+applies_to:
+- "**/*.cpp"
+- "**/*.cc"
+- "**/*.cxx"
+- "**/*.hpp"
+- "**/*.hh"
+- "**/*.hxx"

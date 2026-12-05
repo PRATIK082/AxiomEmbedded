@@ -8,5 +8,6 @@
     "secret handling",
     "dependency review",
     "security logging"
-  ]
+  ],
+  "applies_to": ["**/*"]
 }
