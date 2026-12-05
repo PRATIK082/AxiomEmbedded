@@ -157,8 +157,6 @@ scheduling analysis, and verification on MCU/MPU targets.
 
 Load task-specific domain/platform/rule overlays before execution.
 
-
-
 ## 7. RTOS task architecture rules
 
 ### 7.1 One task, one responsibility
@@ -273,4 +271,78 @@ Forbidden: running Mahony/PID inside IMU data-ready ISR (`IMU IRQ -> Mahony -> P
 
 ### 8.9 Auto-fix strategy
 Identify heavy operations in ISR; move into task context; replace direct shared-variable communication with queue/event/ring buffer; replace blocking APIs with non-blocking or FromISR variants; introduce ring buffer for serial data; recalculate worst-case interrupt latency; revalidate.
+
+## Copyright-safe standards references
+
+No normative text from any standard is reproduced here. Only rule identifiers,
+clause numbers, applicability metadata, and project-authored interpretations
+are stored; verification is against the cited edition.
+
+### Rule ID -> clause map
+
+| Rule ID | Standard / clause | Impact tier |
+|---|---|---|
+| realtime-deadline-guarantee | Schedulability analysis | HIGH |
+| safety-stack-overflow-prevention | Stack overflow detection | MEDIUM |
+| security-task-isolation | Task isolation / MPU | MEDIUM |
+| misra-c-rtos-api-usage | RTOS API usage rules | MEDIUM |
+| determinism-jitter-budget | Jitter / determinism | MEDIUM |
+
+## Impact tiers
+
+| Impact tier | Meaning | Typical handling |
+|---|---|---|
+| CRITICAL | Safety/security-critical; release blocker; core/evidence zone | Human approval required; no autonomous AI action |
+| HIGH | Major correctness or compliance impact | Reviewed change; evidence required |
+| MEDIUM | Moderate impact | Standard review |
+| LOW | Minor or advisory | Batched review acceptable |
+
+### Rule impact assignments
+
+| Rule ID | Impact tier |
+|---|---|
+| realtime-deadline-guarantee | HIGH |
+| safety-stack-overflow-prevention | MEDIUM |
+| security-task-isolation | MEDIUM |
+| misra-c-rtos-api-usage | MEDIUM |
+| determinism-jitter-budget | MEDIUM |
+
+## Deviation management
+
+Any deviation from a rule or standard in this skill must be recorded as a
+first-class artifact (not a code comment) with all of the following:
+
+- Rule ID
+- Reason
+- File / location
+- Approver
+- Date
+
+Deviations against CRITICAL rules require a safety/security lead approval and
+an impact assessment. Store deviation records under the project evidence or
+change-control location and link them in the traceability matrix.
+
+## Builder + reviewer pairing
+
+This skill produces reviewable artifacts. Its outputs must be
+independently checked by a human reviewer or the domain review skill
+before acceptance; solo use requires an explicit waiver recorded in
+the deviation log.
+
+## Three-zone autonomy
+
+Autonomy is zoned by risk; the V&V boundary is the automation boundary.
+
+- Core / evidence zone (AI no access, human accountable): certified or
+  qualified artifacts, evidence records, safety/security-critical code, and
+  release baselines. AI must not read or write here without an explicit
+  human-approved change request.
+- Gray zone (AI assistant + HITL): AI plans and drafts; a human decides and
+  approves each step. Architecture, requirements, tests with safety impact,
+  and verification-affecting configuration live here.
+- Non-critical zone (AI unrestricted): documentation, examples, scaffolding,
+  low-risk refactors, and tooling glue.
+
+This skill's outputs are treated as gray-zone by default; AI may draft but
+a human approves. AI must never act autonomously in the core/evidence zone.
 

@@ -201,6 +201,81 @@ suites (see `axiom-sil-hil-bridge`).
   outputs), bench electrical safety sign-off, and shared-rig scheduling
   beyond per-place locking.
 
+## Advanced V&V patterns (P1)
+
+### Multi-DUT bench orchestration `[HIGH]`
+Synchronize multiple DUTs with per-device options (identity, firmware hash,
+channel map); share one suite parameterized per DUT. Required for gateway
+and multi-node campaigns.
+
+### RESD sensor replay `[MEDIUM]`
+Deterministic replay of recorded sensor streams through bench channels;
+preserve timestamps and sampling cadence; document fidelity limits.
+
+### Labgrid managed resources `[MEDIUM]`
+Coordinator/exporter/RemotePlace with managed resources bound via udev;
+Strategy pattern for boot states (off/bootloader/application); per-place
+locking for shared rigs.
+
+## Standards rule map (copyright-safe: IDs + clauses only)
+
+| Rule ID | Standard clause | Intent (paraphrased) |
+|---|---|---|
+| HW-R1 | ISO 26262-4 S7 | HW/SW interface verification |
+| HW-R2 | ISTQB CT-TAE | Automation architecture |
+
+
+
+
+
+
+## Three-zone autonomy
+
+- **Core / evidence zone** (AI no access, human accountable): certified artifacts,
+  evidence records, safety-critical code. AI must not modify without human approval.
+- **Gray zone** (AI assistant + HITL): AI plans and drafts; human decides and approves.
+- **Non-critical zone** (AI unrestricted): documentation, examples, scaffolding, low-risk refactors.
+
+
+
+## Copyright-safe standards references
+
+Identifiers and clause numbers only -- no normative text reproduced.
+
+| Rule | Standard clause | Impact |
+|---|---|---|
+| R1 | (none declared) | LOW |
+
+
+## Impact tiers
+
+| Tier | Meaning |
+|---|---|
+| CRITICAL | Safety/security-critical; requires human approval and impact assessment |
+| HIGH | Significant impact; requires review |
+| MEDIUM | Moderate impact; standard review |
+| LOW | Minor impact; routine review |
+
+### Rule impact assignments
+
+All rules in this skill default to MEDIUM unless marked CRITICAL or HIGH
+in the rule ID -> clause map above.
+
+## Deviation management
+
+Any deviation must be recorded with: Rule ID, reason, file/location,
+approver, and date. CRITICAL-rule deviations require safety-lead approval
+and an impact assessment. Deviations are first-class artifacts, not comments.
+
+
+## Three-zone autonomy
+
+- **Core / evidence zone** (AI no access, human accountable): certified artifacts,
+  evidence records, safety-critical code.
+- **Gray zone** (AI assistant + HITL): AI plans and drafts; human decides and approves.
+- **Non-critical zone** (AI unrestricted): documentation, examples, scaffolding, low-risk refactors.
+
+
 ## References
 
 - Authoritative standard identifiers listed in catalog; landing URLs only, no normative text.

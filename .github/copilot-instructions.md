@@ -18,7 +18,7 @@ Surface the plan first; never execute pushes, releases, destructive
 commands, or safety/security-critical changes without recorded human
 approval. Never claim certification or compliance from a heuristic check.
 
-## Skills (275)
+## Skills (277)
 
 - `adas` -- ADAS/AD perception-to-control pipeline, sensor fusion, SOTIF and ASIL decomposition, Euro-NCAP, data closed-loop, OpenSCENARIO/OpenDRIVE HIL. Use for L0-L4 driver assistance and automated driving. Use when adas tasks arise in automotive projects.
 
@@ -134,7 +134,11 @@ approval. Never claim certification or compliance from a heuristic check.
 
 - `axiom-cobot-hand-guiding-review` -- Designs hand-guiding collaborative operation: enabling-device logic, reduced-speed limits, mode transitions, and stop behavior. Use when cobot hand guiding review tasks arise in robotics projects.
 
+- `axiom-code-documenter` -- Code Documenter workflow for all. Use when code documenter tasks arise in all projects.
+
 - `axiom-code-explainer` -- Code Explainer (illustrated) workflow for all. Use when code explainer (illustrated) tasks arise in all projects.
+
+- `axiom-code-reviewer` -- Code Reviewer workflow for all. Use when code reviewer tasks arise in all projects.
 
 - `axiom-context-engineering` -- Context Engineering (prompt budget) workflow for platform. Use when context engineering (prompt budget) tasks arise in platform projects.
 
@@ -571,16 +575,19 @@ approval. Never claim certification or compliance from a heuristic check.
 - `validation` -- Needs-based validation scenarios, usability, and acceptance. Use when proving the right product was built for stakeholders.
 
 
-## Specialist agents (30)
+## Specialist agents (35)
 
 - `ai-validation` -- Evaluates embedded AI models for accuracy, resource use and deployment readiness.
 - `brownfield-recovery` -- Recovers architecture, dependencies, tests and baselines from an existing product.
 - `change-impact` -- Computes change impact across the artifact graph.
+- `cloud-infra` -- 
 - `code-review` -- Reviews source changes against architecture, rules, tests and scope.
+- `data-ml` -- 
 - `debugging` -- Reproduces faults and drives root-cause analysis.
 - `dependency-analysis` -- Builds module, symbol and dependency relationships.
 - `diag-auto-review` -- Binds an external CLI review/fix agent to Axiom diag skills: auto-resolves findings, reviews code, and proposes updates under skill rules and human gates.
 - `documentation` -- Generates and updates engineering documentation from artifacts.
+- `documentation-generation` -- 
 - `engineering-manager` -- Plans multi-step engineering work, gates and evidence.
 - `git` -- Manages Git repository state: branches, commits, history hygiene, merges, tags, and recovery.
 - `hardware-architecture` -- Models compute, memory, peripherals, boards and HW/SW boundaries.
@@ -595,6 +602,8 @@ approval. Never claim certification or compliance from a heuristic check.
 - `root-cause` -- Builds evidence-backed causal hypotheses and verification plans.
 - `safety` -- Performs safety-oriented evidence and gate checks without claiming certification.
 - `security` -- Performs secure-development and threat-oriented checks.
+- `skill-adoption` -- 
+- `skill-evaluation` -- 
 - `skill-implementer` -- 
 - `skill-orchestrator` -- 
 - `skill-researcher` -- 
