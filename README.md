@@ -133,6 +133,21 @@ See [AI client compatibility](clients/MCP_CLIENTS.md) and the [OpenCode guide](c
 
 Skills are maintained in one catalogue and organised into rule-based groups. Groups are views over the catalogue, not duplicate folder trees.
 
+### Install individual skills with the skills CLI
+
+AxiomEmbedded skills use the portable `SKILL.md` format and can be installed into supported AI coding agents directly from this repository:
+
+```bash
+# Browse and select skills interactively
+npx skills add PRATIK082/AxiomEmbedded
+
+# Install one skill by its folder/skill name
+npx skills add PRATIK082/AxiomEmbedded --skill axiom-autosar-classic-architecture
+```
+
+This installs the selected skill package; it is separate from installing the full AxiomEmbedded CLI and MCP runtime described above.
+
+
 ```bash
 axiom skills list
 axiom skills search "requirements analysis"
