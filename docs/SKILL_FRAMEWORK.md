@@ -51,4 +51,4 @@ python -m pytest -q
 - Safety- or security-sensitive outputs require the review and approval defined by the adopting project.
 - Keep maturity honest and add deterministic tests or evaluation cases for new capabilities.
 
-See the [Authoring Guide](skills/AUTHORING_GUIDE.md), [Skill Groups](skills/GROUPS.md) and [Contributing Guide](../CONTRIBUTING.md).
+See the [Authoring Guide](skills/AUTHORING_GUIDE.md), [Skill Groups](skills/GROUPS.md) and [Contributing Guide](https://github.com/PRATIK082/AxiomEmbedded/blob/main/CONTRIBUTING.md).
