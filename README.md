@@ -8,6 +8,7 @@
 [![Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
 [![Skills](https://img.shields.io/badge/skills-277-16865b.svg)](skills/catalog.yaml)
+[![skills.sh](https://skills.sh/b/PRATIK082/AxiomEmbedded)](https://skills.sh/PRATIK082/AxiomEmbedded)
 [![MCP tools](https://img.shields.io/badge/MCP_tools-39-16865b.svg)](axiom_mcp/server.py)
 
 AxiomEmbedded brings domain-aware engineering skills, specialist agents, lifecycle workflows, platform knowledge and validation tools into one reusable engineering environment. It helps teams work across the product lifecycle—from requirements and architecture to implementation, verification, validation and maintenance—while keeping project context and engineering evidence connected.
