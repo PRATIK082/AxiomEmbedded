@@ -80,6 +80,18 @@ As Execution Workflow above.
 ## Guardrails
 - No secrets/shell/net; never claim compliance.
 
+## Handoff documents
+
+Write a handoff document when a session ends mid-work or another agent will continue it. Save it under a project handoff directory (for example `.handoff/`) with a descriptive filename, unless the repository defines another location.
+
+Contents: objective and current state; what is done, verified, and unverified; key decisions with reasons; open questions and blockers; next steps; files touched; and a "suggested skills" section naming the skills the next agent should invoke.
+
+Do not duplicate content already captured in other artifacts (requirements, plans, ADRs, issues, commits, diffs) - reference them by path or URL. Redact secrets, credentials, and personal data. If the next session's focus is given, tailor the document to it.
+
+## Context budget discipline
+
+Treat the main conversation as the scarcest context: delegate bulky output to subagents and keep summaries, read only the ranges needed, and persist decisions into artifacts so compaction or a fresh session loses nothing. Compact deliberately at phase boundaries (plan approved, batch done, before re-planning) with a focus rather than waiting for an automatic trigger mid-task.
+
 
 
 

@@ -80,6 +80,40 @@ As Execution Workflow above.
 ## Guardrails
 - No secrets/shell/net; never claim compliance.
 
+## Repository setup walk
+
+Use this when a repository needs its agent guidance configured. Explore first, present every proposed edit exactly, and write only after explicit approval.
+
+**1. Explore (read-only).** Root instruction files (AGENTS.md, CLAUDE.md) and whether they already have an agent-skills section; context documents; ADR directories; agent documentation directories including existing issue-tracker and domain notes; retrospective reports; issue-tracker conventions (remotes, issue links, local issue directories); and genuine monorepo signals (workspace manifest, several independently deployable packages).
+
+**2. Present findings.** Recommend single-context (default: domain language in one root context document, decisions in one ADR directory) or multi-context (only for genuinely separate bounded contexts, with a root map pointing to each context's documents). Explain that context documents, ADRs, specs and retros are created lazily by the skills that need them - do not create empty scaffolding.
+
+Select or confirm the issue tracker: preserve an existing definition; otherwise recommend what repository practice suggests and ask; accept a hosted tracker, a local Markdown convention, another described tracker, or none. Record the chosen workflow in the tracker document - do not install or initialize external tracker resources.
+
+Select the instruction file: if both exist, ask which owns agent guidance and never duplicate; otherwise prefer AGENTS.md, then CLAUDE.md; if neither exists, ask which to create.
+
+**3. Show exact contents and wait for approval:** the agent-skills block for the instruction file, the tracker document, and the domain-document guide.
+
+**4. Write after approval.** Add the block:
+
+    ## Agent skills
+
+    ### Planning and implementation
+    <entry point for development work and how it selects a light or persisted plan>
+
+    ### Subagents
+    <how to delegate and where the dispatch guidance lives>
+
+    ### Issue tracking
+    <pointer to the tracker document; the plan artifact stays authoritative for task details>
+
+    ### Domain documentation
+    <pointer to the domain guide: how to find context documents and ADRs>
+
+If the section exists, update those subsections in place and preserve everything else, including user edits. Create only the approved files.
+
+**5. Report** which instruction file and documents changed, the selected tracker, and the chosen layout. Remind the owner that the layout is a convention - the first task with substantive content creates the real documents.
+
 
 
 

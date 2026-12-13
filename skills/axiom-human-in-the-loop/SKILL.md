@@ -80,6 +80,12 @@ As Execution Workflow above.
 ## Guardrails
 - No secrets/shell/net; never claim compliance.
 
+## Unattended authorization
+
+When a human wants a long run without questions, get one start authorization that names every action (commits, pushes, draft PR, budget, exclusions). After it, do not ask: look facts up, proceed on what was authorized, and route anything else to a fresh read-only decision arbiter. Only in-bounds answers may be adopted, and each is recorded with its reason; an out-of-bounds answer stops the run. Never let the agent that hit a problem approve its own shortcut.
+
+Bounds: no change to the approved goal or an agreed contract; no dropping or weakening tests or acceptance criteria; nothing the authorization did not grant (new dependency, destructive operation); no reopening a recorded decision or answering something marked as needing user approval.
+
 
 
 

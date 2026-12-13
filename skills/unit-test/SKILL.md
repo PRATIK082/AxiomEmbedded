@@ -138,6 +138,10 @@ are the safety mechanism.
 - Disabled tests without waivers fail the gate.
 - Sanitizer/fuzz/property/mutation evidence archived where applicable.
 
+## Test-first discipline
+
+For behavior-changing code, write the test before the implementation: cover the changed contract, run it, and confirm it fails for the right reason before writing code. Then implement the minimum that makes it pass, and refactor with the suite green. Never skip the "verify it fails" step - a test that passes immediately proves nothing - and never write more production code than the test requires. For documentation, configuration, migration, or verification-only work, use the stated validation instead.
+
 ## Workflow
 
 Follow the skill's numbered rules and gates; record per-step evidence in the

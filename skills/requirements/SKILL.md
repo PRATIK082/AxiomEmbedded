@@ -113,6 +113,12 @@ Unallocated system requirements are a blocking review finding.
 
 ---
 
+## 7. Requirement discovery interview
+
+When requirements are not already clear, interview the stakeholder one question at a time, preferring 2-4 concrete options over open prompts: what problem, who has it, how it is solved today, what success looks like, what it integrates with, and what constraints exist. Confirm what you already know instead of asking it. Decompose requests that name several independent subsystems before detailing any of them, and push back on scope that is not needed for the first user story.
+
+Research the codebase before writing requirements: map each concern to the code that already handles it and to the requirement that drives the decision. Use only reuse, modify, delete, or new for the decision, and require every new concept to map to a present requirement - a future or hypothetical consumer does not qualify.
+
 ## Distilled practices (merged)
 
 # Skill: Requirements Engineering
