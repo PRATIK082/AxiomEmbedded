@@ -478,7 +478,7 @@ skills:
 - id: automotive-ota
   name: axiom.legacy.automotive-ota
   title: automotive-ota
-  version: 1.2.0
+  version: 1.2.1
   domain: automotive
   subdomain: legacy
   category: legacy
@@ -4218,7 +4218,7 @@ skills:
 - id: axiom-firmware-lifecycle
   name: axiom.platform.validation.firmware_lifecycle
   title: Firmware Lifecycle and Target Management
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: validation
   category: verification
@@ -5723,7 +5723,7 @@ skills:
 - id: axiom-iot-connectivity-stack
   name: axiom-iot-connectivity-stack
   title: IoT Connectivity Stack
-  version: 1.2.0
+  version: 1.2.1
   domain: generic-embedded
   subdomain: generic-embedded
   category: implementation
@@ -9923,7 +9923,7 @@ skills:
 - id: axiom-security-best-practices
   name: axiom-security-best-practices
   title: Security Best Practices
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: all
   category: implementation
@@ -10058,7 +10058,7 @@ skills:
 - id: axiom-security-threat-model
   name: axiom-security-threat-model
   title: Security Threat Model
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: all
   category: implementation
@@ -12414,7 +12414,7 @@ skills:
 - id: bootloader
   name: axiom.legacy.bootloader
   title: bootloader
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -14134,7 +14134,7 @@ skills:
 - id: security
   name: axiom.legacy.security
   title: security
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
