@@ -3,7 +3,7 @@ name: configuration-management
 description: >
   Version-everything, immutable baselines, and CI identification. Use when
   setting up version control, baselines, or audits.
-version: 1.2.0
+version: 1.2.1
 domains: [all]
 platforms: [all]
 
@@ -78,16 +78,81 @@ branching strategy, baseline and tag discipline, configuration identification
 5. **Status accounting.** Dashboards answer at any time: what changed since
    baseline X, which change requests are open, which CIs are affected. Audits
    (functional + physical configuration audits) run per release.
+6. **Pins are identified, not merely present.** Every dependency pin carries a
+   tag or a hash with a reason, the manifest that produced it, and the
+   toolchain versions it was verified with. A pin nobody can explain is an
+   audit finding.
 
-## 4. Release gates (blocking)
+## 4. Manifest and version-matrix discipline
+
+- **Manifest as configuration identification.** A manifest (for example
+  `west.yml` in a Zephyr workspace) identifies the exact dependency set of a
+  build. Resolve it before use (`west manifest --resolve`) and freeze it for a
+  baseline (`west manifest --freeze`). The frozen file is baseline evidence;
+  the working manifest stays on human-readable tags.
+- **Scope the dependency set.** Clone only what the build uses. An allow-list
+  under an imported project (`name-allowlist`) limits checkouts; derive it
+  from actual build output (module directories produced by a build), prune,
+  and rebuild. The allow-list is part of the CI record because it defines what
+  was actually built and audited.
+- **Dependency-owner manifests.** When a dependency imports its own manifest
+  (`import: true`), the dependency owner defines the compatible downstream
+  revision. Never pin the same dependency twice; if two pins exist, record a
+  deviation with the reason and the owner.
+- **Tags versus commit hashes.** Tags are documented, comparable, and
+  supportable. Hashes are opaque but exact. Pin tags in the working manifest;
+  use hashes only inside a frozen baseline or when upstream has no tag, and
+  record why plus who owns the pin.
+- **Two-axis version matrix.** Platform SDK and RTOS/framework versions form a
+  matrix: both axes matter, and a release is identified by the pair. Record
+  the pair for every baseline. Upgrade both axes in tandem -- a single-axis
+  upgrade is a deviation that needs impact analysis and full re-verification.
+- **Upgrade procedure.** Record the current pair; read migration notes for the
+  whole span; upgrade both axes; rebuild the baseline from tag; compare
+  generated configuration, devicetree, and memory outcome; rerun tests; tag a
+  new baseline.
+
+## 5. Baseline and artifact identification
+
+- A baseline is immutable: a tag plus the frozen manifest, toolchain versions,
+  and build metadata. Rebuild-from-tag is demonstrated, not assumed.
+- Artifact identity ties a binary to its inputs: ELF hash, map file, resolved
+  configuration and devicetree, and the source revision. A binary without this
+  record is not shippable.
+- The shipped product's CI list (firmware image, BSP, calibration set,
+  compliance pack) is part of the release record and, where applicable, the
+  safety case.
+- Status accounting answers at any time: what changed since baseline X, which
+  change requests are open, which CIs are affected.
+- Functional and physical configuration audits run per release; findings are
+  closed or waived with an expiry date.
+
+## 6. Release gates (blocking)
 
 1. Baseline tag complete with pins; rebuild-from-tag demonstrated.
 2. CI list accurate; no untracked blobs in the shipped configuration.
 3. Configuration audit findings closed or waived with expiry.
+4. Two-axis version pair recorded; no single-axis upgrade without an approved
+   deviation.
+5. Every artifact carries its revision and input identity.
 
-## 5. Verification of this skill (Phase 4 gate)
+## 7. Verification of this skill (Phase 4 gate)
 
 - Standards carry number + version + clause + URL (S2).
+
+## 8. Failure modes
+
+- Unexplained commit-hash pin -> replace with a tag, or record owner and
+  reason.
+- Same dependency pinned twice -> one owner; record the deviation if both
+  stay.
+- Manifest drifted from the baseline -> re-freeze and compare; never rebuild
+  a baseline from a moving manifest.
+- Artifact without a revision -> unidentifiable; rebuild and record identity.
+- Allow-list stale after a dependency was added -> the build silently loses a
+  module; rebuild and re-derive.
+- Version matrix upgraded on one axis -> treat as a deviation and re-verify
+  both axes.
 
 
 

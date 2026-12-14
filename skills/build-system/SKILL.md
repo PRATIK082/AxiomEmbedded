@@ -3,7 +3,7 @@ name: build-system
 description: >
   Warnings-as-errors builds, pinning, toolchain separation, SLSA provenance. Use
   when setting up CMake builds or reproducible toolchains.
-version: 1.2.0
+version: 1.2.1
 domains: [all]
 platforms: [all]
 
@@ -82,6 +82,21 @@ provenance.
 5. **Build performance budgeted.** Full clean build and incremental
    null-build times tracked in CI with tripwires; ccache configured but never
    required for correctness.
+6. **Build directories are disposable and single-purpose.** Out-of-source
+   builds only; one directory per target (board/chip, overlay set, toolchain,
+   configuration). Never repopulate a directory configured for a different
+   target -- CMake caches compiler, board, and feature values and silently
+   reuses them. When the target changes, configure pristine in a new directory.
+7. **Generated configuration is ground truth.** Validate the final generated
+   configuration (`CMakeCache.txt`, `compile_commands.json`, generated
+   `.config`/headers) rather than only the source fragments. An option that
+   was silently dropped is a failure, not a default.
+8. **Artifacts are identified, not just produced.** Retain ELF, map file,
+   resolved configuration and devicetree, toolchain versions, and the first
+   failing compiler/linker command with the exact source revision.
+9. **A build is not an operation.** Compiling never proves upload, flashing,
+   or physical behavior; those stages stay unverified until separately
+   evidenced.
 
 ## 4. Release gates (blocking)
 
@@ -90,10 +105,63 @@ provenance.
 3. Dependency pins verified (no floating refs); SBOM generated.
 4. Reproducibility spot-check: two builders, bit-identical artifacts (or
    documented nondeterminism with cause).
+5. Artifact set retained and identified by source revision; no unlabelled
+   binary.
+6. Generated configuration inspected; no silently dropped options.
 
 ## 5. Verification of this skill (Phase 4 gate)
 
 - Standards carry number + version + clause + URL (S2).
+
+## 6. Build directory and artifact discipline
+
+- Out-of-source only; the build tree is disposable and single-purpose.
+- One directory per target: board/chip, shield/overlay set, toolchain, and
+  configuration. A directory that once built another target is not reusable.
+- Configure pristine when the target, toolchain, or feature set changes; keep
+  an incremental directory only for one stable target during local iteration.
+- Retain with the exact revision: ELF, map, resolved configuration, resolved
+  devicetree where applicable, toolchain versions, and for failures the first
+  failing compiler/linker command.
+- A build directory is not a release artifact; the identified artifact set is.
+  Record input and artifact hashes so the evidence can be reproduced.
+- Never share a build directory between host tools and target firmware.
+
+## 7. Verification ladder
+
+Every claim stops at the strongest stage actually performed:
+
+1. Static inspection -- project files, generated configuration, compile
+   commands, warnings. Proves intent and consistency only.
+2. Build -- a pristine compile and link with the pinned toolchain. Proves the
+   code compiles for the target; it does not prove it runs.
+3. Memory outcome -- section sizes against the budget, stated as one of
+   fits-with-margin, at-budget, over-budget, unresolved. Never a bare "fits".
+4. Upload/physical/runtime -- separately evidenced by a log, measurement,
+   photo, or trace. Remains `unverified` until then.
+
+Record the stage next to every claim. A compile fixture is not a physical
+operation, and flashing or debugging can alter hardware.
+
+## 8. Failure modes
+
+- Stale build directory -> "works after clean" is a symptom of directory
+  reuse, not a fix.
+- Host compiler used for target -> assert compiler identity at configure.
+- Floating dependency resolved differently on two machines -> pin and verify.
+- Warning suppressed instead of fixed -> remove the suppression; keep -Werror.
+- Source fragments differ from generated config -> inspect the generated
+  config and fix the input.
+- Artifact without a revision -> unidentifiable binary; rebuild and record.
+- "Fits" claimed from one number -> use the four memory outcomes.
+
+## 9. Evidence vocabulary
+
+- `verified`: the stage ran and its evidence is retained.
+- `unverified`: not yet evidenced; the default for upload, physical, runtime.
+- `unresolved`: conflicting or missing inputs prevent a conclusion.
+- `not-applicable`: outside the target's scope.
+- `blocked`: a gate failed; do not proceed.
 
 
 

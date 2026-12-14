@@ -4523,7 +4523,7 @@ skills:
 - id: axiom-framework-zephyr
   name: axiom.platform.framework.zephyr
   title: Zephyr RTOS Framework Engineering
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: zephyr
   category: implementation
@@ -8030,7 +8030,7 @@ skills:
 - id: axiom-peripheral-timers
   name: axiom.platform.peripheral.timers
   title: Peripheral Timers, PWM and RTC Engineering
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: timers
   category: implementation
@@ -9433,7 +9433,7 @@ skills:
 - id: axiom-rtos-architecture
   name: axiom.platform.rtos.architecture
   title: RTOS Architecture Review
-  version: 0.1.0
+  version: 1.2.1
   domain: platform
   subdomain: rtos
   category: architecture
@@ -12462,7 +12462,7 @@ skills:
 - id: build-system
   name: axiom.legacy.build-system
   title: build-system
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -12650,7 +12650,7 @@ skills:
 - id: configuration-management
   name: axiom.legacy.configuration-management
   title: configuration-management
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -12978,7 +12978,7 @@ skills:
 - id: embedded-cpp
   name: axiom.legacy.embedded-cpp
   title: embedded-cpp
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -13994,7 +13994,7 @@ skills:
 - id: rtos
   name: axiom.legacy.rtos
   title: rtos
-  version: 1.2.0
+  version: 1.3.1
   domain: all
   subdomain: legacy
   category: legacy

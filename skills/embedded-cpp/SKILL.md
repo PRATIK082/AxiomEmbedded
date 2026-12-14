@@ -3,7 +3,7 @@ name: embedded-cpp
 description: >
   Bounded C++17 subset, no-exceptions/RTTI policy, RAII drivers. Use when
   writing C++ firmware or HALs.
-version: 1.2.0
+version: 1.2.1
 domains: [all]
 platforms: [mcu, mpu, bare-metal, rtos]
 
@@ -94,11 +94,68 @@ Builds on `implementation` and `mcu`.
 
 ## 5. Review checklist deltas
 
-Exception/RTTI flags in build, implicit conversions, slicing, virtual-in-ctor,
-static-init order across TUs, template bloat (map diff), `unsafe` missing --
-no, that's Rust; instead: `reinterpret_cast` justification per use.
+- Exception/RTTI flags present in every build configuration; no hidden
+  `-fexceptions` pulled in by a library target.
+- No implicit narrowing conversions; every `static_cast` has a justified type.
+- No slicing: polymorphic objects passed by reference or pointer, owned by a
+  smart pointer where ownership is dynamic.
+- No virtual calls from constructors or destructors.
+- Static-init order across translation units: no global object depends on
+  another global's construction.
+- Template instantiation growth checked against the map file; each new
+  instantiation justified.
+- Every `reinterpret_cast` has a layout justification and a `static_assert` on
+  size and alignment.
+- `constexpr`/`constinit` used where the value is known at compile time.
+- Every fallible operation returns a `[[nodiscard]]` status type; no ignored
+  return value.
 
-## 6. Verification of this skill (Phase 4 gate)
+## 6. ISR-safe data path in C++
+
+**ISR side: capture only.** The ISR reads status, clears the source, records
+the minimal event (timestamp, value, sequence number), and posts it with
+ISR-safe APIs. Call only what the port documents as ISR-safe; the task-context
+variants may block or assert. Use the correct yield-from-ISR idiom for that
+port and pass the "higher priority task woken" flag through -- never assume one
+macro works on every port.
+
+**Task side: all decisions.** Parsing, filtering, classification or inference,
+protocol handling, logging, and actuator updates run in task context. If a
+classifier runs inside the ISR, the ISR is too big.
+
+**Buffers passed across the boundary.**
+- Static storage: queues, buffers, and control blocks are created at compile
+  time or init; no heap in the ISR or after scheduler start.
+- Lifetime: the ISR must not write a buffer the consumer is reading. Use
+  ownership transfer (producer hands off, consumer returns it) or double
+  buffering, and document who owns each buffer at each moment.
+- DMA: alignment and size per the peripheral requirement, placement in
+  DMA-capable memory, cache-line considerations (padding at both ends, clean
+  before the device reads, invalidate after the device writes), a completion
+  barrier, and an error path that returns the buffer.
+- Linker placement: put DMA descriptors and buffers in named sections from the
+  linker script and confirm address and attributes in the map file. Never
+  assume an ordinary array landed in the right memory.
+- `volatile` gives observable access for MMIO and ISR-visible flags only. It
+  gives no atomicity, mutual exclusion, or ordering: use `std::atomic` with the
+  required memory order, or the RTOS primitive, for shared state, and protect
+  multi-word data with a critical section or a queue.
+
+## 7. Static storage and bounded containers
+
+- No heap after init: `std::array`, fixed-capacity ring buffers, object pools
+  with placement new, and `std::span` for views.
+- Construct objects in place in a static arena; destruction order is explicit
+  and never depends on static-init order across translation units.
+- `constexpr` tables for task configuration (periods, priorities, buffer
+  sizes) so `static_assert` can check sizes and alignment.
+- Scope lock guards to task context; never take a blocking mutex in an ISR.
+  Interrupt masking gets its own scoped guard that restores the saved state,
+  not a hard-coded unlock.
+- Capacity is a design input: every container has a documented maximum and a
+  behavior when it is full (reject, overwrite, or block with a bound).
+
+## 8. Verification of this skill (Phase 4 gate)
 
 - C++17 + MISRA C++:2023 cited with version + URL (S2); AUTOSAR C++14 cited
   only as superseded basis.

@@ -7,7 +7,7 @@ description: >
   interaction, interrupt latency, calibration, and platform differences
   (AVR/ESP32/Zephyr), verified on hardware. Use when peripheral timers tasks
   arise in all projects.
-version: 1.2.0
+version: 1.2.1
 author: PRATIK PATIL
 license: Apache-2.0
 domains: [all]
@@ -83,6 +83,11 @@ Scope: timers (platform). Maturity: experimental.
 ## Decision Rules
 - Prefer explicit configuration over invented defaults; flag every assumption.
 - Safety/security-relevant outputs require human review (review_required: true).
+- Hardware timer for time-critical intervals; the RTOS tick is for scheduling, not for precise delays.
+- 32-bit (or extended) counter when the interval is a significant fraction of the 16-bit range; 16-bit only with explicit overflow handling.
+- Hardware PWM for motor and LED control when available; software PWM only with a proven jitter bound.
+- RTC for wall-clock time, a separate monotonic timer for intervals; never mix the two.
+- A timer ISR captures events and defers work; it never runs a control law, parsing, or logging.
 
 ## Workflow
 Follow Execution Workflow; record per-step evidence in the run manifest.
@@ -111,23 +116,47 @@ Follow Execution Workflow; record per-step evidence in the run manifest.
 - Measure actual PWM frequency/duty with a logic analyzer; do not trust configured values alone.
 
 ## Watchdog interaction
-- Feed watchdogs from a defined, monitored execution point; never from an ISR that can run while the main loop is stuck.
-- For windowed watchdogs, keep feed timing inside the valid window; document min/max feed intervals.
-- Separate watchdog clock from the timer under test where possible; reset reasons must be logged.
-- Test watchdog recovery and confirm safe-state entry on timeout.
+- One owner feeds the watchdog, after collecting health evidence (task heartbeats, queue progress, stack margin). Never feed from an ISR or timer that can keep running while the application is stuck.
+- For windowed watchdogs, document minimum and maximum feed intervals and verify the feed lands inside the window.
+- Keep the watchdog clock independent of the timer under test where possible; persist the reset reason before restarting.
+- On timeout: outputs enter their safe state, the reason is stored, and the recovery path (restart, degraded mode, bootloader) is defined and tested.
+- Verify watchdog pause behavior in low-power modes; a paused watchdog in deep sleep is a decision, not a default.
 
 ## Interrupt latency and deterministic intervals
 - Bound ISR execution time (target < 10 us for high-rate timers unless justified).
 - Set priorities to protect time-critical timers from lower-priority ISRs and task preemption.
-- Measure jitter with a scope/logic analyzer over >= 10^5 cycles; report min/max/mean.
+- Measure jitter with a scope/logic analyzer over >= 10^5 cycles; report min/max/mean, the timebase, and the sample count.
+- Measure under real load (radio, flash writes, logging, DMA, other interrupts active), and compare with instrumentation off.
 - Avoid dynamic allocation and unbounded loops in timer ISRs.
-- Use deferred processing (task/DPC) for heavy work triggered by timer events.
+- Use deferred processing (task, work item) for heavy work triggered by timer events.
+- Distinguish release jitter (when the ISR starts), execution jitter (how long it runs), and data age (how old the captured value is).
 
 ## Overflow and timebase handling
 - Detect and count overflows; expose a 64-bit (or extended) monotonic timebase to consumers.
 - Handle wrap-around in comparisons using unsigned arithmetic or explicit epoch counters.
 - Timestamp events with the extended counter, not raw 16/32-bit values.
 - Test overflow boundaries (MAX-1, MAX, 0, 1) in unit tests.
+
+### Elapsed-time and timeout discipline
+- Use one monotonic timebase for every timeout and elapsed check; expose it through one function, not scattered raw counters.
+- Compare with unsigned modular subtraction and a bounded interval:
+
+  ```c
+  uint32_t elapsed = (uint32_t)(now - start);
+  if (elapsed >= timeout) { handle_timeout(); }
+  ```
+
+  Never compare a wrapping counter with `>` against an absolute deadline.
+- Keep intervals well under half the counter range so one subtraction is unambiguous.
+- Convert ticks to microseconds or milliseconds in exactly one place; document rounding and never compare a converted value with an unconverted deadline.
+- Run timeouts on a clock that keeps running during the wait: account for tickless sleep, a stopped tick, a scheduler that has not started, and low-power timer pauses.
+- Bound every wait (ADC or sensor conversion, capture edge, bus transaction, RTC update). A timeout without a defined failure action is not a timeout.
+
+### Debounce and event filtering
+- Debounce on stable state: sample periodically, require N consecutive equal samples or a stable interval, then emit one event.
+- Never debounce with a blocking delay inside the input path.
+- Tie the debounce window to the physical input (bounce duration), not to loop speed; document the value.
+- For edges that must not be lost, latch in hardware (capture/compare or GPIO edge interrupt) and decide in a task.
 
 ## RTC timekeeping and calibration
 - Keep RTC on a dedicated backup domain with independent power; validate retention across reset/power cycle.
@@ -143,11 +172,12 @@ Follow Execution Workflow; record per-step evidence in the run manifest.
 - Abstract platform details behind a driver interface; keep timing math platform-neutral.
 
 ## Verification
-- Measure timer/PWM frequency and duty with oscilloscope or logic analyzer.
-- Capture jitter histogram and compare against budget.
-- Run long-duration drift tests for RTC; record ppm error.
-- Inject missed-edge/overflow scenarios and confirm safe handling.
-- Verify behavior across reset, low-power, and clock-switch transitions.
+- Measure timer/PWM frequency and duty with an oscilloscope or logic analyzer; compare against the configured constants.
+- Capture a jitter histogram under real load and compare against the budget; report timebase and sample count.
+- Run long-duration drift tests for the RTC; record ppm error over the required temperature and voltage range.
+- Inject missed-edge, overflow, and timeout scenarios and confirm safe handling at the boundary values.
+- Verify behavior across reset, low-power entry/exit, and clock-switch transitions.
+- Prove watchdog recovery: force a hang, confirm safe outputs, reset-reason persistence, and the restart path.
 
 ## Deliverables
 - Timer configuration record (mode, clock, prescaler, period, duty, ISR budget).
@@ -165,8 +195,15 @@ Follow Execution Workflow; record per-step evidence in the run manifest.
 3. Human review for high/safety-critical risk levels.
 
 ## Common Failure Modes
-- Missing inputs invented instead of flagged -> require explicit inputs.
-- Unreviewed safety/security output merged -> block at review gate.
+- Prescaler computed for one clock and left unchanged after a clock switch -> recompute and assert the register value at runtime.
+- 16-bit counter compared with `>` instead of modular subtraction -> wrap bug at the boundary.
+- PWM duty updated mid-period -> glitch; use shadow registers and update at the period boundary.
+- Watchdog fed inside the timer ISR that keeps running while the main loop is stuck -> move the feed to a health monitor.
+- Jitter measured with logging enabled and reported as the real number -> measure with and without instrumentation.
+- RTC retention assumed across a power cycle without a backup-domain test -> test with the main supply removed.
+- Capture edge missed at a high input rate -> enable hardware filtering or use a higher-resolution timer.
+- Timer ISR doing heavy work (control law, parsing, logging) -> defer to a task.
+- Timeout checked against an absolute tick value -> wrap failure; use modular subtraction.
 
 ## Guardrails
 - No secrets in files; no unsafe shell; no unvalidated paths; no network calls.

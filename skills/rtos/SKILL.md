@@ -4,7 +4,7 @@ description: >
   RTOS selection, scheduling/IPC rules, MPU partitioning, WCET verification. Use
   for FreeRTOS/Zephyr/ThreadX designs or timing analysis. Use when rtos tasks
   arise in all projects.
-version: 1.3.0
+version: 1.3.1
 domains: [all]
 platforms: [mcu, mpu, rtos]
 
@@ -188,10 +188,10 @@ ISRs must be minimal. Allowed: set event flag, send to queue (ISR-safe API), rel
 Every hardware resource has exactly one owning task. Multiple tasks must not write the same UART directly; route through a single owner via queue.
 
 ### 7.8 Watchdog rules
-Every RTOS project must include a watchdog/health-monitor: task liveness heartbeats, queue depth checks, stack high-water marks.
+Every RTOS project must include a watchdog/health-monitor: task liveness heartbeats, queue depth checks, stack high-water marks. One owner feeds the watchdog only after collecting that evidence; feeding from an ISR or from every task masks a stuck system. See section 9 step 7.
 
 ### 7.9 Timing documentation
-Document per periodic task: Task, Hz, Priority, Stack, WCET (worst-case execution time).
+Document per periodic task: Task, Hz, Priority, Stack, WCET (worst-case execution time). The full task record template is in section 10.1; a task without a record is unverified.
 
 ### 7.10 RTOS validation checklist
 - [ ] Each task has single, clearly defined responsibility
@@ -271,6 +271,90 @@ Forbidden: running Mahony/PID inside IMU data-ready ISR (`IMU IRQ -> Mahony -> P
 
 ### 8.9 Auto-fix strategy
 Identify heavy operations in ISR; move into task context; replace direct shared-variable communication with queue/event/ring buffer; replace blocking APIs with non-blocking or FromISR variants; introduce ring buffer for serial data; recalculate worst-case interrupt latency; revalidate.
+
+## 9. Non-blocking control procedure
+
+A time-sensitive path must never wait inside a library call. Produce this record before writing the code, then update it with measurements.
+
+1. **Task table first.** For every periodic or event-driven activity record: period or trigger, deadline, worst-case execution time (WCET), priority, blocking calls it can make, and the response to a miss. Unknown values are marked `unverified`, never guessed.
+2. **Name every blocking call.** Bus transfers, flash/NVS writes, logging, socket sends, allocation, and mutex waits each get a maximum blocking time, or leave the time-sensitive path. A shorter delay is still a delay.
+3. **Compare elapsed time wrap-safe.** Use unsigned subtraction on a monotonic counter:
+
+   ```c
+   if ((uint32_t)(now - last) >= period) {
+       last += period;          /* keep phase; do not assign last = now */
+       run_periodic_work();
+   }
+   ```
+
+   Never compare raw timestamps with `<` or `>`. Test the boundary values (MAX-1, MAX, 0, 1).
+4. **Model multi-step work as an explicit state machine.** Each state has an entry action, bounded work, an exit condition, and a timeout. An enum alone is not a state machine: transitions must be timed and timeouts handled.
+5. **Debounce on stable state.** Sample the input periodically, require N consecutive equal samples (or a stable interval), then emit one event. Never debounce with a blocking pause.
+6. **Bound every wait.** Serial framing, retries, sensor conversion, and network connect each get an iteration cap or deadline check, plus a defined result when the bound is reached.
+7. **Define watchdog ownership.** One component feeds the watchdog, and only after collecting health evidence from the tasks that must make progress. On timeout: outputs go to their safe state, the reason is persisted, and the recovery path (reset, degraded mode, controlled restart) is defined and tested.
+8. **Measure under real load.** Report loop latency and task jitter with radio, storage, logging, and actuators active. A quiet-bench measurement is not evidence for the deadline.
+
+## 10. RTOS task record and data-path decisions
+
+### 10.1 Task record (one per task, ISR or work item)
+
+| Field | What to record |
+|---|---|
+| Period / trigger | Fixed period in ticks or milliseconds, or the event that releases it |
+| Deadline | Release-to-completion limit, kept separate from the period |
+| WCET | Measured worst case on target plus margin, with the load conditions |
+| Priority | Rate-monotonic, deadline-monotonic, or a documented exception |
+| Affinity | Core restriction or none, and why |
+| Stack | Location (internal SRAM, external RAM) and size in the port's units; high-water mark after the worst-case test |
+| Blocking calls | Every call that can wait, with its bound |
+| Failure response | Behavior on timeout, overflow, or stale input |
+
+### 10.2 Queue depth and overflow are deliberate decisions
+
+- Size from the burst rate times the worst-case consumer latency, plus a margin; record the calculation.
+- Choose and document one overflow policy: drop newest, drop oldest, overwrite, or block. Each implies different product behavior; "it never fills" is not a policy.
+- Count and report drops. A silent drop is a defect. Expose depth and high-water mark as telemetry.
+
+### 10.3 Latest value versus lossless order
+
+- State-like data (setpoint, status, latest sample) uses a single-slot snapshot or overwrite: the consumer always reads the newest value and never lags.
+- Events (commands, edges, transactions) need lossless ordering: a queue with documented depth and overflow response.
+- Mixing both in one queue produces either stale events or hidden drops. Decide per data type.
+
+### 10.4 Memory placement and allocation
+
+- Static allocation: create tasks, queues, timers, and semaphores at build time or during init. No heap allocation after the scheduler starts unless through a bounded pool with a measured worst case and a failure response.
+- Hot control data (stacks, control blocks, DMA descriptors, current buffers) stays in internal fast DMA-capable memory. External RAM is for cold or bulk data, and only with measured latency.
+- Stack sizing: analytic estimate plus guard plus measured high-water after the worst case; state the unit (bytes or words) for that port.
+
+## 11. Deadline discipline
+
+- **Data age is not execution time.** Measure when the sample was taken and when the task ran. A fast task consuming an old sample still misses the control deadline.
+- Keep out of a time-sensitive tick unless measured and budgeted: I2C/SPI waits, synchronous logging, socket sends, flash/NVS erase or write, unbounded allocation, and mutexes held by a slow task.
+- Reserve headroom for interrupts, radio, idle and watchdog work, and contention. Utilization near 100% is not a design.
+- Define these before tuning: stale sensor (hold, degrade, or safe state), deadline miss (log, skip, degrade, or reset), lost command (retry, timeout, or safe state).
+- Tuning order: fix blocking and unbounded paths, measure, then adjust periods or priorities. Raising priority to hide a blocking call is not a fix.
+
+## 12. Kernel services for modular firmware
+
+- **Publish/subscribe channels as the inter-module backbone.** Modules depend on channel definitions, not on each other. Use a channel protected for coherent multi-field data, and a queue-backed subscriber when order matters. Keep listeners short: a listener runs in the publisher's context.
+- **Explicit lifecycle state machines.** Per module: uninitialized, initializing, ready, active, degraded, error, recovering. Entry and exit actions own resources; transitions are event-driven, not scattered polling flags.
+- **Deferrable work items.** Push non-critical work from an ISR or high-priority context to a work queue; use delayable items for timeouts and debounce. Keep each handler bounded and monitor its queue depth.
+- **Batched transmission when idle.** Accumulate samples or updates, reschedule a delayable work item on every new sample, and transmit only after the idle timeout expires. Compose it with the module lifecycle state machine (collecting, sending, idle) and with system power management so the radio stays off while waiting. The timeout is a data-freshness decision: the pattern trades latency for radio on-time and must not be used for lossless event streams.
+- **Settings persistence.** Store configuration behind a settings or key-value layer over non-volatile storage, not raw flash writes. Version the schema, validate on load, fall back to defaults on corruption, and never persist on every sample.
+
+## 13. Anti-rationalization
+
+| Shortcut | Why it fails | Required reasoning |
+|---|---|---|
+| "A shorter delay is fine." | Any blocking wait breaks the deadline argument. | Show the deadline and the blocking bound, or replace the wait with a state machine. |
+| "It is fast on USB power." | Bench conditions hide radio, storage, and actuator load. | Measure with the real load and the real power mode. |
+| "The enum makes it a state machine." | An enum without timed transitions, entry/exit actions, and timeouts is a variable. | Define transitions, guards, timeouts, and failure states. |
+| "Feed the watchdog everywhere." | Feeding from any context hides a stuck task. | One owner, health evidence, safe output state, recovery path. |
+| "The tick counter never wraps." | It does, at a boundary the test will eventually hit. | Use unsigned subtraction and test the boundary. |
+| "Give it the highest priority." | Priority creates neither a deadline nor headroom. | Show the timing budget, WCET, and headroom; justify the assignment. |
+| "The queue is big enough." | Uncalculated depth is a guess. | Size from burst rate and consumer latency; count drops. |
+| "Optimize later." | Unbounded paths and heap churn invalidate every timing claim. | Bound now, measure now, tune after. |
 
 ## Copyright-safe standards references
 
