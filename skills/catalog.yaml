@@ -3989,7 +3989,7 @@ skills:
 - id: axiom-embedded-firmware-bringup
   name: axiom.platform.embedded.firmware.bringup
   title: Embedded Firmware Bring-up
-  version: 0.1.0
+  version: 1.2.1
   domain: platform
   subdomain: bringup
   category: implementation
@@ -4785,7 +4785,7 @@ skills:
 - id: axiom-hardware-aware-checks
   name: axiom.platform.hardware_aware_checks
   title: Hardware-Aware Pre-Generation Checks for Firmware
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: hardware-checks
   category: verification
@@ -5144,7 +5144,7 @@ skills:
 - id: axiom-hw-interface-control
   name: axiom.platform.validation.hw_interface
   title: Hardware Interface Control and Bench Abstraction
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: validation
   category: verification
@@ -6984,7 +6984,7 @@ skills:
 - id: axiom-memory-and-performance-analysis
   name: axiom.platform.memory.and.performance.analysis
   title: Memory and Performance Analysis
-  version: 0.1.0
+  version: 1.2.1
   domain: platform
   subdomain: performance
   category: verification
@@ -7376,7 +7376,7 @@ skills:
 - id: axiom-multi-sensor-synchronization
   name: axiom.generic-embedded.sensor.multi.sensor.synchronization
   title: Multi-Sensor Synchronization
-  version: 1.2.0
+  version: 1.2.1
   domain: generic-embedded
   subdomain: sensor
   category: implementation
@@ -10148,7 +10148,7 @@ skills:
 - id: axiom-sensor-acquisition
   name: axiom.generic-embedded.sensor.acquisition
   title: Sensor Data Acquisition
-  version: 1.2.0
+  version: 1.2.1
   domain: generic-embedded
   subdomain: sensor
   category: implementation
@@ -10219,7 +10219,7 @@ skills:
 - id: axiom-sensor-calibration
   name: axiom.generic-embedded.sensor.calibration
   title: Sensor Calibration
-  version: 1.2.0
+  version: 1.2.1
   domain: generic-embedded
   subdomain: sensor
   category: implementation
@@ -10286,7 +10286,7 @@ skills:
 - id: axiom-sensor-diagnostics
   name: axiom.generic-embedded.sensor.diagnostics
   title: Sensor Diagnostics
-  version: 1.2.0
+  version: 1.2.1
   domain: generic-embedded
   subdomain: sensor
   category: implementation
@@ -10355,7 +10355,7 @@ skills:
 - id: axiom-sensor-driver-integration
   name: axiom.generic-embedded.sensor.driver.integration
   title: Sensor Driver Integration
-  version: 1.2.0
+  version: 1.2.1
   domain: generic-embedded
   subdomain: sensor
   category: implementation
@@ -13297,7 +13297,7 @@ skills:
 - id: hardware-bringup
   name: axiom.legacy.hardware-bringup
   title: hardware-bringup
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy

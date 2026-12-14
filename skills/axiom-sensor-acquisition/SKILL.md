@@ -6,7 +6,7 @@ description: >
   selection, sampling, conversion, timestamping, buffering and publication with
   typed errors and evidence. Use when sensor acquisition tasks arise in
   generic-embedded projects.
-version: 1.2.0
+version: 1.2.1
 author: PRATIK PATIL
 license: Apache-2.0
 domains: [generic-embedded, iot, industrial, automotive, robotics]
@@ -74,7 +74,8 @@ is original AxiomEmbedded content.
 ## Required Inputs
 - Repository path and target file list.
 - User objective and constraints.
-- Sensor datasheet and reference manual identifiers.
+- Sensor datasheet and reference manual identifiers, with document revision.
+- Exact sensor part number and revision, address or chip-select.
 - Interface type (I2C, SPI, UART, 1-Wire, analog, etc.), supply voltage and
   logic levels.
 - Required sampling rate, resolution, accuracy and latency budget.
@@ -112,6 +113,15 @@ is original AxiomEmbedded content.
 - Safety/security-relevant outputs require human review (review_required: true).
 - Never fabricate calibration constants, timing budgets or accuracy figures.
 - One acquisition context per sensor instance; no hidden global state.
+- Keep raw samples next to filtered results; a filter never replaces the raw
+  record used for diagnosis.
+- State the lag a filter adds to the controlled variable before choosing it.
+- A filter that runs after sampling is not an anti-alias filter.
+- Every sample carries a timestamp from a named clock basis, captured at the
+  sample instant, not at processing time.
+- An accuracy claim without a reference measurement is a preference.
+- The sample rate is a budget: bus time, conversion time and processing time
+  all fit inside the period, with margin.
 
 ## Workflow
 Follow Execution Workflow; record per-step evidence in the run manifest.
@@ -320,3 +330,101 @@ faults for diagnostics (axiom-sensor-diagnostics).
 - Unit and HIL test results.
 - Calibration records (when applicable).
 - Traceability links to requirements and tests.
+
+## 14. Intake Record
+
+| Field | Record | Consequence if missing |
+|---|---|---|
+| Part and revision | ordering code, silicon revision | Register map and errata may be wrong |
+| Supply and reference | rail, analog reference, tolerance | Scale and full-scale range are unknown |
+| Interface and address | bus, address or chip-select, speed | Collisions and timing errors go undiagnosed |
+| Sampling rate | target rate, jitter bound | Aliasing and rate budget cannot be checked |
+| Range and resolution | measurement range, bits | Saturation and quantization error are invisible |
+| Required accuracy | value, conditions, over what temperature | No acceptance test can be written |
+| Latency budget | sample to consumer | Filter and scheduling choices are unjustified |
+| Environment | temperature, vibration, EMI sources | Drift gets blamed on software |
+
+Every row is provided, assumed or unknown. Unknown rows are findings.
+
+## 15. Raw, Filtered and Published Values
+
+- The sample struct carries: raw counts, converted value, unit, timestamp,
+  quality flags (saturated, out-of-range, stale, CRC fail) and sequence number.
+- The filtered value is derived and stored next to the raw value; it never
+  overwrites the raw record.
+- Publication is a contract: units, range, rate, timestamp meaning and what
+  happens on overflow (drop oldest, drop newest, block, latest-value snapshot).
+- Consumers do not read driver registers directly.
+
+## 16. ADC Checklist
+
+These four checks explain most "noisy sensor" reports.
+
+1. Reference and attenuation vs the actual input range: the configured range
+   covers the signal and the input never exceeds absolute maximum.
+2. Source impedance vs sample-and-hold: acquisition time must be long enough
+   for the source impedance, or a buffer is needed. Do not copy a resistor
+   value from another board.
+3. Anti-alias before sampling: an analog filter or oversampling before the
+   sampling decision. A digital filter after conversion cannot remove aliased
+   content.
+4. Ground and return path: a shared return with motors, relays or radios is a
+   noise injector, not a sensor fault. Document the chosen ground topology.
+
+Also check: resolution and any averaging the core already performs, missing
+bits, saturation flags, input protection leakage, and reference stability.
+
+## 17. Filter Selection by Property
+
+| Property that matters | First candidate | Cost to state |
+|---|---|---|
+| Spike rejection | Median (odd window) | Non-linear; flattens narrow real events |
+| Smooth bounded noise | Moving average | Memory/CPU; lag about (N-1)/2 samples |
+| Low memory, tunable response | EMA/IIR | Alpha trades noise against lag; initialize from first valid sample |
+| Known passband/stopband | Designed FIR/IIR | Coefficients, numeric range and response must be verified |
+| State model and noise statistics | Kalman/observer | A wrong model can look plausible; no default gains |
+
+Rules:
+- Pick by the property that matters, then state the added lag.
+- Do not stack filters without writing the combined latency and cutoff.
+- Keep threshold and hysteresis policy separate from noise filtering.
+- Validate filter vectors on the host, then the real sample period on target.
+
+## 18. Timestamps and Clock Basis
+
+- Capture the timestamp at the sample instant inside the acquire path, never
+  at publication.
+- Name the clock: source, frequency, resolution, wrap period and whether it
+  keeps running in low-power modes.
+- Record drift between the acquisition clock and any consumer clock; convert
+  explicitly.
+- With a wrapping counter, use modular subtraction and a bounded interval.
+- A sequence number detects drops and reordering that a timestamp alone may
+  hide.
+- Wall-clock time is metadata, not the sample time base.
+
+## 19. Rate Budgeting and Multi-Sensor Alignment
+
+- Per sensor: period = bus transaction time + conversion time + processing
+  time + margin. Compute utilance as the sum over the period and keep a stated
+  margin.
+- Bus time comes from the actual clock and framing, not from a nominal rate.
+- Several sensors on one bus share a schedule: sum their transactions and
+  check worst-case blocking, not average load.
+- Alignment: define one time base, the timestamp point of each sensor and the
+  known latency of each conversion. The alignment error bound is timestamp
+  error plus latency uncertainty plus clock drift over the window.
+- Rate selection: choose a common schedule (least common multiple of periods,
+  or a fixed tick) and record which sensor is sampled late and by how much.
+- If two sensors cannot be aligned inside the requirement, say so and propose
+  a hardware trigger, a different rate or a wider window.
+
+## 20. Acquisition Evidence Vocabulary
+
+- declared: value from the datasheet, schematic or configuration.
+- measured: capture from the bus, scope, logic analyzer or on-target timing.
+- derived: computed value with the formula shown.
+- assumed: placeholder with owner and expiry.
+- unknown: no source; blocks the accuracy claim.
+A host test with mock registers proves the code path, not the analog chain; a
+bus capture proves framing, not signal integrity.

@@ -6,7 +6,7 @@ description: >
   communication loss), supports degraded mode and watchdogs, and provides
   fault-injection testing and evidence. Use when sensor diagnostics tasks arise
   in generic-embedded projects.
-version: 1.2.0
+version: 1.2.1
 author: PRATIK PATIL
 license: Apache-2.0
 domains: [generic-embedded, iot, industrial, automotive, robotics]
@@ -103,6 +103,14 @@ is original AxiomEmbedded content.
 - Degraded mode must be safe and documented.
 - Fault injection must be repeatable and evidenced.
 - Never claim safety compliance from diagnostics alone.
+- A single sample never trips a persistent fault; use persistence counts and
+  hysteresis, and record the threshold.
+- A watchdog that is fed by an activity that can continue while the data path
+  is dead proves nothing; feed it only from proven progress.
+- Detection latency is a requirement, not an observation; measure it.
+- Distinguish transient, persistent and latent faults in the report.
+- A stuck sensor that keeps reporting a valid-looking value is the hard case;
+  cross-check rate of change or a second source.
 
 ## Workflow
 Follow Execution Workflow; record per-step evidence in the run manifest.
@@ -129,6 +137,15 @@ Follow Execution Workflow; record per-step evidence in the run manifest.
 - No degraded mode -> unsafe shutdown.
 - Unrepeatable injection -> unverified diagnostics.
 - Alert fatigue -> ignored faults.
+- Watchdog fed from an idle or timer ISR -> a blocked application task is
+  masked; feed from the progress that actually matters.
+- Stuck sensor reports a plausible constant -> out-of-range checks never fire;
+  add rate-of-change or redundancy.
+- Detection rule copied from another sensor with a different noise floor ->
+  false trips or no trips; derive thresholds from measured data.
+- Degraded mode designed but never exercised -> it fails on the first real
+  fault; test the transition and recovery.
+- Fault logged without severity or timestamp -> the report cannot be acted on.
 
 ## Guardrails
 - No secrets in files; no unsafe shell; no unvalidated paths; no network calls.
@@ -244,3 +261,77 @@ a human approves. AI must never act autonomously in the core/evidence zone.
 - Degraded mode verification.
 - Timing of detection vs requirement.
 - Review of diagnostic coverage.
+
+## 7. Fault Taxonomy
+
+| Fault | Detection idea | Typical latency target | Usual response |
+|---|---|---|---|
+| Stuck-at | constant value over N samples, unchanged despite stimulus | seconds | degrade, flag |
+| Out-of-range | below physical minimum or above maximum | one sample | clamp, flag |
+| Saturation | pinned at ADC or register limit | one sample | flag, reject calibration |
+| Timeout / no data | no new sample within period + margin | one period | retry, then degrade |
+| CRC / checksum | bus or frame check fails | one transaction | retry, then degrade |
+| Communication loss | repeated NACK, bus error, device absent | bounded retries | degrade, reset bus |
+| Implausible rate | change faster than physics allows | few samples | flag, hold last |
+| Cross-channel mismatch | redundant sensors disagree | few samples | vote, degrade |
+| Stale timestamp | timestamp not advancing | one period | treat as no data |
+| Sequence gap | missing sequence numbers | one period | count loss, flag |
+
+Severity is assigned per fault and per application, not copied from the table.
+
+## 8. Detection Design
+
+- Thresholds come from measured noise and physics, not from round numbers.
+- Persistence: a fault becomes active after M of N samples; a transient is
+  counted but not raised at full severity.
+- Hysteresis on recovery: a fault clears after K consecutive good samples.
+- State the detection latency for each rule and compare it with the requirement.
+- A detection rule that can never fire (dead code) is a finding.
+
+## 9. Per-Sensor Watchdog
+
+- Timeout = expected period + margin, with the margin justified.
+- Soft expiry: retry or reinitialize, bounded.
+- Hard expiry: raise the fault and enter degraded mode.
+- Kick only from valid sample completion, not from an unrelated timer.
+- Record the timeout, the kick source and the recovery path.
+
+## 10. Degraded Mode State Machine
+
+States (adapt names to the product): normal -> suspect -> degraded -> safe.
+- Transition criteria are explicit for each edge.
+- Recovery is explicit: what condition returns to normal and how it is
+  verified.
+- The output in each state is defined (hold last valid, redundant source,
+  reduced function, safe shutdown).
+- The state is visible in diagnostics and in the health report.
+- Every transition is tested by injection, not only designed.
+
+## 11. Fault Injection
+
+- One fault per test, repeatable with a scripted mock bus or a hardware
+  switch.
+- For each fault verify: detection (did it fire), classification (correct
+  type), latency (within target), degraded mode (correct state) and recovery
+  (returns when the fault clears).
+- Keep the injection script and its output as evidence.
+- Include the hard case: a sensor that answers but returns plausible wrong
+  data.
+
+## 12. Reporting
+
+- Every fault record has: timestamp, sensor ID, fault code, severity, state,
+  and a rate limit.
+- Repeated faults are aggregated, not flooded; keep the first and the count.
+- Map to the product's diagnostic trouble codes or telemetry schema when one
+  exists.
+- Health summary: per sensor, current state plus counters of faults by type.
+
+## 13. Diagnostics Evidence Vocabulary
+
+- declared: thresholds from datasheet or requirements.
+- measured: noise floor, detection latency, injection results.
+- derived: thresholds computed from measured noise with the formula shown.
+- assumed: a threshold without measurement.
+- unknown: a fault with no test.
+Coverage is reported as faults defined / faults injected / faults verified.

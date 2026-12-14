@@ -7,3 +7,8 @@
 - [ ] Teardown report recorded for every session, pass or fail.
 - [ ] Pre-check evidence present (instrument ping, rail status, firmware hash).
 - [ ] Captures timestamp-correlated into the run output directory.
+- [ ] One owner per logical channel; no duplicate or ambiguous resolution.
+- [ ] Voltage domain, logic level, and current limit recorded per channel; aggregate current budget checked.
+- [ ] Bring-up order followed for a new DUT or bench; each stage has MEASURED evidence.
+- [ ] Bus failures diagnosed cheapest-first before any driver change.
+- [ ] Analyzer and scope evidence kept distinct (framing versus edges).

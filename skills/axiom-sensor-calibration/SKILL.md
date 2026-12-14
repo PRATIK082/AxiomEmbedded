@@ -6,7 +6,7 @@ description: >
   procedures, two-point calibration, temperature compensation, NVM storage,
   validation and drift tracking without fabricating constants. Use when sensor
   calibration tasks arise in generic-embedded projects.
-version: 1.2.0
+version: 1.2.1
 author: PRATIK PATIL
 license: Apache-2.0
 domains: [generic-embedded, iot, industrial, automotive, robotics]
@@ -68,10 +68,13 @@ is original AxiomEmbedded content.
 
 ## Required Inputs
 - Repository path and target file list.
-- Sensor datasheet accuracy and temperature coefficient.
-- Reference standard or golden unit available for calibration.
+- Sensor datasheet accuracy and temperature coefficient, with revision.
+- Exact sensor part and revision, supply and reference.
+- Reference standard or golden unit available for calibration, with its
+  uncertainty and calibration date.
 - NVM layout and write endurance budget.
 - Operating temperature range.
+- The measurement contract: quantity, range, acceptable error and environment.
 
 ## Optional Inputs
 - Existing calibration records.
@@ -105,6 +108,14 @@ is original AxiomEmbedded content.
 - Store calibration with version, CRC and validity flag.
 - Validate calibration on boot; fall back to factory or safe default if invalid.
 - Track drift and trigger recalibration thresholds.
+- Calibration cannot be better than the reference; the reference uncertainty
+  is part of the residual error budget.
+- Record the residual error at every calibration point, not just the fit.
+- Calibrate only against a stable sensor: fix warm-up and drift first.
+- One calibration belongs to one unit, one reference and one date; never
+  apply it to another unit silently.
+- Do not calibrate while the sensor is saturated, disconnected or in a fault
+  state; diagnose first.
 
 ## Workflow
 Follow Execution Workflow; record per-step evidence in the run manifest.
@@ -132,6 +143,15 @@ Follow Execution Workflow; record per-step evidence in the run manifest.
 - Missing CRC -> corrupted calibration applied silently.
 - No temperature comp -> drift across operating range.
 - Excessive NVM writes -> wear-out.
+- Calibrated against a drifting or unknown reference -> coefficients that fit
+  one moment and fail the next.
+- Single-point calibration used for a gain error -> residual grows with range;
+  add a second point.
+- Coefficients stored without schema version -> a firmware update reads the
+  old layout as the new one.
+- Temperature compensation taken from datasheet typical values instead of
+  measured data -> optimistic residual error.
+- Calibration performed before warm-up -> a cold sensor's offset is baked in.
 
 ## Guardrails
 - No secrets in files; no unsafe shell; no unvalidated paths; no network calls.
@@ -264,3 +284,82 @@ a human approves. AI must never act autonomously in the core/evidence zone.
 - Raw and corrected data sets.
 - Temperature characterization data.
 - NVM read-back verification.
+
+## 9. Measurement Contract
+
+Before calibrating, write down:
+- the quantity and unit being measured
+- the expected range
+- the acceptable error (absolute or relative, over what conditions)
+- the operating environment (temperature, humidity, vibration, EMI)
+- the reference instrument and its uncertainty
+
+If those items cannot be stated, the calibration target is not defined yet.
+An "acceptable error" that is smaller than the reference uncertainty cannot
+be demonstrated; say so and propose a better reference or a wider target.
+
+## 10. Warm-Up and Stability
+
+- Record the warm-up time the datasheet requires and wait for it; a cold
+  reading is a different sensor.
+- Check whether readings still drift over time and whether noise is random or
+  systematic.
+- Calibrate only after stability; otherwise the coefficients encode a
+  transient.
+- Note the power source used during calibration; field power may differ.
+
+## 11. Reference Hierarchy and Uncertainty
+
+- Primary reference (calibrator, known physical state) > working standard >
+  golden unit > field check. Each level has its own uncertainty.
+- Record the reference ID, certificate, calibration date and uncertainty.
+- Never tune against an unknown or drifting baseline.
+- The combined uncertainty of the reference and the read noise bounds what
+  the calibration can prove; the residual error is reported against that
+  bound.
+
+## 12. Procedure and Residual Error
+
+1. Expose the sensor to the low reference point; record raw samples with
+   timestamps and stability.
+2. Expose it to the high reference point; record the same way.
+3. Fit the minimal model (offset, two-point, or a justified non-linear form).
+4. Validate at one or more independent points not used in the fit.
+5. Record residual error at every point: fit residual and validation
+   residual separately.
+6. Reject the calibration when the residual exceeds the tolerance; do not
+   ship a fit with a hidden outlier.
+7. Store only after acceptance.
+
+## 13. Coefficient Lifecycle
+
+- The stored record contains: schema version, model type, coefficients,
+  reference ID, ambient conditions, date/operator, CRC and validity flag.
+- Coefficients are versioned with the firmware that knows how to read them;
+  a migration path exists for every schema change.
+- On boot: read, check CRC and version, range-check coefficients, then apply.
+  Invalid coefficients fall back to factory or a safe default and raise a
+  diagnostic.
+- Never write on every sample; write only on calibration events, with wear
+  leveling where the medium is limited.
+- Keep the factory baseline separate from field overlays; a field calibration
+  is a delta or an audited replacement.
+
+## 14. Drift Tracking and Revalidation Triggers
+
+- Periodically compare against a reference or a redundant channel.
+- Track the trend and set a recalibration threshold with a rationale.
+- Revalidate after any firmware, sensor, supply or mechanical change.
+- Log drift events for fleet analysis; do not auto-correct without evidence and
+  review.
+- A calibration is evidence for one unit, one reference and one date.
+
+## 15. Calibration Evidence Vocabulary
+
+- declared: datasheet accuracy, typical temperature coefficient.
+- measured: raw and corrected samples, residual per point.
+- derived: uncertainty combination and residual calculation shown.
+- assumed: an unverified reference or environment.
+- unknown: no reference available; the calibration is not claimed.
+A calibration record without its reference and residual is a number, not
+evidence.
