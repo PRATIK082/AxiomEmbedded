@@ -3191,7 +3191,7 @@ skills:
 - id: axiom-data-pipeline
   name: axiom-data-pipeline
   title: Data Pipeline
-  version: 1.2.0
+  version: 1.2.1
   domain: generic-embedded
   subdomain: generic-embedded
   category: implementation
@@ -3281,7 +3281,7 @@ skills:
 - id: axiom-dataset-documentation
   name: axiom.robotics.dataset.documentation
   title: Dataset Documentation
-  version: 0.1.0
+  version: 1.2.1
   domain: robotics
   subdomain: ai-data
   category: documentation
@@ -3778,7 +3778,7 @@ skills:
 - id: axiom-digital-filtering
   name: axiom.generic-embedded.sensor.digital.filtering
   title: Digital Filtering for Sensor Data
-  version: 1.2.0
+  version: 1.2.1
   domain: generic-embedded
   subdomain: sensor
   category: implementation
@@ -4392,7 +4392,7 @@ skills:
 - id: axiom-framework-arduino
   name: axiom.platform.framework.arduino
   title: Arduino Framework Engineering
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: arduino
   category: implementation
@@ -12890,7 +12890,7 @@ skills:
 - id: edge-ai
   name: axiom.legacy.edge-ai
   title: edge-ai
-  version: 1.2.0
+  version: 1.2.1
   domain: generic-embedded
   subdomain: legacy
   category: legacy
