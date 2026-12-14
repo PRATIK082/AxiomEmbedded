@@ -6,7 +6,7 @@ description: >
   matrix is needed. Trigger phrases include "create a V&V plan", "plan
   verification tests", "build a traceability matrix", and "map requirements to
   tests".
-version: 1.2.0
+version: 1.2.1
 author: AxiomEmbedded
 license: Apache-2.0
 domains: [industrial, robotics]
@@ -65,15 +65,52 @@ unknown results are never presented as passes.
 
 ## Execution Workflow
 1. Write one or more test cases per requirement (TEST-001...).
-2. Build the trace_matrix rows (requirement, test_case).
-3. Set result not-run for planned tests; never invent pass/fail.
-4. Fill envelope fields and open questions for missing test environments.
-5. Run `scripts/check_vnv_plan.py <artifact>` plus a traceability check.
-6. Submit to `axiom-vnv-plan-review`.
+2. Map each requirement to a verification method, an evidence level and an owner (see V&V campaign strategy).
+3. Build the trace_matrix rows (requirement, test_case).
+4. Set result not-run for planned tests; never invent pass/fail.
+5. Fill envelope fields and open questions for missing test environments.
+6. Run `scripts/check_vnv_plan.py <artifact>` plus a traceability check.
+7. Submit to `axiom-vnv-plan-review`.
+
+## V&V campaign strategy
+
+Plan each requirement through four linked fields before writing test cases. A requirement without all four is an open item, not a plan.
+
+| Field | Values | Rule |
+|---|---|---|
+| Requirement | Stable REQ-xxx ID with its acceptance criterion | One row per requirement; split compound requirements |
+| Verification method | Inspection, analysis, demonstration, test | Use the weakest method that can actually show the claim; prefer test where behavior is observable |
+| Evidence level | Source review, static analysis, host, simulation (SIL), HIL, physical acceptance | Cheapest level whose model represents every mechanism the claim depends on (level selection: axiom-validation-levels) |
+| Owner | Builder, independent verifier, reviewer, acceptance authority | One accountable owner per row; the builder never signs off their own verification |
+
+Matrix row shape:
+
+```yaml
+- requirement: REQ-014
+  test_case: TEST-014
+  method: test
+  level: hil
+  owner: qa-engineer
+  independence: independent
+  evidence: EVD-014
+```
+
+### Independence
+- Builder self-test proves the code does something; it is not independent verification.
+- Independent verification means a different party defines or reviews the oracle, not that every command is rerun.
+- The reviewer consumes the same-input evidence (run ID, input hashes, raw results) and examines code, interfaces and safety.
+- Repeat a check only when an input changed, a result is disputed, or a risk is uncovered; record the reason for the repeat.
+- Independence is a property of the decision, not of the number of agents involved.
+
+### Evidence-level rules
+- One test case has one primary level; a test executed at several levels produces one verdict per level.
+- A lower-level failure blocks the higher-level claim until it is resolved or waived by an approved deviation.
+- Unexecuted tests stay NOT_RUN; a partially executed campaign is INCOMPLETE. Neither is PASS.
 
 ## Acceptance
 - Validates against `schemas/assurance-vnv-plan.schema.json`.
 - Every requirement appears in the trace matrix or an explicit open item.
+- Every trace row carries a method, an evidence level and an owner.
 - No test claims pass without recorded evidence.
 
 ## Assumptions and Limitations

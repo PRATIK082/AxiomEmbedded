@@ -3,7 +3,7 @@ name: integration-test
 description: >
   Incremental integration strategy, HIL discipline, and timing integration. Use
   when bringing up combined HW/SW or planning integration stages.
-version: 1.3.0
+version: 1.3.1
 domains: [all]
 platforms: [all]
 
@@ -110,7 +110,70 @@ Use Wokwi/esp-emu/QEMU for hardware-free integration smoke in CI; promote to
 physical rig before release. Emulation covers logic only; timing claims need
 hardware.
 
-## 6. Exit gates (blocking)
+## 6. The five-layer test ladder
+
+Every claim stops at the strongest layer actually executed. Layers are ordered
+host < simulation < build < target < system: a pass at an earlier layer never
+satisfies a later one, and every result is reported at the layer where it ran.
+
+| Layer | Typical backend | Proves | Does not prove |
+|---|---|---|---|
+| Host | Native build of portable logic with doubles | Deterministic logic, protocol state machines, error paths, arithmetic | Pin voltage, wiring, interrupt timing, memory map, target compiler behavior |
+| Simulation | Instruction-set or device model of the target | Target-code boot smoke, modeled driver state machines, IPC over modeled buses, scripted error paths | Electrical behavior, bus signal integrity, clock/oscillator tolerance, analog fidelity, DMA/cache effects the model omits, power |
+| Build | Pinned cross-toolchain, pristine configure | Source and dependencies compile and link for the exact target and configuration | That the image runs, or that behavior matches requirements |
+| Target | Real board, probe, instruments | Observed hardware behavior: boot, pinmux, interrupts, timing, reset, watchdog, brownout, bus faults | Field reliability, environmental margins, manufacturing variation |
+| System | Integrated product in a representative environment | Requirement satisfied in an end-to-end scenario | Deployment safety, all operating conditions |
+
+Rules:
+
+1. **Cheapest faithful backend per claim.** `[CRITICAL]` Start at host for
+   portable logic. Use simulation only if the model represents what the claim
+   needs; otherwise mark the claim BLOCKED_BY_MODEL and use hardware, improve
+   the model, or narrow the claim. Electrical, power, timing and reset claims
+   always need real hardware and instruments -- no model stands in for them.
+2. **Label every result with its layer.** `[HIGH]` A summary that mixes layers
+   into one pass percentage is invalid.
+3. **No promotion by assumption.** `[CRITICAL]` Do not carry a host pass into a
+   simulation or target report, and never convert a simulation pass into HIL
+   evidence.
+4. **Downgrade on model gaps.** `[HIGH]` If a needed peripheral, interrupt path
+   or timing behavior is not modeled, the simulation result is at most
+   APPROXIMATE for that claim (S7).
+
+## 7. Emulator project files and model fidelity
+
+An emulator-based integration setup is four artifacts with separate owners:
+
+| Artifact | Owns | Does not own |
+|---|---|---|
+| Board topology file | CPU, memory map, peripherals, registers, interrupt wiring, board connections | The production device tree or an electrical schematic |
+| Setup script | Machine setup, model load, firmware image, terminals, virtual connections, execution control | Assertions |
+| Executable check suite | Stimulus, assertions, automatic setup/teardown | The model itself |
+| Firmware image | Exact target-architecture ELF built from the project revision and toolchain; record its SHA-256 | Model behavior |
+
+- `[HIGH]` Prefer a small script extending a verified existing board model over
+  copying an unrelated board.
+- `[HIGH]` Avoid double-loading the firmware or double-starting the machine;
+  know which script loads the image and which starts execution.
+- `[MEDIUM]` A monitor smoke test (the emulator responds) proves harness health
+  only, not firmware correctness.
+- `[HIGH]` Object names and keyword signatures come from the installed version
+  and the loaded topology, never from memory or snippets.
+
+Fidelity classification, per claim:
+
+| Class | Meaning | Strongest allowed claim |
+|---|---|---|
+| SUPPORTED | The model implements the behavior the claim depends on, and it was exercised by an assertion. | PASS |
+| APPROXIMATE | The model implements a simplification (timing, analog value, queue depth). | PASS WITH LIMITS -- state the deviation |
+| MISSING | The model lacks the peripheral, register, interrupt or timing behavior. | BLOCKED_BY_MODEL -- never PASS |
+| UNVERIFIED | Nobody checked whether the model represents it. | INCOMPLETE -- check before claiming |
+
+A running emulator is not proof of all device semantics. Record the model
+version, topology hash, firmware hash, setup-script hash and check-suite
+revision with every result.
+
+## 8. Exit gates (blocking)
 
 1. All planned interfaces integrated in dependency order with evidence per link.
 2. Interface fault-injection cases pass; error propagation matches the
@@ -119,8 +182,10 @@ hardware.
 4. Rig configuration recorded; failures attributable product-vs-rig.
 5. Traceability updated: every software integration requirement has its test
    result in the matrix.
+6. Every reported result carries its ladder layer and, for simulation, its
+   fidelity class.
 
-## 7. Standards rule map (copyright-safe: IDs + clauses only)
+## 9. Standards rule map (copyright-safe: IDs + clauses only)
 
 | Rule ID | Standard clause | Intent (paraphrased) |
 |---|---|---|
@@ -128,15 +193,23 @@ hardware.
 | IT-R2 | ISO 26262-4 S7 | System integration and HW/SW interface verification |
 | IT-R3 | ISO/IEC/IEEE 29119-2 | Test process and entry/exit criteria |
 
-## 8. Verification of this skill (Phase 4 gate)
+## 10. Verification of this skill (Phase 4 gate)
 
 - No big-bang integration accepted as a strategy.
 - Timing evidence measured on target, not simulated.
+- Every claim names its ladder layer; no earlier layer counted as a later one.
+- Simulation claims cite a fidelity class and the model identity.
 
 ## Workflow
 
-Follow the skill's numbered rules and gates; record per-step evidence in the
-run manifest.
+1. Freeze the integration plan: interfaces, dependency order, target hardware.
+2. For each requirement, state the claim and pick the cheapest faithful layer
+   (S6).
+3. Build the harness for that layer; record toolchain, model and image hashes.
+4. Execute interface and fault-injection cases; classify simulation fidelity.
+5. Measure timing on target against the allocated budget.
+6. Attribute every failure to product or rig before debugging.
+7. Update traceability and archive evidence under `.axiom/runs/`.
 
 ## Acceptance
 

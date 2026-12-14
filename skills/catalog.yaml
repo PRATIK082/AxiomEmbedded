@@ -10424,7 +10424,7 @@ skills:
 - id: axiom-sil-hil-bridge
   name: axiom.platform.validation.sil_hil_bridge
   title: SIL-to-HIL Promotion Bridge
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: validation
   category: verification
@@ -11202,7 +11202,7 @@ skills:
 - id: axiom-test-master
   name: axiom-test-master
   title: Test Master
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: all
   category: implementation
@@ -11734,7 +11734,7 @@ skills:
 - id: axiom-validation-levels
   name: axiom.platform.validation.levels
   title: Validation Levels and Evidence Framework
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: validation
   category: verification
@@ -11923,7 +11923,7 @@ skills:
 - id: axiom-vnv-plan
   name: axiom.assurance.vnv_plan
   title: Verification and Validation Planning
-  version: 0.1.0
+  version: 1.2.1
   domain: industrial
   subdomain: assurance
   category: verification
@@ -12695,7 +12695,7 @@ skills:
 - id: coverage
   name: axiom.legacy.coverage
   title: coverage
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -13066,7 +13066,7 @@ skills:
 - id: evidence
   name: axiom.legacy.evidence
   title: evidence
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -13113,7 +13113,7 @@ skills:
 - id: fault-injection
   name: axiom.legacy.fault-injection
   title: fault-injection
-  version: 1.2.0
+  version: 1.3.1
   domain: generic-embedded
   subdomain: legacy
   category: legacy
@@ -13390,7 +13390,7 @@ skills:
 - id: integration-test
   name: axiom.legacy.integration-test
   title: integration-test
-  version: 1.2.0
+  version: 1.3.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -14371,7 +14371,7 @@ skills:
 - id: system-test
   name: axiom.legacy.system-test
   title: system-test
-  version: 1.2.0
+  version: 1.3.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -14418,7 +14418,7 @@ skills:
 - id: test-automation
   name: axiom.legacy.test-automation
   title: test-automation
-  version: 1.2.0
+  version: 1.3.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -14515,7 +14515,7 @@ skills:
 - id: unit-test
   name: axiom.legacy.unit-test
   title: unit-test
-  version: 1.2.0
+  version: 1.3.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -14565,7 +14565,7 @@ skills:
 - id: validation
   name: axiom.legacy.validation
   title: validation
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy

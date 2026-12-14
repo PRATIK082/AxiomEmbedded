@@ -3,7 +3,7 @@ name: validation
 description: >
   Needs-based validation scenarios, usability, and acceptance. Use when proving
   the right product was built for stakeholders.
-version: 1.2.0
+version: 1.2.1
 domains: [all]
 platforms: [all]
 
@@ -95,10 +95,30 @@ checks. Starts at an integrated system, ends at stakeholder acceptance.
 - No lab-only validation accepted for operator-facing functions.
 
 
-## Validation levels (added 2026)
-- Distinguish source-level, build, static analysis, host-based, simulation, HIL, physical acceptance.
-- See xiom-validation-levels for per-level prerequisites, procedure, evidence.
-- Never report compilation as hardware correctness.
+## 6. Operational acceptance procedure
+
+1. **Pre-register the acceptance criteria**: criterion ID, scenario, pass threshold, environment, acceptance authority. Recorded before the campaign and versioned with the plan.
+2. **Derive scenarios from stakeholder workflows** and the operational context, not from the test suite: normal use, misuse, degraded conditions, recovery, and handover between operators.
+3. **Select representative participants** (real users or qualified surrogates, never the developers alone) and record their roles and prior experience.
+4. **Establish environment equivalence**: production-equivalent hardware, configuration, network and field conditions; document every known difference from the field.
+5. **Execute with observation and capture**: machine-readable logs plus notes on confusion, workarounds and near misses.
+6. **Record one verdict per criterion** using the evidence vocabulary of `evidence`: PASS, FAIL, NOT_RUN or INCOMPLETE. A criterion that was not exercised is NOT_RUN; a partially executed campaign is INCOMPLETE.
+7. **Decide**: accept, accept with an approved deviation, or reject. The acceptance authority signs; the builder does not.
+8. **Convert gaps into requirement changes** or defer them formally with owner and date.
+
+### Acceptance record fields
+criterion ID, scenario ID, environment, participant sample, raw evidence reference and hash, verdict, deviation approval (rule ID, reason, approver, date), and the acceptance decision.
+
+### Never downgrade a requirement
+A release requirement is never converted into a caveat to obtain approval. If a required criterion failed or did not run, the release is blocked, or the acceptance authority approves an explicit deviation against the rule -- a "known limitation" note does not substitute for the requirement.
+
+## 7. Validation-level boundary
+
+Validation sits at the top of the level ladder: source review, build, static analysis, host tests, simulation (SIL), HIL, physical acceptance. Level selection per claim is owned by `axiom-validation-levels`; this skill owns the acceptance decision.
+
+- What is attached to the signature is the physical-acceptance evidence; lower-level results are supporting attachments (boundary owned by `axiom-validation-levels`).
+- Operational acceptance needs the production-equivalent environment and real users; a bench run is supporting evidence, not acceptance.
+- Acceptance verdicts use the vocabulary defined in `evidence`; the validation report keeps the worst verdict visible.
 
 
 

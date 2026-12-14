@@ -3,7 +3,7 @@ name: test-automation
 description: >
   Host+target CI stages, farm discipline, flaky quarantine, feedback budgets.
   Use when building embedded CI pipelines or HIL farms.
-version: 1.3.0
+version: 1.3.1
 domains: [all]
 platforms: [all]
 
@@ -123,28 +123,122 @@ pre-check.
 Per-device parameterization in the same suite; required for multi-node
 scenarios.
 
-## 6. Release gates (blocking)
+## 6. Evidence taxonomy (blocking)
+
+Every check ends in exactly one of four verdicts. They are never merged,
+coerced or inferred from each other:
+
+| Verdict | Meaning | Required evidence |
+|---|---|---|
+| PASS | The check executed and its assertion held. | Result artifact plus the identity of the firmware, model and toolchain that produced it. |
+| FAIL | The check executed and its assertion did not hold. | Failure log, shortest reproduction, decoded trace where available. |
+| NOT_RUN | The check was selected but never executed. | Reason: blocked, skipped by selection, no bench, timeout before start. |
+| INCOMPLETE | Execution started but did not finish, or the result cannot be attributed. | Partial log, last checkpoint, suspected cause. |
+
+Rules:
+
+1. **No PASS without an executed assertion.** `[CRITICAL]` A build, a flash, an
+   upload, a green job with zero tests, or a "test passed" summary without a
+   result artifact is at best NOT_RUN for the behavior claim.
+2. **A skip is incomplete coverage, never PASS.** `[CRITICAL]` A skipped case,
+   a quarantined test or a platform-excluded test does not count toward
+   coverage of the requirement.
+3. **Unknown is a verdict, not a pass.** `[HIGH]` If the evidence cannot be
+   found, the verdict is NOT_RUN -- or INCOMPLETE if a run may have happened.
+   Never default to PASS.
+4. **Stage ordering: host < simulation < build < target < system.**
+   `[CRITICAL]` Stages differ in cost and scope; a passing earlier stage never
+   proves a later one. Report each stage separately and never average them
+   into one score.
+
+## 7. Test metadata and machine-readable results
+
+Each automated case carries metadata that lets the runner select, bound and
+place it:
+
+| Field | Purpose | Failure mode if missing |
+|---|---|---|
+| Tags | Selection by area, driver, level | Whole suite runs for a one-line change |
+| Timeout | Per-case bound | A hung test blocks the farm |
+| Platform allow-list | Where the case may run | Case runs on a board that cannot support it and fails for the wrong reason |
+| Integration platform list | Where the case runs in the integration stage | Integration coverage silently absent |
+| Required fixture | Bench capability needed | Case scheduled on a rig without the wiring |
+| Ordering/dependencies | Setup prerequisites | Cross-test interference and flakes |
+
+Machine-readable artifacts are the only accepted result form:
+
+- A JSON summary of the whole run: per-case verdict, duration, platform,
+  firmware hash, seed.
+- Per-suite XML with case-level status. The summarizer must:
+  - require a real executed count greater than zero;
+  - map SKIP to INCOMPLETE, not PASS;
+  - map missing or errored cases to NOT_RUN or INCOMPLETE;
+  - print FAIL cases with a log excerpt.
+- A human-readable transcript is a convenience, not evidence. Archive full
+  logs as artifacts and keep only the summary in the run report under
+  `.axiom/runs/`.
+
+## 8. Host-simulation CI checklist
+
+- [ ] The host-simulation build is part of pull-request checks, not nightly
+      only.
+- [ ] At least one smoke target boots and prints its expected startup marker.
+- [ ] Crash signatures (assert, panic, segfault, stack overflow) are scanned in
+      the log and fail the job when found.
+- [ ] Logs and result artifacts are archived together with the image hash.
+- [ ] Debugger and memory-checker tooling runs in a separate nightly job, not
+      in the fast stage.
+- [ ] No test-count drop without a recorded reason.
+
+## 9. Pinned CI evidence recipe
+
+For any job whose result becomes evidence:
+
+1. Pin the job image by digest, the toolchain by version, and every model or
+   fixture file by hash or revision.
+2. Record the source revision, firmware ELF SHA-256, model versions and test
+   script hashes in the run manifest.
+3. Run targeted checks first, then the wider regression, with a job timeout.
+4. Capture the process exit code and the machine-readable result; a zero exit
+   code without results is NOT_RUN.
+5. Archive result files, hashes, selected console/trace excerpts and the exact
+   command line.
+6. Separate the simulation gate from the hardware gate in the report; never
+   let one stand in for the other.
+7. For a model deviation, file a targeted model bug and temporarily rely on
+   host or HIL evidence -- never modify production firmware to hide the
+   mismatch.
+
+## 10. Release gates (blocking)
 
 1. Host + target stages green on the merge commit; logs archived.
 2. Zero unquarantined flakes; quarantine list reviewed weekly with burn-down.
 3. Coverage and duration trends published; regressions investigated.
+4. Every reported verdict uses the S6 taxonomy; no skip counted as PASS.
 
-## 7. Standards rule map (copyright-safe: IDs + clauses only)
+## 11. Standards rule map (copyright-safe: IDs + clauses only)
 
 | Rule ID | Standard clause | Intent (paraphrased) |
 |---|---|---|
 | TA-R1 | ISO/IEC/IEEE 29119-2 | Test process and completion criteria |
 | TA-R2 | ISTQB CT-TAE | Automation architecture and rollout |
 
-## 8. Verification of this skill (Phase 4 gate)
+## 12. Verification of this skill (Phase 4 gate)
 
 - Standards cited with number + version + clause + URL (S2).
 - No merged change without target-stage results or a recorded waiver.
+- Result artifacts are machine-readable and archived; no verdict without one.
 
 ## Workflow
 
-Follow the skill's numbered rules and gates; record per-step evidence in the
-run manifest.
+1. Inventory the existing suites, benches and tools; reuse before introducing.
+2. Define the stages and the claim each stage can support (S6 ordering).
+3. Add per-case metadata (S7) and wire the machine-readable result path.
+4. Establish the farm and flashing discipline (S3), then the pinned evidence
+   recipe (S9).
+5. Add the host-simulation job and the target stage; enforce the flaky policy
+   (S4).
+6. Publish results and trends; archive artifacts under `.axiom/runs/`.
 
 ## Acceptance
 
