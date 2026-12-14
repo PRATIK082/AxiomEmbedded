@@ -3,7 +3,7 @@ name: feature-development
 description: >
   Vertical slicing, short-lived branches, and tests-travel-with-code. Use when
   adding product features incrementally.
-version: 1.2.0
+version: 1.2.1
 domains: [all]
 platforms: [all]
 
@@ -82,11 +82,25 @@ an approved requirement slice, ends at a merged, traced feature.
 3. Reviews complete with dispositions; independence satisfied per ASIL/SIL/DAL.
 4. No dead flags, no commented-out code, no TODO-without-issue.
 
+Every gate reports one verdict from a fixed vocabulary:
+
+| Verdict | Meaning |
+|---|---|
+| PASS | Evidence exists and covers the gate; cite the artifact path |
+| FAIL | Evidence exists and shows the gate is not met |
+| NOT RUN | No attempt was made |
+| BLOCKED | An external condition prevents the attempt; state the reason |
+| INCOMPLETE | Partial evidence; state exactly what is missing |
+
+Unknown or missing evidence is never reported as PASS.
+
 ## 5. Verification of this skill (Phase 4 gate)
 
 - Standards carry number + version + clause + URL (S2).
 
-## 6. Planning modes and phase boundaries
+## 6. Planning modes, phase boundaries and stage routing
+
+### Planning modes
 
 Choose the planning mode before producing a plan. State the choice with one brief reason and let the human override it.
 
@@ -100,13 +114,79 @@ Choose the planning mode before producing a plan. State the choice with one brie
 - The plan must survive the session for handoff, audit, or coordination.
 - The work adds state, handlers, or responsibility to an already oversized module.
 
+| Signal | Mode |
+|---|---|
+| Bounded change, one subsystem, design already understood | Inline |
+| Requirements or boundaries still need discovery | Persisted |
+| Public contract, data model, or cross-system behavior changes | Persisted |
+| Several dependent subsystems with ordering constraints | Persisted |
+| The plan must survive the session for handoff or audit | Persisted |
+| A stateful change inside an already oversized module | Persisted |
+
 File count and estimated duration alone do not make work substantial. When in doubt, use an inline plan.
 
 **One rule:** when an implementation choice exists, do not write code until the human has approved a written plan. A typo or exact mechanical replacement with no choice to review may skip planning.
 
+### Phase boundaries and backflow
+
 **Phase boundaries are hard.** Discovery stops after the design record; planning stops after the approved task plan; implementation stops after the plan is executed and verified. Each next phase starts with a separate human request. Do not chain phases in one invocation even when the original request names several.
 
-**Expect backflows:** discovery may loop on new requirements; planning may return to discovery when it finds a design flaw; implementation may return to planning for a material change or to discovery when the design is wrong; verification may return to implementation for bugs. After two loops on the same issue, stop and ask whether to reconsider the approach.
+**Expect backflows:** discovery may loop on new requirements; planning may return to discovery when it finds a design flaw; implementation may return to planning for a material change or to discovery when the design is wrong; verification may return to implementation for bugs.
+
+| From | Back to | Trigger | What carries over |
+|---|---|---|---|
+| Planning | Discovery | A design flaw or a missing requirement | The finding that invalidates the design |
+| Implementation | Planning | A material scope, contract, or task-order change | The new constraint and the affected tasks |
+| Implementation | Discovery | The design itself cannot work | The evidence that the design is wrong |
+| Verification | Implementation | A bug or a failing acceptance criterion | The failing test and its output |
+
+After two loops on the same issue, stop and ask whether to reconsider the approach instead of looping a third time. Escalation means: restate the issue, show both attempts, name the assumption that failed, and offer to return to approach selection.
+
+### Stage routing
+
+This skill owns delivery; stage specialists own their decisions. Route before loading specialists.
+
+Load-first order:
+
+1. Shared contract: repository instructions and the working agreement.
+2. Durable plan state: the persisted plan or task artifact, if one exists.
+3. Project profile: target, toolchain, versions, and constraints from the project configuration.
+4. Intake: the requirement slice, its acceptance criteria, and the unknown values.
+5. Toolchain: build, test, and analysis commands with exact versions.
+6. Specialists: the skills that own each stage.
+
+Trigger precedence:
+
+- On a combined request (feature plus safety plus release), this skill takes the first route and keeps the plan; load it before overlapping specialists.
+- For a single stage with a settled plan, load the narrowest specialist directly instead of this skill.
+- Never load two diagnostics skills for one symptom: pick the log, bus, or fault owner first, then escalate.
+
+Intake gate: never invent a pin, voltage, current, memory size, library version, target revision, or upload command. Ask for the value, or proceed with a labeled assumption plus the verification step that would confirm it. Record unknown values in the plan.
+
+| Need | Owning skill | Evidence focus |
+|---|---|---|
+| Requirement slice, traceability matrix | requirements, requirements-traceability | requirement-to-test link |
+| Architecture, interfaces, impact | architecture, software-architecture, change-impact | design record and contract |
+| Implementation conventions | implementation | build and focused tests |
+| Unit and integration tests | unit-test, integration-test | test output |
+| System and HIL validation | system-test, validation | system-level evidence |
+| Safety analysis and integrity | safety | hazard and integrity evidence |
+| Review and static analysis | code-review, static-analysis | findings and dispositions |
+| Commit and release | git, release | reviewed change set |
+
+Not this skill:
+
+- Not release planning or a portfolio of features: the release workflow owns trains and cut criteria.
+- Not the safety case: safety analysis owns hazards and integrity claims; this skill only keeps the feature traceable to them.
+- Not a review: code-review owns findings and dispositions.
+- Not proof of behavior on a target: validation and system test own that evidence.
+
+Combined-workflow recipes, in default order:
+
+- General combined request: route -> discovery and design -> planning -> implementation -> verification -> review -> commit.
+- Safety-relevant feature: requirement slice -> safety impact -> design -> plan -> implement -> independent review -> validation evidence.
+- Feature on an unfamiliar codebase: codebase analysis -> discovery -> design -> plan -> implement.
+- Feature plus release: finish the feature first; release readiness is a separate gate after the completion summary.
 
 ## 7. Discovery and design
 
@@ -143,7 +223,15 @@ Write for an implementer who knows the language and framework but not this codeb
 - Grown modules: module, what it gains, why it cannot stay local (empty when none).
 - Validation: tests grouped by changed contract and boundary, plus acceptance criteria.
 
-Each task should take roughly 15-60 minutes; split larger ones. Order by behavior and real dependencies. Do not prescribe code snippets - say what and how to verify, not how to type it.
+Each task should take roughly 15-60 minutes. Size by what one implementer can finish and verify in one sitting:
+
+| Size | Signal | Action |
+|---|---|---|
+| Too small | One mechanical edit, no behavior, no test | Merge with a neighbor |
+| Right | One behavior, its tests, one validation run | Keep |
+| Too large | Several behaviors, or a whole layer | Split by behavior, not by file |
+
+Order by behavior and real dependencies. Do not prescribe code snippets - say what and how to verify, not how to type it.
 
 **Two gates before presenting a plan**
 
@@ -152,7 +240,16 @@ Each task should take roughly 15-60 minutes; split larger ones. Order by behavio
 
 **Annotation cycle.** Present the draft, wait. When the human annotates it, re-read the whole document, address every note, and update the plan. Do not create tasks or implement. Every revision invalidates prior approval. The guard "do not implement yet" is sacred.
 
-**Structured task creation.** Only after explicit approval, convert the plan into the structured task artifact. Verify: every task has an id and dependencies; dependencies form a DAG; every task has inputs, description, and validation; preserved behavior is short and explicit; file paths are specific; validation is concrete and grouped; the proportionality gate passes.
+**Structured task creation.** Only after explicit approval, convert the plan into the structured task artifact. Verify:
+
+- every task has a unique id, inputs, description, and validation;
+- every dependency names an existing task, with no self-dependency;
+- the dependency graph is acyclic - a topological sort succeeds;
+- every task is reachable from the start, with no orphans;
+- preserved behavior is short and explicit;
+- file paths are specific, and every referenced path is real or explicitly created;
+- validation is concrete and grouped by changed contract;
+- the proportionality gate passes.
 
 ## 9. Implementation
 
@@ -189,9 +286,9 @@ Prerequisites: every planned task complete, no unresolved staged or unstaged cha
 1. **Compare with the original scope and simplify before anything else.** Remove unrequested scope, duplicate concepts, single-consumer abstractions, and custom machinery that replaces sufficient platform behavior. If the implementation faithfully follows an unnecessarily large design, return to planning for a smaller approved plan.
 2. **Update documentation** - README, API docs, changelog - through the commit workflow before final validation.
 3. **Validate:** full test suite, type check, lint, build. Any failure returns to implementation.
-4. **Comprehensive review** - run the code-review skill over every changed file since the merge base, including tests, docs, and debug leftovers. Blocking findings or findings needing user approval return to implementation; non-blocking items may go to a follow-up list.
+4. **Comprehensive review, in rounds** - run the code-review skill over every changed file since the merge base, including tests, docs, and debug leftovers. Round 1 reviews the whole diff; each later round reviews only the previous round's fixes. A round with no blocking finding ends the loop; after three rounds without convergence, stop and ask. Blocking findings or findings needing user approval return to implementation; non-blocking items go to a follow-up list with a reason for leaving them.
 5. **Prepare commits** - inspect the series, use the commit skill for anything uncommitted. Do not rewrite history by default; show the range and ask before rebasing an unpublished series.
-6. **Completion summary** - feature, tests, type check, lint, review, commit count, oversized modules touched (before and after), and ready-for-PR yes/no. Open the PR only when ready and only with explicit approval.
+6. **Completion summary** - feature, tests, type check, lint, review rounds and verdict, commit count, oversized modules touched (before and after), open follow-ups, and ready-for-PR yes/no. Open the PR only when ready and only with explicit approval.
 
 ## 11. Unattended runs (optional)
 
@@ -210,7 +307,23 @@ An unattended run executes an approved persisted plan to a draft PR without furt
 
 **Loop:** select up to five unblocked tasks; implement each in a fresh subagent; commit each completed task; resolve blocked tasks through the arbiter; run a combined batch review plus full validation; commit the gate fixes; keep one-line progress reports and continue. Stop when the same task or test fails twice, the budget ends, the review stops converging, a secret scan hits, or an answer is out of bounds.
 
+Keep the durable loop state and checkpoint discipline of the human-in-the-loop skill current before long commands and on cancellation, so a stopped run resumes without re-asking.
+
 **Finish** runs the full finish sequence with the same no-questions policy: simplify, review in rounds until no blocking finding remains (each round reviews only the previous round's fixes), record decisions, run a one-time follow-up pass for non-blocking items (fix or log leave reasons), scan commits for secrets before pushing, then open a draft PR and report.
+
+## 12. Failure modes and anti-patterns
+
+| Failure | Symptom | Correction |
+|---|---|---|
+| Scope creep | Tasks with no requirement behind them | Map each task to a present requirement or delete it |
+| Layer slicing | "All drivers, no tests" in one merge | Slice by behavior, end to end |
+| Plan drift | Code no longer matches the approved plan | Stop; return to planning for a revised approval |
+| Silent design change | An interface changed during implementation | Stop; reopen discovery |
+| Test debt | "Tests in a follow-up" | Block the merge |
+| Flag rot | A flag older than its removal date | Remove the flag or record a dated exception |
+| Loop without exit | The same issue fixed three times | Escalate: reconsider the approach |
+| Unverified done | Merge claimed from a build log | Require the evidence stage that matches the claim |
+| Borrowed approval | A plan approval used to justify a commit or release | Re-ask at the commit and release gates |
 
 
 

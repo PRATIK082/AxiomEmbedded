@@ -6,6 +6,8 @@
 - [ ] Section `3. Design rules` addressed with project evidence
 - [ ] Section `4. Baselining gates (blocking)` addressed with project evidence
 - [ ] Section `5. Verification of this skill (Phase 4 gate)` addressed with project evidence
+- [ ] Section `6. Software architecture workflow` depth, decision and checkpoints evidenced
+- [ ] Section `7. Firmware project structure and dependency rules` checked
 - [ ] Assumptions, evidence links, and open questions recorded
 - [ ] No normative text copied from standards; citations are number/edition/clause only
 - [ ] Traceability links to related artifacts recorded (or N/A with reason)

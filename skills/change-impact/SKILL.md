@@ -3,7 +3,7 @@ name: change-impact
 description: >
   Trace-driven blast-radius analysis and safety trigger tests for changes. Use
   when assessing a change request or planning a hotfix.
-version: 1.2.0
+version: 1.2.1
 domains: [all]
 platforms: [all]
 
@@ -75,16 +75,89 @@ change record as a configuration item.
    tests + interface neighbors + timing re-measurement where budgets exist.
    "Full regression" is the default when the scope cannot be bounded.
 
+### Trace chain
+
+Trace the change along the whole chain, in both directions: upstream to what
+justifies it, downstream to what depends on it. Each link records an identifier,
+a path, and a revision.
+
+| Link | Question | Recorded as |
+|---|---|---|
+| Requirement | Which requirement does the change serve or alter? | Requirement id and revision |
+| Design | Which design element, interface, or architecture decision describes it? | Design section or ADR id |
+| Code | Which source, generated code, or configuration implements it? | File path and symbol |
+| Tests | Which tests prove it, and which tests assume the old behavior? | Test ids and current verdicts |
+| Safety/security artifacts | Which hazard analysis, safety goal, failure mode, threat model, or control is affected? | Artifact id and clause |
+| Calibration/configuration | Which parameter, dataset, or build option changes? | Parameter name and value range |
+| Documentation | Which manual, interface description, or release note is now wrong? | Document and section |
+
+An unresolvable link is recorded as a gap with the search that failed; it is
+never silently skipped.
+
+### Impact classification
+
+Classify every change before proposing work. When in doubt, choose the higher
+class and record why. A change may carry several classes; the highest governs.
+
+| Class | Definition | Minimum evidence | Approval |
+|---|---|---|---|
+| none | No behavior or artifact outside the changed comment or document; no consumer reads it. | Explicit argument plus the search that found no consumers | Author |
+| local | Behavior changes inside one unit; no interface, timing, or stored data changes. | Affected unit tests and build | Peer review |
+| interface | Any contract changes: data type, signal, message, API, timing budget, memory layout, configuration schema. | Tests of every consumer, integration tests, compatibility statement (backward compatible, or breaking with a migration) | Owner of each consumer interface |
+| safety/security | Touches a safety goal, safety mechanism, integrity-tagged element, security boundary, cryptography, boot chain, or a tool that builds them. | Trigger decision, impact assessment, updated safety or security case, independent review, regression of the required verification | Independent safety or security authority |
+
+### Declared change scope
+
+Before analysis, write the declared scope: the change request, the artifacts
+expected to change, and the artifacts expected not to change. Then:
+
+- Every artifact discovered by tracing is either added to the declared scope with
+  a reason, or deferred with an owner, a reason, and a follow-up id.
+- Nothing falls out silently. An artifact that must change but is out of scope
+  stops the change until the scope is re-declared and approved.
+- Generated files are named by their generator; they are regenerated, never
+  hand-edited.
+- A change that alters a contract without declaring the interface class is a
+  scope violation even when the tests pass.
+
+### Re-verification mapping
+
+| Class | Re-verification |
+|---|---|
+| none | None; state the argument |
+| local | Unit tests of the changed unit plus build |
+| interface | All consumer tests, integration tests, timing re-measurement where a budget exists, and the compatibility check |
+| safety/security | The safety or security case delta, the verification required by the integrity level, and independent confirmation |
+
+When scope cannot be bounded, full regression is the default: a decision with its
+cost stated, not a silent fallback.
+
 ## 4. Change record and gates (blocking)
 
-The change record carries: description, rationale, blast-radius query result,
-expert sign-offs, re-verification list with results, and approval. Gates:
+The change record carries: description, rationale, impact classification with
+justification, trace chain (with gaps), declared scope ledger, blast-radius query
+result, expert sign-offs, safety/security trigger decision, re-verification list
+with results, and approval. Gates:
 
 1. Impact statement complete with trace query attached.
-2. Safety/security trigger decision recorded.
-3. Re-verification executed green; suspect links cleared.
-4. Approval by an authority independent of the implementer for
+2. Impact class justified; the highest applicable class governs.
+3. Declared scope ledger complete: every discovered artifact in scope or deferred
+   with an owner and a reason.
+4. Safety/security trigger decision recorded.
+5. Re-verification executed green; suspect links cleared.
+6. Approval by an authority independent of the implementer for
    safety/security-relevant changes.
+
+## Common failure modes
+- Optimistic impact statement: "small fix" with no trace query. Require the trace table.
+- Missing consumer: a renamed signal with one consumer missed. Search by name and by interface, and list the searches performed.
+- Calibration forgotten: a code change without the parameter or dataset delta.
+- Generated code hand-edited: name the generator and regenerate.
+- Silent scope absorption: extra files changed without a scope update. Diff the scope ledger against the actual change.
+- Tests re-run but not updated: an expected value still encodes the old behavior. Flag every test whose assertions must change.
+- Safety trigger answered "no" without evidence: record the criteria applied and the search behind the answer.
+- Impact class downgraded to avoid approval: the highest applicable class governs; a downgrade needs a recorded argument and the approver's agreement.
+- Stale evidence: the change was rebased or the tree moved after verification. Compare snapshots and re-verify.
 
 ## 5. Verification of this skill (Phase 4 gate)
 
