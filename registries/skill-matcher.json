@@ -1,0 +1,3480 @@
+{
+  "schema_version": 1,
+  "skills": [
+    {
+      "id": "adas",
+      "keywords": [
+        "adas",
+        "legacy"
+      ],
+      "path": "skills/adas",
+      "weight": 1.0
+    },
+    {
+      "id": "ai-validation",
+      "keywords": [
+        "ai",
+        "legacy",
+        "validation"
+      ],
+      "path": "skills/ai-validation",
+      "weight": 1.0
+    },
+    {
+      "id": "architecture",
+      "keywords": [
+        "architecture",
+        "legacy"
+      ],
+      "path": "skills/architecture",
+      "weight": 1.0
+    },
+    {
+      "id": "automotive-body",
+      "keywords": [
+        "automotive",
+        "body",
+        "legacy"
+      ],
+      "path": "skills/automotive-body",
+      "weight": 1.0
+    },
+    {
+      "id": "automotive-cockpit",
+      "keywords": [
+        "automotive",
+        "cockpit",
+        "legacy"
+      ],
+      "path": "skills/automotive-cockpit",
+      "weight": 1.0
+    },
+    {
+      "id": "automotive-coding",
+      "keywords": [
+        "automotive",
+        "coding",
+        "legacy"
+      ],
+      "path": "skills/automotive-coding",
+      "weight": 1.0
+    },
+    {
+      "id": "automotive-cybersecurity",
+      "keywords": [
+        "automotive",
+        "cybersecurity",
+        "legacy"
+      ],
+      "path": "skills/automotive-cybersecurity",
+      "weight": 1.0
+    },
+    {
+      "id": "automotive-diagnostics",
+      "keywords": [
+        "automotive",
+        "diagnostics",
+        "legacy"
+      ],
+      "path": "skills/automotive-diagnostics",
+      "weight": 1.0
+    },
+    {
+      "id": "automotive-middleware",
+      "keywords": [
+        "automotive",
+        "legacy",
+        "middleware"
+      ],
+      "path": "skills/automotive-middleware",
+      "weight": 1.0
+    },
+    {
+      "id": "automotive-networks",
+      "keywords": [
+        "automotive",
+        "legacy",
+        "networks"
+      ],
+      "path": "skills/automotive-networks",
+      "weight": 1.0
+    },
+    {
+      "id": "automotive-ota",
+      "keywords": [
+        "automotive",
+        "legacy",
+        "ota"
+      ],
+      "path": "skills/automotive-ota",
+      "weight": 1.0
+    },
+    {
+      "id": "automotive-spice",
+      "keywords": [
+        "automotive",
+        "legacy",
+        "spice"
+      ],
+      "path": "skills/automotive-spice",
+      "weight": 1.0
+    },
+    {
+      "id": "automotive-vcycle",
+      "keywords": [
+        "automotive",
+        "legacy",
+        "vcycle"
+      ],
+      "path": "skills/automotive-vcycle",
+      "weight": 1.0
+    },
+    {
+      "id": "autosar",
+      "keywords": [
+        "autosar",
+        "legacy"
+      ],
+      "path": "skills/autosar",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-adas-perception-pipeline",
+      "keywords": [
+        "adas",
+        "design",
+        "perception",
+        "pipeline"
+      ],
+      "path": "skills/axiom-adas-perception-pipeline",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-adas-validation",
+      "keywords": [
+        "adas",
+        "planning",
+        "validation",
+        "verification"
+      ],
+      "path": "skills/axiom-adas-validation",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-aerospace-code-review",
+      "keywords": [
+        "aerospace",
+        "code",
+        "implementation",
+        "review",
+        "skill"
+      ],
+      "path": "skills/axiom-aerospace-code-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-aerospace-defense-safety-review",
+      "keywords": [
+        "aerospace",
+        "defense",
+        "review",
+        "safety"
+      ],
+      "path": "skills/axiom-aerospace-defense-safety-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-aerospace-do178c-workflow",
+      "keywords": [
+        "178c",
+        "aerospace",
+        "do",
+        "do178c",
+        "implementation",
+        "lifecycle",
+        "skill",
+        "software",
+        "workflow"
+      ],
+      "path": "skills/axiom-aerospace-do178c-workflow",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-aerospace-do254-hardware",
+      "keywords": [
+        "254",
+        "aerospace",
+        "assurance",
+        "design",
+        "do",
+        "do254",
+        "hardware",
+        "implementation",
+        "skill"
+      ],
+      "path": "skills/axiom-aerospace-do254-hardware",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-aerospace-requirements-allocation",
+      "keywords": [
+        "aerospace",
+        "allocation",
+        "implementation",
+        "requirements",
+        "skill"
+      ],
+      "path": "skills/axiom-aerospace-requirements-allocation",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-aerospace-requirements-analysis",
+      "keywords": [
+        "aerospace",
+        "analysis",
+        "implementation",
+        "requirements",
+        "skill"
+      ],
+      "path": "skills/axiom-aerospace-requirements-analysis",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-aerospace-standards-applicability",
+      "keywords": [
+        "aerospace",
+        "applicability",
+        "implementation",
+        "skill",
+        "standards"
+      ],
+      "path": "skills/axiom-aerospace-standards-applicability",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-agent-evaluation",
+      "keywords": [
+        "agent",
+        "evaluation",
+        "implementation",
+        "platform",
+        "skill"
+      ],
+      "path": "skills/axiom-agent-evaluation",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-agent-observability",
+      "keywords": [
+        "agent",
+        "implementation",
+        "observability",
+        "platform",
+        "skill"
+      ],
+      "path": "skills/axiom-agent-observability",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-agent-red-teaming",
+      "keywords": [
+        "agent",
+        "all",
+        "implementation",
+        "red",
+        "skill",
+        "teaming"
+      ],
+      "path": "skills/axiom-agent-red-teaming",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-agents-md-generator",
+      "keywords": [
+        "agents",
+        "all",
+        "generator",
+        "implementation",
+        "md",
+        "skill"
+      ],
+      "path": "skills/axiom-agents-md-generator",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-ansi-r1506-compliance-matrix",
+      "keywords": [
+        "06",
+        "ansi",
+        "compliance",
+        "matrix",
+        "r15",
+        "r1506",
+        "ria"
+      ],
+      "path": "skills/axiom-ansi-r1506-compliance-matrix",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-ansi-r1506-compliance-matrix-review",
+      "keywords": [
+        "06",
+        "ansi",
+        "compliance",
+        "matrix",
+        "r15",
+        "r1506",
+        "review",
+        "ria"
+      ],
+      "path": "skills/axiom-ansi-r1506-compliance-matrix-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-api-design",
+      "keywords": [
+        "all",
+        "api",
+        "design",
+        "implementation",
+        "review",
+        "skill"
+      ],
+      "path": "skills/axiom-api-design",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-architecture-decision-records",
+      "keywords": [
+        "architecture",
+        "decision",
+        "legacy",
+        "records"
+      ],
+      "path": "skills/axiom-architecture-decision-records",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-automotive-code-review",
+      "keywords": [
+        "automotive",
+        "code",
+        "implementation",
+        "review",
+        "skill"
+      ],
+      "path": "skills/axiom-automotive-code-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-automotive-ethernet-someip",
+      "keywords": [
+        "automotive",
+        "design",
+        "ethernet",
+        "ip",
+        "networks",
+        "some",
+        "someip"
+      ],
+      "path": "skills/axiom-automotive-ethernet-someip",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-automotive-release-readiness",
+      "keywords": [
+        "automotive",
+        "readiness",
+        "release"
+      ],
+      "path": "skills/axiom-automotive-release-readiness",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-automotive-requirements-allocation",
+      "keywords": [
+        "allocation",
+        "automotive",
+        "implementation",
+        "requirements",
+        "skill"
+      ],
+      "path": "skills/axiom-automotive-requirements-allocation",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-automotive-requirements-analysis",
+      "keywords": [
+        "analysis",
+        "automotive",
+        "implementation",
+        "requirements",
+        "skill"
+      ],
+      "path": "skills/axiom-automotive-requirements-analysis",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-automotive-standards-applicability",
+      "keywords": [
+        "applicability",
+        "automotive",
+        "implementation",
+        "skill",
+        "standards"
+      ],
+      "path": "skills/axiom-automotive-standards-applicability",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-automotive-verification",
+      "keywords": [
+        "automotive",
+        "implementation",
+        "skill",
+        "verification"
+      ],
+      "path": "skills/axiom-automotive-verification",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-autosar-adaptive-deployment",
+      "keywords": [
+        "adaptive",
+        "autosar",
+        "autosar-adaptive",
+        "deployment"
+      ],
+      "path": "skills/axiom-autosar-adaptive-deployment",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-autosar-classic-architecture",
+      "keywords": [
+        "architecture",
+        "autosar",
+        "autosar-classic",
+        "classic",
+        "review"
+      ],
+      "path": "skills/axiom-autosar-classic-architecture",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-autosar-classic-bsw-integration",
+      "keywords": [
+        "autosar",
+        "autosar-classic",
+        "bsw",
+        "classic",
+        "integration"
+      ],
+      "path": "skills/axiom-autosar-classic-bsw-integration",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-autosar-com-stack",
+      "keywords": [
+        "autosar",
+        "autosar-classic",
+        "classic",
+        "com",
+        "configuration",
+        "review",
+        "stack"
+      ],
+      "path": "skills/axiom-autosar-com-stack",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-autosar-os-config",
+      "keywords": [
+        "autosar",
+        "autosar-classic",
+        "classic",
+        "config",
+        "configuration",
+        "os",
+        "review"
+      ],
+      "path": "skills/axiom-autosar-os-config",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-autosar-rte-design",
+      "keywords": [
+        "autosar",
+        "autosar-classic",
+        "classic",
+        "design",
+        "rte"
+      ],
+      "path": "skills/axiom-autosar-rte-design",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-behavior-tree-spec",
+      "keywords": [
+        "behavior",
+        "design",
+        "middleware",
+        "spec",
+        "specification",
+        "tree"
+      ],
+      "path": "skills/axiom-behavior-tree-spec",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-behavior-tree-spec-review",
+      "keywords": [
+        "behavior",
+        "design",
+        "middleware",
+        "review",
+        "spec",
+        "specification",
+        "tree"
+      ],
+      "path": "skills/axiom-behavior-tree-spec-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-bms-design",
+      "keywords": [
+        "bms",
+        "control",
+        "design"
+      ],
+      "path": "skills/axiom-bms-design",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-bms-diagnostics",
+      "keywords": [
+        "bms",
+        "design",
+        "diagnostics",
+        "hil",
+        "test",
+        "verification"
+      ],
+      "path": "skills/axiom-bms-diagnostics",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-bus-protocol-validation",
+      "keywords": [
+        "ble",
+        "bus",
+        "can",
+        "ethernet",
+        "i2c",
+        "protocol",
+        "routines",
+        "spi",
+        "uart",
+        "validation",
+        "verification"
+      ],
+      "path": "skills/axiom-bus-protocol-validation",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-can-network-design",
+      "keywords": [
+        "can",
+        "design",
+        "network",
+        "networks"
+      ],
+      "path": "skills/axiom-can-network-design",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-can-stack-integration",
+      "keywords": [
+        "can",
+        "integration",
+        "networks",
+        "stack"
+      ],
+      "path": "skills/axiom-can-stack-integration",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-chaos-engineering",
+      "keywords": [
+        "all",
+        "chaos",
+        "engineering",
+        "implementation",
+        "skill"
+      ],
+      "path": "skills/axiom-chaos-engineering",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-clean-ai-slop",
+      "keywords": [
+        "ai",
+        "all",
+        "clean",
+        "implementation",
+        "skill",
+        "slop"
+      ],
+      "path": "skills/axiom-clean-ai-slop",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-cli-developer",
+      "keywords": [
+        "all",
+        "cli",
+        "developer",
+        "implementation",
+        "skill"
+      ],
+      "path": "skills/axiom-cli-developer",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-cloud-architecture",
+      "keywords": [
+        "architecture",
+        "cloud",
+        "implementation",
+        "platform",
+        "skill"
+      ],
+      "path": "skills/axiom-cloud-architecture",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-cobot-hand-guiding",
+      "keywords": [
+        "cobot",
+        "design",
+        "guiding",
+        "hand",
+        "robot",
+        "robot-safety",
+        "safety"
+      ],
+      "path": "skills/axiom-cobot-hand-guiding",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-cobot-hand-guiding-review",
+      "keywords": [
+        "cobot",
+        "design",
+        "guiding",
+        "hand",
+        "review",
+        "robot",
+        "robot-safety",
+        "safety"
+      ],
+      "path": "skills/axiom-cobot-hand-guiding-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-code-documenter",
+      "keywords": [
+        "all",
+        "code",
+        "documenter",
+        "implementation",
+        "skill"
+      ],
+      "path": "skills/axiom-code-documenter",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-code-explainer",
+      "keywords": [
+        "all",
+        "code",
+        "explainer",
+        "illustrated",
+        "implementation",
+        "skill"
+      ],
+      "path": "skills/axiom-code-explainer",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-code-reviewer",
+      "keywords": [
+        "all",
+        "code",
+        "implementation",
+        "reviewer",
+        "skill"
+      ],
+      "path": "skills/axiom-code-reviewer",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-context-engineering",
+      "keywords": [
+        "budget",
+        "context",
+        "engineering",
+        "implementation",
+        "platform",
+        "prompt",
+        "skill"
+      ],
+      "path": "skills/axiom-context-engineering",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-cross-domain-traceability",
+      "keywords": [
+        "cross",
+        "domain",
+        "implementation",
+        "skill",
+        "traceability"
+      ],
+      "path": "skills/axiom-cross-domain-traceability",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-cto-advisor",
+      "keywords": [
+        "advisor",
+        "all",
+        "cto",
+        "debt",
+        "dora",
+        "implementation",
+        "scaling",
+        "skill",
+        "tech"
+      ],
+      "path": "skills/axiom-cto-advisor",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-data-pipeline",
+      "keywords": [
+        "data",
+        "embedded",
+        "generic",
+        "implementation",
+        "pipeline",
+        "skill"
+      ],
+      "path": "skills/axiom-data-pipeline",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-database-optimization",
+      "keywords": [
+        "all",
+        "database",
+        "implementation",
+        "optimization",
+        "skill"
+      ],
+      "path": "skills/axiom-database-optimization",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-dataset-documentation",
+      "keywords": [
+        "ai",
+        "ai-data",
+        "data",
+        "dataset",
+        "documentation"
+      ],
+      "path": "skills/axiom-dataset-documentation",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-dataset-documentation-review",
+      "keywords": [
+        "ai",
+        "ai-data",
+        "data",
+        "dataset",
+        "documentation",
+        "review"
+      ],
+      "path": "skills/axiom-dataset-documentation-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-debugging-wizard",
+      "keywords": [
+        "all",
+        "debugging",
+        "implementation",
+        "skill",
+        "wizard"
+      ],
+      "path": "skills/axiom-debugging-wizard",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-declaration-of-conformity",
+      "keywords": [
+        "compliance",
+        "conformity",
+        "declaration",
+        "pack"
+      ],
+      "path": "skills/axiom-declaration-of-conformity",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-declaration-of-conformity-review",
+      "keywords": [
+        "compliance",
+        "conformity",
+        "declaration",
+        "pack",
+        "review"
+      ],
+      "path": "skills/axiom-declaration-of-conformity-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-deployment-readiness",
+      "keywords": [
+        "deployment",
+        "embedded",
+        "generic",
+        "implementation",
+        "readiness",
+        "skill"
+      ],
+      "path": "skills/axiom-deployment-readiness",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-diagnosing-bugs",
+      "keywords": [
+        "all",
+        "bugs",
+        "cause",
+        "diagnosing",
+        "implementation",
+        "root",
+        "skill",
+        "systematic"
+      ],
+      "path": "skills/axiom-diagnosing-bugs",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-diagnostics-doip",
+      "keywords": [
+        "diagnostics",
+        "doip",
+        "integration"
+      ],
+      "path": "skills/axiom-diagnostics-doip",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-diagnostics-uds",
+      "keywords": [
+        "design",
+        "diagnostics",
+        "uds",
+        "validation",
+        "verification"
+      ],
+      "path": "skills/axiom-diagnostics-uds",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-digital-filtering",
+      "keywords": [
+        "data",
+        "digital",
+        "filtering",
+        "fir",
+        "fixed-point",
+        "iir",
+        "implementation",
+        "median",
+        "sensor"
+      ],
+      "path": "skills/axiom-digital-filtering",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-doc-coauthoring",
+      "keywords": [
+        "all",
+        "authoring",
+        "co",
+        "coauthoring",
+        "doc",
+        "document",
+        "implementation",
+        "skill"
+      ],
+      "path": "skills/axiom-doc-coauthoring",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-document-skills",
+      "keywords": [
+        "all",
+        "document",
+        "docx",
+        "implementation",
+        "pdf",
+        "pptx",
+        "skill",
+        "skills",
+        "xlsx"
+      ],
+      "path": "skills/axiom-document-skills",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-embedded-cicd",
+      "keywords": [
+        "cd",
+        "ci",
+        "cicd",
+        "design",
+        "embedded",
+        "legacy",
+        "pipeline"
+      ],
+      "path": "skills/axiom-embedded-cicd",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-embedded-firmware-bringup",
+      "keywords": [
+        "bring",
+        "bringup",
+        "embedded",
+        "firmware",
+        "implementation",
+        "up"
+      ],
+      "path": "skills/axiom-embedded-firmware-bringup",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-energy-grid-interface",
+      "keywords": [
+        "energy",
+        "grid",
+        "implementation",
+        "industrial",
+        "interface",
+        "inverter",
+        "skill",
+        "smart"
+      ],
+      "path": "skills/axiom-energy-grid-interface",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-eoat-spec",
+      "keywords": [
+        "arm",
+        "cell",
+        "cell-integration",
+        "design",
+        "end",
+        "eoat",
+        "integration",
+        "spec",
+        "specification",
+        "tooling"
+      ],
+      "path": "skills/axiom-eoat-spec",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-eoat-spec-review",
+      "keywords": [
+        "arm",
+        "cell",
+        "cell-integration",
+        "design",
+        "end",
+        "eoat",
+        "integration",
+        "review",
+        "spec",
+        "specification",
+        "tooling"
+      ],
+      "path": "skills/axiom-eoat-spec-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-firmware-lifecycle",
+      "keywords": [
+        "attestation",
+        "build",
+        "firmware",
+        "flash",
+        "lifecycle",
+        "management",
+        "openocd",
+        "target",
+        "validation",
+        "verification"
+      ],
+      "path": "skills/axiom-firmware-lifecycle",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-fleet-manager-architecture",
+      "keywords": [
+        "architecture",
+        "design",
+        "fleet",
+        "manager",
+        "motion",
+        "motion-navigation",
+        "navigation"
+      ],
+      "path": "skills/axiom-fleet-manager-architecture",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-fleet-manager-architecture-review",
+      "keywords": [
+        "architecture",
+        "design",
+        "fleet",
+        "manager",
+        "motion",
+        "motion-navigation",
+        "navigation",
+        "review"
+      ],
+      "path": "skills/axiom-fleet-manager-architecture-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-framework-arduino",
+      "keywords": [
+        "arduino",
+        "engineering",
+        "framework",
+        "implementation",
+        "mcu"
+      ],
+      "path": "skills/axiom-framework-arduino",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-framework-esp-idf",
+      "keywords": [
+        "engineering",
+        "esp",
+        "esp-idf",
+        "esp32",
+        "framework",
+        "idf",
+        "implementation"
+      ],
+      "path": "skills/axiom-framework-esp-idf",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-framework-zephyr",
+      "keywords": [
+        "engineering",
+        "framework",
+        "implementation",
+        "rtos",
+        "zephyr"
+      ],
+      "path": "skills/axiom-framework-zephyr",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-frontend-design",
+      "keywords": [
+        "all",
+        "design",
+        "frontend",
+        "implementation",
+        "skill"
+      ],
+      "path": "skills/axiom-frontend-design",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-functional-safety",
+      "keywords": [
+        "functional",
+        "safety",
+        "workflow"
+      ],
+      "path": "skills/axiom-functional-safety",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-git-commit-plan",
+      "keywords": [
+        "all",
+        "bisectable",
+        "commit",
+        "git",
+        "implementation",
+        "plan",
+        "series",
+        "skill"
+      ],
+      "path": "skills/axiom-git-commit-plan",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-graphql-architect",
+      "keywords": [
+        "all",
+        "architect",
+        "graphql",
+        "implementation",
+        "skill"
+      ],
+      "path": "skills/axiom-graphql-architect",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-hardware-aware-checks",
+      "keywords": [
+        "aware",
+        "checks",
+        "firmware",
+        "generation",
+        "hardware",
+        "pre",
+        "pre-generation",
+        "verification"
+      ],
+      "path": "skills/axiom-hardware-aware-checks",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-hazard-risk",
+      "keywords": [
+        "analysis",
+        "assessment",
+        "assurance",
+        "hazard",
+        "risk",
+        "safety"
+      ],
+      "path": "skills/axiom-hazard-risk",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-hazard-risk-review",
+      "keywords": [
+        "analysis",
+        "assessment",
+        "assurance",
+        "hazard",
+        "review",
+        "risk",
+        "safety"
+      ],
+      "path": "skills/axiom-hazard-risk-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-hil-test-planning",
+      "keywords": [
+        "hil",
+        "planning",
+        "test",
+        "testing",
+        "verification"
+      ],
+      "path": "skills/axiom-hil-test-planning",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-hmi-and-actuators",
+      "keywords": [
+        "actuators",
+        "display",
+        "engineering",
+        "estop",
+        "hmi",
+        "implementation",
+        "keypad",
+        "motor",
+        "relay"
+      ],
+      "path": "skills/axiom-hmi-and-actuators",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-human-in-the-loop",
+      "keywords": [
+        "human",
+        "implementation",
+        "loop",
+        "orchestration",
+        "platform",
+        "skill"
+      ],
+      "path": "skills/axiom-human-in-the-loop",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-hw-interface-control",
+      "keywords": [
+        "abstraction",
+        "bench",
+        "control",
+        "hardware",
+        "hil",
+        "hw",
+        "interface",
+        "safety",
+        "scpi",
+        "validation",
+        "verification"
+      ],
+      "path": "skills/axiom-hw-interface-control",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-iec62061-sil",
+      "keywords": [
+        "62061",
+        "assessment",
+        "compliance",
+        "determination",
+        "iec",
+        "iec62061",
+        "sil"
+      ],
+      "path": "skills/axiom-iec62061-sil",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-iec62061-sil-review",
+      "keywords": [
+        "62061",
+        "assessment",
+        "compliance",
+        "determination",
+        "iec",
+        "iec62061",
+        "review",
+        "sil"
+      ],
+      "path": "skills/axiom-iec62061-sil-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-iec62443-risk-assessment",
+      "keywords": [
+        "62443",
+        "assessment",
+        "iec",
+        "iec62443",
+        "ot",
+        "ot-security",
+        "risk",
+        "security"
+      ],
+      "path": "skills/axiom-iec62443-risk-assessment",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-iec62443-risk-assessment-review",
+      "keywords": [
+        "62443",
+        "assessment",
+        "iec",
+        "iec62443",
+        "ot",
+        "ot-security",
+        "review",
+        "risk",
+        "security"
+      ],
+      "path": "skills/axiom-iec62443-risk-assessment-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-improve-codebase-architecture",
+      "keywords": [
+        "all",
+        "architecture",
+        "codebase",
+        "implementation",
+        "improve",
+        "skill"
+      ],
+      "path": "skills/axiom-improve-codebase-architecture",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-industrial-control-review",
+      "keywords": [
+        "control",
+        "industrial",
+        "review"
+      ],
+      "path": "skills/axiom-industrial-control-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-interface-contract-design",
+      "keywords": [
+        "contract",
+        "design",
+        "interface",
+        "legacy"
+      ],
+      "path": "skills/axiom-interface-contract-design",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-interlock-estop-architecture",
+      "keywords": [
+        "architecture",
+        "design",
+        "estop",
+        "interlock",
+        "robot",
+        "robot-safety",
+        "safety",
+        "stop"
+      ],
+      "path": "skills/axiom-interlock-estop-architecture",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-interlock-estop-architecture-review",
+      "keywords": [
+        "architecture",
+        "design",
+        "estop",
+        "interlock",
+        "review",
+        "robot",
+        "robot-safety",
+        "safety",
+        "stop"
+      ],
+      "path": "skills/axiom-interlock-estop-architecture-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-iot-connectivity-stack",
+      "keywords": [
+        "connectivity",
+        "embedded",
+        "generic",
+        "implementation",
+        "iot",
+        "skill",
+        "stack"
+      ],
+      "path": "skills/axiom-iot-connectivity-stack",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-iso10218-compliance-matrix",
+      "keywords": [
+        "10218",
+        "compliance",
+        "iso",
+        "iso10218",
+        "matrix"
+      ],
+      "path": "skills/axiom-iso10218-compliance-matrix",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-iso10218-compliance-matrix-review",
+      "keywords": [
+        "10218",
+        "compliance",
+        "iso",
+        "iso10218",
+        "matrix",
+        "review"
+      ],
+      "path": "skills/axiom-iso10218-compliance-matrix-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-iso12100-risk-assessment",
+      "keywords": [
+        "12100",
+        "assessment",
+        "compliance",
+        "iso",
+        "iso12100",
+        "risk"
+      ],
+      "path": "skills/axiom-iso12100-risk-assessment",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-iso12100-risk-assessment-review",
+      "keywords": [
+        "12100",
+        "assessment",
+        "compliance",
+        "iso",
+        "iso12100",
+        "review",
+        "risk"
+      ],
+      "path": "skills/axiom-iso12100-risk-assessment-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-iso13849-plr",
+      "keywords": [
+        "13849",
+        "design",
+        "determination",
+        "iso",
+        "iso13849",
+        "plr",
+        "robot",
+        "robot-safety",
+        "safety"
+      ],
+      "path": "skills/axiom-iso13849-plr",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-iso13849-plr-review",
+      "keywords": [
+        "13849",
+        "design",
+        "determination",
+        "iso",
+        "iso13849",
+        "plr",
+        "review",
+        "robot",
+        "robot-safety",
+        "safety"
+      ],
+      "path": "skills/axiom-iso13849-plr-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-iso15066-biomechanical-limits",
+      "keywords": [
+        "15066",
+        "assessment",
+        "biomechanical",
+        "iso",
+        "iso15066",
+        "limits",
+        "robot",
+        "robot-safety",
+        "safety",
+        "ts"
+      ],
+      "path": "skills/axiom-iso15066-biomechanical-limits",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-iso15066-biomechanical-limits-review",
+      "keywords": [
+        "15066",
+        "assessment",
+        "biomechanical",
+        "iso",
+        "iso15066",
+        "limits",
+        "review",
+        "robot",
+        "robot-safety",
+        "safety",
+        "ts"
+      ],
+      "path": "skills/axiom-iso15066-biomechanical-limits-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-iso3691-4-risk-assessment",
+      "keywords": [
+        "3691",
+        "assessment",
+        "compliance",
+        "iso",
+        "iso3691",
+        "risk"
+      ],
+      "path": "skills/axiom-iso3691-4-risk-assessment",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-iso3691-4-risk-assessment-review",
+      "keywords": [
+        "3691",
+        "assessment",
+        "compliance",
+        "iso",
+        "iso3691",
+        "review",
+        "risk"
+      ],
+      "path": "skills/axiom-iso3691-4-risk-assessment-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-iso9283-performance-test",
+      "keywords": [
+        "9283",
+        "cell",
+        "cell-integration",
+        "integration",
+        "iso",
+        "iso9283",
+        "performance",
+        "test",
+        "verification"
+      ],
+      "path": "skills/axiom-iso9283-performance-test",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-iso9283-performance-test-review",
+      "keywords": [
+        "9283",
+        "cell",
+        "cell-integration",
+        "integration",
+        "iso",
+        "iso9283",
+        "performance",
+        "review",
+        "test",
+        "verification"
+      ],
+      "path": "skills/axiom-iso9283-performance-test-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-kubernetes-edge",
+      "keywords": [
+        "edge",
+        "implementation",
+        "kubernetes",
+        "platform",
+        "skill"
+      ],
+      "path": "skills/axiom-kubernetes-edge",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-legacy-modernizer",
+      "keywords": [
+        "all",
+        "implementation",
+        "legacy",
+        "modernizer",
+        "skill"
+      ],
+      "path": "skills/axiom-legacy-modernizer",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-loto-procedure",
+      "keywords": [
+        "cell",
+        "cell-integration",
+        "integration",
+        "lockout",
+        "loto",
+        "procedure",
+        "tagout"
+      ],
+      "path": "skills/axiom-loto-procedure",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-loto-procedure-review",
+      "keywords": [
+        "cell",
+        "cell-integration",
+        "integration",
+        "lockout",
+        "loto",
+        "procedure",
+        "review",
+        "tagout"
+      ],
+      "path": "skills/axiom-loto-procedure-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-machinery-safety-lifecycle-plan",
+      "keywords": [
+        "compliance",
+        "lifecycle",
+        "machinery",
+        "plan",
+        "safety"
+      ],
+      "path": "skills/axiom-machinery-safety-lifecycle-plan",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-machinery-safety-lifecycle-plan-review",
+      "keywords": [
+        "compliance",
+        "lifecycle",
+        "machinery",
+        "plan",
+        "review",
+        "safety"
+      ],
+      "path": "skills/axiom-machinery-safety-lifecycle-plan-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-mcp-builder",
+      "keywords": [
+        "builder",
+        "implementation",
+        "mcp",
+        "platform",
+        "server",
+        "skill"
+      ],
+      "path": "skills/axiom-mcp-builder",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-mcp-developer",
+      "keywords": [
+        "developer",
+        "implementation",
+        "mcp",
+        "platform",
+        "skill"
+      ],
+      "path": "skills/axiom-mcp-developer",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-mcp-security-testing",
+      "keywords": [
+        "all",
+        "implementation",
+        "mcp",
+        "security",
+        "skill",
+        "testing"
+      ],
+      "path": "skills/axiom-mcp-security-testing",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-medical-iec62304-lifecycle",
+      "keywords": [
+        "62304",
+        "iec",
+        "iec62304",
+        "implementation",
+        "industrial",
+        "lifecycle",
+        "medical",
+        "skill",
+        "software"
+      ],
+      "path": "skills/axiom-medical-iec62304-lifecycle",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-memory-and-performance-analysis",
+      "keywords": [
+        "analysis",
+        "memory",
+        "performance",
+        "verification"
+      ],
+      "path": "skills/axiom-memory-and-performance-analysis",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-microservices-architect",
+      "keywords": [
+        "all",
+        "architect",
+        "implementation",
+        "microservices",
+        "skill"
+      ],
+      "path": "skills/axiom-microservices-architect",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-mil-sil-hil-testing",
+      "keywords": [
+        "hil",
+        "legacy",
+        "mil",
+        "sil",
+        "testing"
+      ],
+      "path": "skills/axiom-mil-sil-hil-testing",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-misra-c-cpp-review",
+      "keywords": [
+        "cpp",
+        "legacy",
+        "misra",
+        "review"
+      ],
+      "path": "skills/axiom-misra-c-cpp-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-model-card",
+      "keywords": [
+        "ai",
+        "ai-data",
+        "card",
+        "data",
+        "documentation",
+        "model"
+      ],
+      "path": "skills/axiom-model-card",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-model-card-review",
+      "keywords": [
+        "ai",
+        "ai-data",
+        "card",
+        "data",
+        "documentation",
+        "model",
+        "review"
+      ],
+      "path": "skills/axiom-model-card-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-monitoring-observability",
+      "keywords": [
+        "implementation",
+        "monitoring",
+        "observability",
+        "platform",
+        "skill"
+      ],
+      "path": "skills/axiom-monitoring-observability",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-multi-agent-orchestration",
+      "keywords": [
+        "agent",
+        "implementation",
+        "multi",
+        "orchestration",
+        "platform",
+        "skill"
+      ],
+      "path": "skills/axiom-multi-agent-orchestration",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-multi-sensor-synchronization",
+      "keywords": [
+        "clock-domain",
+        "fusion",
+        "implementation",
+        "multi",
+        "multi-sensor",
+        "sensor",
+        "synchronization",
+        "trigger"
+      ],
+      "path": "skills/axiom-multi-sensor-synchronization",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-nav2-config",
+      "keywords": [
+        "config",
+        "configuration",
+        "design",
+        "motion",
+        "motion-navigation",
+        "nav2",
+        "navigation"
+      ],
+      "path": "skills/axiom-nav2-config",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-nav2-config-review",
+      "keywords": [
+        "config",
+        "configuration",
+        "design",
+        "motion",
+        "motion-navigation",
+        "nav2",
+        "navigation",
+        "review"
+      ],
+      "path": "skills/axiom-nav2-config-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-operating-envelope",
+      "keywords": [
+        "cell",
+        "cell-integration",
+        "definition",
+        "design",
+        "envelope",
+        "integration",
+        "operating"
+      ],
+      "path": "skills/axiom-operating-envelope",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-operating-envelope-review",
+      "keywords": [
+        "cell",
+        "cell-integration",
+        "definition",
+        "design",
+        "envelope",
+        "integration",
+        "operating",
+        "review"
+      ],
+      "path": "skills/axiom-operating-envelope-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-operator-training-matrix",
+      "keywords": [
+        "cell",
+        "cell-integration",
+        "integration",
+        "matrix",
+        "operator",
+        "procedure",
+        "training"
+      ],
+      "path": "skills/axiom-operator-training-matrix",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-operator-training-matrix-review",
+      "keywords": [
+        "cell",
+        "cell-integration",
+        "integration",
+        "matrix",
+        "operator",
+        "procedure",
+        "review",
+        "training"
+      ],
+      "path": "skills/axiom-operator-training-matrix-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-ot-asset-inventory",
+      "keywords": [
+        "assessment",
+        "asset",
+        "inventory",
+        "ot",
+        "ot-security",
+        "security"
+      ],
+      "path": "skills/axiom-ot-asset-inventory",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-ot-asset-inventory-review",
+      "keywords": [
+        "assessment",
+        "asset",
+        "inventory",
+        "ot",
+        "ot-security",
+        "review",
+        "security"
+      ],
+      "path": "skills/axiom-ot-asset-inventory-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-perception-test-catalog",
+      "keywords": [
+        "ai",
+        "ai-data",
+        "assessment",
+        "catalog",
+        "data",
+        "perception",
+        "test"
+      ],
+      "path": "skills/axiom-perception-test-catalog",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-perception-test-catalog-review",
+      "keywords": [
+        "ai",
+        "ai-data",
+        "assessment",
+        "catalog",
+        "data",
+        "perception",
+        "review",
+        "test"
+      ],
+      "path": "skills/axiom-perception-test-catalog-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-peripheral-timers",
+      "keywords": [
+        "counters",
+        "engineering",
+        "implementation",
+        "peripheral",
+        "pwm",
+        "rtc",
+        "timers"
+      ],
+      "path": "skills/axiom-peripheral-timers",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-pfl-plan",
+      "keywords": [
+        "design",
+        "force",
+        "limiting",
+        "pfl",
+        "plan",
+        "power",
+        "robot",
+        "robot-safety",
+        "safety"
+      ],
+      "path": "skills/axiom-pfl-plan",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-pfl-plan-review",
+      "keywords": [
+        "design",
+        "force",
+        "limiting",
+        "pfl",
+        "plan",
+        "power",
+        "review",
+        "robot",
+        "robot-safety",
+        "safety"
+      ],
+      "path": "skills/axiom-pfl-plan-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-platform-architecture-review",
+      "keywords": [
+        "architecture",
+        "platform",
+        "review"
+      ],
+      "path": "skills/axiom-platform-architecture-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-playwright-e2e",
+      "keywords": [
+        "all",
+        "e2e",
+        "implementation",
+        "playwright",
+        "skill"
+      ],
+      "path": "skills/axiom-playwright-e2e",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-production-readiness",
+      "keywords": [
+        "embedded",
+        "generic",
+        "implementation",
+        "production",
+        "readiness",
+        "skill"
+      ],
+      "path": "skills/axiom-production-readiness",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-prompt-engineering",
+      "keywords": [
+        "embedded",
+        "engineering",
+        "generic",
+        "implementation",
+        "prompt",
+        "skill"
+      ],
+      "path": "skills/axiom-prompt-engineering",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-prompt-injection-defense",
+      "keywords": [
+        "all",
+        "defense",
+        "implementation",
+        "injection",
+        "prompt",
+        "skill"
+      ],
+      "path": "skills/axiom-prompt-injection-defense",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-rag-architect",
+      "keywords": [
+        "architect",
+        "embedded",
+        "generic",
+        "implementation",
+        "rag",
+        "skill"
+      ],
+      "path": "skills/axiom-rag-architect",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-rail-en50128-safety",
+      "keywords": [
+        "50128",
+        "en",
+        "en50128",
+        "implementation",
+        "industrial",
+        "rail",
+        "safety",
+        "skill",
+        "software"
+      ],
+      "path": "skills/axiom-rail-en50128-safety",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-robot-acceptance-protocol",
+      "keywords": [
+        "acceptance",
+        "cell",
+        "cell-integration",
+        "integration",
+        "protocol",
+        "robot",
+        "verification"
+      ],
+      "path": "skills/axiom-robot-acceptance-protocol",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-robot-acceptance-protocol-review",
+      "keywords": [
+        "acceptance",
+        "cell",
+        "cell-integration",
+        "integration",
+        "protocol",
+        "review",
+        "robot",
+        "verification"
+      ],
+      "path": "skills/axiom-robot-acceptance-protocol-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-robot-cell-layout",
+      "keywords": [
+        "cell",
+        "cell-integration",
+        "design",
+        "integration",
+        "layout",
+        "robot"
+      ],
+      "path": "skills/axiom-robot-cell-layout",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-robot-cell-layout-review",
+      "keywords": [
+        "cell",
+        "cell-integration",
+        "design",
+        "integration",
+        "layout",
+        "review",
+        "robot"
+      ],
+      "path": "skills/axiom-robot-cell-layout-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-robot-cell-scope",
+      "keywords": [
+        "cell",
+        "cell-integration",
+        "definition",
+        "design",
+        "integration",
+        "robot",
+        "scope"
+      ],
+      "path": "skills/axiom-robot-cell-scope",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-robot-cell-scope-review",
+      "keywords": [
+        "cell",
+        "cell-integration",
+        "definition",
+        "design",
+        "integration",
+        "review",
+        "robot",
+        "scope"
+      ],
+      "path": "skills/axiom-robot-cell-scope-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-robot-field-acceptance",
+      "keywords": [
+        "acceptance",
+        "cell",
+        "cell-integration",
+        "field",
+        "integration",
+        "robot",
+        "verification"
+      ],
+      "path": "skills/axiom-robot-field-acceptance",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-robot-field-acceptance-review",
+      "keywords": [
+        "acceptance",
+        "cell",
+        "cell-integration",
+        "field",
+        "integration",
+        "review",
+        "robot",
+        "verification"
+      ],
+      "path": "skills/axiom-robot-field-acceptance-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-robot-hil-test-catalog",
+      "keywords": [
+        "assessment",
+        "catalog",
+        "cell",
+        "cell-integration",
+        "hil",
+        "integration",
+        "robot",
+        "test"
+      ],
+      "path": "skills/axiom-robot-hil-test-catalog",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-robot-hil-test-catalog-review",
+      "keywords": [
+        "assessment",
+        "catalog",
+        "cell",
+        "cell-integration",
+        "hil",
+        "integration",
+        "review",
+        "robot",
+        "test"
+      ],
+      "path": "skills/axiom-robot-hil-test-catalog-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-robot-sop",
+      "keywords": [
+        "cell",
+        "cell-integration",
+        "integration",
+        "operating",
+        "procedure",
+        "robot",
+        "sop",
+        "standard"
+      ],
+      "path": "skills/axiom-robot-sop",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-robot-sop-review",
+      "keywords": [
+        "cell",
+        "cell-integration",
+        "integration",
+        "operating",
+        "procedure",
+        "review",
+        "robot",
+        "sop",
+        "standard"
+      ],
+      "path": "skills/axiom-robot-sop-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-robotics-system-integration",
+      "keywords": [
+        "integration",
+        "robotics",
+        "system"
+      ],
+      "path": "skills/axiom-robotics-system-integration",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-ros2-system-architecture",
+      "keywords": [
+        "architecture",
+        "design",
+        "middleware",
+        "ros",
+        "ros2",
+        "system"
+      ],
+      "path": "skills/axiom-ros2-system-architecture",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-ros2-system-architecture-review",
+      "keywords": [
+        "architecture",
+        "design",
+        "middleware",
+        "review",
+        "ros",
+        "ros2",
+        "system"
+      ],
+      "path": "skills/axiom-ros2-system-architecture-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-rtos-architecture",
+      "keywords": [
+        "architecture",
+        "review",
+        "rtos"
+      ],
+      "path": "skills/axiom-rtos-architecture",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-safety-io-matrix",
+      "keywords": [
+        "design",
+        "io",
+        "matrix",
+        "robot",
+        "robot-safety",
+        "safety"
+      ],
+      "path": "skills/axiom-safety-io-matrix",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-safety-io-matrix-review",
+      "keywords": [
+        "design",
+        "io",
+        "matrix",
+        "review",
+        "robot",
+        "robot-safety",
+        "safety"
+      ],
+      "path": "skills/axiom-safety-io-matrix-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-safety-requirements",
+      "keywords": [
+        "assurance",
+        "derivation",
+        "requirements",
+        "safety"
+      ],
+      "path": "skills/axiom-safety-requirements",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-safety-requirements-review",
+      "keywords": [
+        "assurance",
+        "requirements",
+        "review",
+        "safety"
+      ],
+      "path": "skills/axiom-safety-requirements-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-sampling-timestamping",
+      "keywords": [
+        "implementation",
+        "jitter",
+        "ring-buffer",
+        "sampling",
+        "sensor",
+        "timer",
+        "timestamping"
+      ],
+      "path": "skills/axiom-sampling-timestamping",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-scope-context",
+      "keywords": [
+        "assurance",
+        "context",
+        "definition",
+        "operating",
+        "requirements",
+        "scope",
+        "system"
+      ],
+      "path": "skills/axiom-scope-context",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-scope-context-review",
+      "keywords": [
+        "assurance",
+        "context",
+        "operating",
+        "review",
+        "scope",
+        "system"
+      ],
+      "path": "skills/axiom-scope-context-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-secure-code-guardian",
+      "keywords": [
+        "all",
+        "code",
+        "guardian",
+        "implementation",
+        "secure",
+        "skill"
+      ],
+      "path": "skills/axiom-secure-code-guardian",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-security-best-practices",
+      "keywords": [
+        "all",
+        "best",
+        "implementation",
+        "practices",
+        "security",
+        "skill"
+      ],
+      "path": "skills/axiom-security-best-practices",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-security-ownership-map",
+      "keywords": [
+        "all",
+        "implementation",
+        "map",
+        "ownership",
+        "security",
+        "skill"
+      ],
+      "path": "skills/axiom-security-ownership-map",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-security-reviewer",
+      "keywords": [
+        "all",
+        "implementation",
+        "reviewer",
+        "security",
+        "skill"
+      ],
+      "path": "skills/axiom-security-reviewer",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-security-threat-model",
+      "keywords": [
+        "all",
+        "implementation",
+        "model",
+        "security",
+        "skill",
+        "threat"
+      ],
+      "path": "skills/axiom-security-threat-model",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-semiconductor-test-coverage",
+      "keywords": [
+        "coverage",
+        "embedded",
+        "generic",
+        "implementation",
+        "semiconductor",
+        "skill",
+        "test"
+      ],
+      "path": "skills/axiom-semiconductor-test-coverage",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-sensor-acquisition",
+      "keywords": [
+        "acquisition",
+        "data",
+        "implementation",
+        "sampling",
+        "sensor",
+        "timestamping"
+      ],
+      "path": "skills/axiom-sensor-acquisition",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-sensor-calibration",
+      "keywords": [
+        "calibration",
+        "gain",
+        "implementation",
+        "nvm",
+        "offset",
+        "sensor",
+        "temperature-compensation"
+      ],
+      "path": "skills/axiom-sensor-calibration",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-sensor-diagnostics",
+      "keywords": [
+        "degraded-mode",
+        "diagnostics",
+        "fault-detection",
+        "implementation",
+        "sensor",
+        "watchdog"
+      ],
+      "path": "skills/axiom-sensor-diagnostics",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-sensor-driver-integration",
+      "keywords": [
+        "driver",
+        "i2c",
+        "implementation",
+        "integration",
+        "register-map",
+        "sensor",
+        "spi",
+        "uart"
+      ],
+      "path": "skills/axiom-sensor-driver-integration",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-sil-hil-bridge",
+      "keywords": [
+        "bridge",
+        "hil",
+        "promotion",
+        "qemu",
+        "renode",
+        "sil",
+        "timing",
+        "validation",
+        "verification"
+      ],
+      "path": "skills/axiom-sil-hil-bridge",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-skill-creator",
+      "keywords": [
+        "creator",
+        "description",
+        "eval",
+        "implementation",
+        "loop",
+        "optimization",
+        "platform",
+        "skill"
+      ],
+      "path": "skills/axiom-skill-creator",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-skill-evolution",
+      "keywords": [
+        "all",
+        "evolution",
+        "implementation",
+        "skill"
+      ],
+      "path": "skills/axiom-skill-evolution",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-skill-seekers",
+      "keywords": [
+        "conversion",
+        "doc",
+        "implementation",
+        "platform",
+        "seekers",
+        "skill"
+      ],
+      "path": "skills/axiom-skill-seekers",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-skills-purge",
+      "keywords": [
+        "catalog",
+        "hygiene",
+        "implementation",
+        "platform",
+        "purge",
+        "skill",
+        "skills"
+      ],
+      "path": "skills/axiom-skills-purge",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-space-radiation-hardening",
+      "keywords": [
+        "aerospace",
+        "hardening",
+        "implementation",
+        "radiation",
+        "skill",
+        "space"
+      ],
+      "path": "skills/axiom-space-radiation-hardening",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-sre-reliability",
+      "keywords": [
+        "implementation",
+        "platform",
+        "reliability",
+        "skill",
+        "sre"
+      ],
+      "path": "skills/axiom-sre-reliability",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-ssm-plan",
+      "keywords": [
+        "design",
+        "monitoring",
+        "plan",
+        "robot",
+        "robot-safety",
+        "safety",
+        "separation",
+        "speed",
+        "ssm"
+      ],
+      "path": "skills/axiom-ssm-plan",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-ssm-plan-review",
+      "keywords": [
+        "design",
+        "monitoring",
+        "plan",
+        "review",
+        "robot",
+        "robot-safety",
+        "safety",
+        "separation",
+        "speed",
+        "ssm"
+      ],
+      "path": "skills/axiom-ssm-plan-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-static-analysis-triage",
+      "keywords": [
+        "analysis",
+        "legacy",
+        "static",
+        "triage"
+      ],
+      "path": "skills/axiom-static-analysis-triage",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-storage-and-memory",
+      "keywords": [
+        "eeprom",
+        "engineering",
+        "filesystem",
+        "flash",
+        "implementation",
+        "memory",
+        "non",
+        "storage",
+        "volatile",
+        "wear-leveling"
+      ],
+      "path": "skills/axiom-storage-and-memory",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-technical-debt-assessment",
+      "keywords": [
+        "assessment",
+        "debt",
+        "legacy",
+        "technical"
+      ],
+      "path": "skills/axiom-technical-debt-assessment",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-telecom-5g-modem-integration",
+      "keywords": [
+        "5g",
+        "embedded",
+        "generic",
+        "implementation",
+        "integration",
+        "modem",
+        "skill",
+        "telecom"
+      ],
+      "path": "skills/axiom-telecom-5g-modem-integration",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-terraform-infra",
+      "keywords": [
+        "implementation",
+        "infra",
+        "infrastructure",
+        "platform",
+        "skill",
+        "terraform"
+      ],
+      "path": "skills/axiom-terraform-infra",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-test-automation",
+      "keywords": [
+        "automation",
+        "embedded",
+        "test",
+        "testing",
+        "verification"
+      ],
+      "path": "skills/axiom-test-automation",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-test-master",
+      "keywords": [
+        "all",
+        "implementation",
+        "master",
+        "skill",
+        "test"
+      ],
+      "path": "skills/axiom-test-master",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-tf-tree-spec",
+      "keywords": [
+        "design",
+        "middleware",
+        "spec",
+        "specification",
+        "tf",
+        "tree"
+      ],
+      "path": "skills/axiom-tf-tree-spec",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-tf-tree-spec-review",
+      "keywords": [
+        "design",
+        "middleware",
+        "review",
+        "spec",
+        "specification",
+        "tf",
+        "tree"
+      ],
+      "path": "skills/axiom-tf-tree-spec-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-threat-model",
+      "keywords": [
+        "analysis",
+        "assurance",
+        "cybersecurity",
+        "model",
+        "modeling",
+        "threat"
+      ],
+      "path": "skills/axiom-threat-model",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-threat-model-review",
+      "keywords": [
+        "assurance",
+        "cybersecurity",
+        "model",
+        "review",
+        "threat"
+      ],
+      "path": "skills/axiom-threat-model-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-tool-schema-design",
+      "keywords": [
+        "design",
+        "implementation",
+        "platform",
+        "schema",
+        "skill",
+        "tool"
+      ],
+      "path": "skills/axiom-tool-schema-design",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-trace-analysis",
+      "keywords": [
+        "analysis",
+        "observability",
+        "trace",
+        "verification"
+      ],
+      "path": "skills/axiom-trace-analysis",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-urdf-model-spec",
+      "keywords": [
+        "design",
+        "middleware",
+        "model",
+        "spec",
+        "specification",
+        "urdf"
+      ],
+      "path": "skills/axiom-urdf-model-spec",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-urdf-model-spec-review",
+      "keywords": [
+        "design",
+        "middleware",
+        "model",
+        "review",
+        "spec",
+        "specification",
+        "urdf"
+      ],
+      "path": "skills/axiom-urdf-model-spec-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-v2x-communication",
+      "keywords": [
+        "communication",
+        "design",
+        "v2x"
+      ],
+      "path": "skills/axiom-v2x-communication",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-validation-levels",
+      "keywords": [
+        "evidence",
+        "framework",
+        "hil",
+        "levels",
+        "simulation",
+        "testing",
+        "validation",
+        "verification"
+      ],
+      "path": "skills/axiom-validation-levels",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-validation-orchestrator",
+      "keywords": [
+        "cross",
+        "hil",
+        "layer",
+        "orchestration",
+        "orchestrator",
+        "routing",
+        "sil",
+        "validation",
+        "verification"
+      ],
+      "path": "skills/axiom-validation-orchestrator",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-vehicle-cybersecurity",
+      "keywords": [
+        "cybersecurity",
+        "security",
+        "vehicle",
+        "workflow"
+      ],
+      "path": "skills/axiom-vehicle-cybersecurity",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-vnv-plan",
+      "keywords": [
+        "assurance",
+        "plan",
+        "planning",
+        "traceability",
+        "validation",
+        "verification",
+        "vnv"
+      ],
+      "path": "skills/axiom-vnv-plan",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-vnv-plan-review",
+      "keywords": [
+        "assurance",
+        "plan",
+        "review",
+        "verification",
+        "vnv"
+      ],
+      "path": "skills/axiom-vnv-plan-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-websocket-engineer",
+      "keywords": [
+        "all",
+        "engineer",
+        "implementation",
+        "skill",
+        "websocket"
+      ],
+      "path": "skills/axiom-websocket-engineer",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-wireless-coexistence-plan",
+      "keywords": [
+        "assessment",
+        "coexistence",
+        "ot",
+        "ot-security",
+        "plan",
+        "security",
+        "wireless"
+      ],
+      "path": "skills/axiom-wireless-coexistence-plan",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-wireless-coexistence-plan-review",
+      "keywords": [
+        "assessment",
+        "coexistence",
+        "ot",
+        "ot-security",
+        "plan",
+        "review",
+        "security",
+        "wireless"
+      ],
+      "path": "skills/axiom-wireless-coexistence-plan-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-zonal-architecture",
+      "keywords": [
+        "architecture",
+        "design",
+        "zonal"
+      ],
+      "path": "skills/axiom-zonal-architecture",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-zone-conduit-plan",
+      "keywords": [
+        "conduit",
+        "design",
+        "ot",
+        "ot-security",
+        "plan",
+        "security",
+        "zone"
+      ],
+      "path": "skills/axiom-zone-conduit-plan",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-zone-conduit-plan-review",
+      "keywords": [
+        "conduit",
+        "design",
+        "ot",
+        "ot-security",
+        "plan",
+        "review",
+        "security",
+        "zone"
+      ],
+      "path": "skills/axiom-zone-conduit-plan-review",
+      "weight": 1.0
+    },
+    {
+      "id": "bare-metal",
+      "keywords": [
+        "bare",
+        "legacy",
+        "metal"
+      ],
+      "path": "skills/bare-metal",
+      "weight": 1.0
+    },
+    {
+      "id": "bootloader",
+      "keywords": [
+        "bootloader",
+        "legacy"
+      ],
+      "path": "skills/bootloader",
+      "weight": 1.0
+    },
+    {
+      "id": "build-system",
+      "keywords": [
+        "build",
+        "legacy",
+        "system"
+      ],
+      "path": "skills/build-system",
+      "weight": 1.0
+    },
+    {
+      "id": "change-impact",
+      "keywords": [
+        "change",
+        "impact",
+        "legacy"
+      ],
+      "path": "skills/change-impact",
+      "weight": 1.0
+    },
+    {
+      "id": "code-review",
+      "keywords": [
+        "code",
+        "legacy",
+        "review"
+      ],
+      "path": "skills/code-review",
+      "weight": 1.0
+    },
+    {
+      "id": "codebase-analysis",
+      "keywords": [
+        "analysis",
+        "codebase",
+        "legacy"
+      ],
+      "path": "skills/codebase-analysis",
+      "weight": 1.0
+    },
+    {
+      "id": "configuration-management",
+      "keywords": [
+        "configuration",
+        "legacy",
+        "management"
+      ],
+      "path": "skills/configuration-management",
+      "weight": 1.0
+    },
+    {
+      "id": "coverage",
+      "keywords": [
+        "coverage",
+        "legacy"
+      ],
+      "path": "skills/coverage",
+      "weight": 1.0
+    },
+    {
+      "id": "debugging",
+      "keywords": [
+        "debugging",
+        "legacy"
+      ],
+      "path": "skills/debugging",
+      "weight": 1.0
+    },
+    {
+      "id": "documentation",
+      "keywords": [
+        "documentation",
+        "legacy"
+      ],
+      "path": "skills/documentation",
+      "weight": 1.0
+    },
+    {
+      "id": "drivers",
+      "keywords": [
+        "drivers",
+        "legacy"
+      ],
+      "path": "skills/drivers",
+      "weight": 1.0
+    },
+    {
+      "id": "edge-ai",
+      "keywords": [
+        "ai",
+        "edge",
+        "legacy"
+      ],
+      "path": "skills/edge-ai",
+      "weight": 1.0
+    },
+    {
+      "id": "embedded-c",
+      "keywords": [
+        "embedded",
+        "legacy"
+      ],
+      "path": "skills/embedded-c",
+      "weight": 1.0
+    },
+    {
+      "id": "embedded-cpp",
+      "keywords": [
+        "cpp",
+        "embedded",
+        "legacy"
+      ],
+      "path": "skills/embedded-cpp",
+      "weight": 1.0
+    },
+    {
+      "id": "embedded-linux",
+      "keywords": [
+        "embedded",
+        "legacy",
+        "linux"
+      ],
+      "path": "skills/embedded-linux",
+      "weight": 1.0
+    },
+    {
+      "id": "evidence",
+      "keywords": [
+        "evidence",
+        "legacy"
+      ],
+      "path": "skills/evidence",
+      "weight": 1.0
+    },
+    {
+      "id": "fault-injection",
+      "keywords": [
+        "fault",
+        "injection",
+        "legacy"
+      ],
+      "path": "skills/fault-injection",
+      "weight": 1.0
+    },
+    {
+      "id": "feature-development",
+      "keywords": [
+        "development",
+        "feature",
+        "legacy"
+      ],
+      "path": "skills/feature-development",
+      "weight": 1.0
+    },
+    {
+      "id": "git",
+      "keywords": [
+        "git",
+        "legacy"
+      ],
+      "path": "skills/git",
+      "weight": 1.0
+    },
+    {
+      "id": "hardware-architecture",
+      "keywords": [
+        "architecture",
+        "hardware",
+        "legacy"
+      ],
+      "path": "skills/hardware-architecture",
+      "weight": 1.0
+    },
+    {
+      "id": "hardware-bringup",
+      "keywords": [
+        "bringup",
+        "hardware",
+        "legacy"
+      ],
+      "path": "skills/hardware-bringup",
+      "weight": 1.0
+    },
+    {
+      "id": "implementation",
+      "keywords": [
+        "implementation",
+        "legacy"
+      ],
+      "path": "skills/implementation",
+      "weight": 1.0
+    },
+    {
+      "id": "integration-test",
+      "keywords": [
+        "integration",
+        "legacy",
+        "test"
+      ],
+      "path": "skills/integration-test",
+      "weight": 1.0
+    },
+    {
+      "id": "legacy-recovery",
+      "keywords": [
+        "legacy",
+        "recovery"
+      ],
+      "path": "skills/legacy-recovery",
+      "weight": 1.0
+    },
+    {
+      "id": "mcu",
+      "keywords": [
+        "legacy",
+        "mcu"
+      ],
+      "path": "skills/mcu",
+      "weight": 1.0
+    },
+    {
+      "id": "mpsoc",
+      "keywords": [
+        "legacy",
+        "mpsoc"
+      ],
+      "path": "skills/mpsoc",
+      "weight": 1.0
+    },
+    {
+      "id": "mpu",
+      "keywords": [
+        "legacy",
+        "mpu"
+      ],
+      "path": "skills/mpu",
+      "weight": 1.0
+    },
+    {
+      "id": "performance",
+      "keywords": [
+        "legacy",
+        "performance"
+      ],
+      "path": "skills/performance",
+      "weight": 1.0
+    },
+    {
+      "id": "project-audit",
+      "keywords": [
+        "audit",
+        "legacy",
+        "project"
+      ],
+      "path": "skills/project-audit",
+      "weight": 1.0
+    },
+    {
+      "id": "release",
+      "keywords": [
+        "legacy",
+        "release"
+      ],
+      "path": "skills/release",
+      "weight": 1.0
+    },
+    {
+      "id": "requirements",
+      "keywords": [
+        "legacy",
+        "requirements"
+      ],
+      "path": "skills/requirements",
+      "weight": 1.0
+    },
+    {
+      "id": "requirements-traceability",
+      "keywords": [
+        "legacy",
+        "requirements",
+        "traceability"
+      ],
+      "path": "skills/requirements-traceability",
+      "weight": 1.0
+    },
+    {
+      "id": "robot-bringup",
+      "keywords": [
+        "bringup",
+        "legacy",
+        "robot"
+      ],
+      "path": "skills/robot-bringup",
+      "weight": 1.0
+    },
+    {
+      "id": "robotics",
+      "keywords": [
+        "legacy",
+        "robotics"
+      ],
+      "path": "skills/robotics",
+      "weight": 1.0
+    },
+    {
+      "id": "ros1",
+      "keywords": [
+        "legacy",
+        "ros1"
+      ],
+      "path": "skills/ros1",
+      "weight": 1.0
+    },
+    {
+      "id": "rtos",
+      "keywords": [
+        "legacy",
+        "rtos"
+      ],
+      "path": "skills/rtos",
+      "weight": 1.0
+    },
+    {
+      "id": "rust-embedded",
+      "keywords": [
+        "embedded",
+        "legacy",
+        "rust"
+      ],
+      "path": "skills/rust-embedded",
+      "weight": 1.0
+    },
+    {
+      "id": "safety",
+      "keywords": [
+        "legacy",
+        "safety"
+      ],
+      "path": "skills/safety",
+      "weight": 1.0
+    },
+    {
+      "id": "security",
+      "keywords": [
+        "legacy",
+        "security"
+      ],
+      "path": "skills/security",
+      "weight": 1.0
+    },
+    {
+      "id": "simulation",
+      "keywords": [
+        "legacy",
+        "simulation"
+      ],
+      "path": "skills/simulation",
+      "weight": 1.0
+    },
+    {
+      "id": "soc",
+      "keywords": [
+        "legacy",
+        "soc"
+      ],
+      "path": "skills/soc",
+      "weight": 1.0
+    },
+    {
+      "id": "software-architecture",
+      "keywords": [
+        "architecture",
+        "legacy",
+        "software"
+      ],
+      "path": "skills/software-architecture",
+      "weight": 1.0
+    },
+    {
+      "id": "static-analysis",
+      "keywords": [
+        "analysis",
+        "legacy",
+        "static"
+      ],
+      "path": "skills/static-analysis",
+      "weight": 1.0
+    },
+    {
+      "id": "system-test",
+      "keywords": [
+        "legacy",
+        "system",
+        "test"
+      ],
+      "path": "skills/system-test",
+      "weight": 1.0
+    },
+    {
+      "id": "test-automation",
+      "keywords": [
+        "automation",
+        "legacy",
+        "test"
+      ],
+      "path": "skills/test-automation",
+      "weight": 1.0
+    },
+    {
+      "id": "traceability",
+      "keywords": [
+        "legacy",
+        "traceability"
+      ],
+      "path": "skills/traceability",
+      "weight": 1.0
+    },
+    {
+      "id": "unit-test",
+      "keywords": [
+        "legacy",
+        "test",
+        "unit"
+      ],
+      "path": "skills/unit-test",
+      "weight": 1.0
+    },
+    {
+      "id": "validation",
+      "keywords": [
+        "legacy",
+        "validation"
+      ],
+      "path": "skills/validation",
+      "weight": 1.0
+    }
+  ]
+}

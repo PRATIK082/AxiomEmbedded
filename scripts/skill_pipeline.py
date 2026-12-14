@@ -48,8 +48,8 @@ def _hash_tree(paths: list[pathlib.Path]) -> str:
 def _generated_files() -> list[pathlib.Path]:
     """Every file the pipeline may write (never hand-edit these)."""
     pats = ["registries/skill-index.json", "registries/skills.json",
-            "skills/catalog.yaml", ".github/copilot-instructions.md",
-            "GEMINI.md"]
+            "registries/skill-matcher.json", "skills/catalog.yaml",
+            ".github/copilot-instructions.md", "GEMINI.md"]
     out = [ROOT / p for p in pats]
     for prefix in (".opencode/skills", ".claude/skills"):
         base = ROOT / prefix
@@ -60,6 +60,7 @@ def _generated_files() -> list[pathlib.Path]:
 
 def run_pipeline(check: bool = False) -> dict:
     """Run (or check) the full pipeline. Returns JSON-serializable report."""
+    import build_skill_matcher as matcher
     import enrich_catalog_facets as enrich
     import sync_skill_index as sync_idx
     import sync_clients as clients
@@ -69,12 +70,13 @@ def run_pipeline(check: bool = False) -> dict:
     # (e.g. --check) never leak into a sub-parser.
     saved_argv, sys.argv = sys.argv, [sys.argv[0]]
     try:
-        return _run(check, enrich, sync_idx, clients, validate_all, record_steps=True)
+        return _run(check, enrich, sync_idx, clients, matcher, validate_all,
+                    record_steps=True)
     finally:
         sys.argv = saved_argv
 
 
-def _run(check: bool, enrich, sync_idx, clients, validate_all, record_steps: bool) -> dict:
+def _run(check: bool, enrich, sync_idx, clients, matcher, validate_all, record_steps: bool) -> dict:
     steps: list[dict] = []
     ok = True
 
@@ -97,6 +99,7 @@ def _run(check: bool, enrich, sync_idx, clients, validate_all, record_steps: boo
         # second run is a no-op on a clean tree.
         enrich.enrich(False)
         sync_idx.main()
+        matcher.main([])
         clients.main()
         after = _hash_tree(before_paths)
         rec = "STALE" if before != after else "OK"
@@ -109,6 +112,7 @@ def _run(check: bool, enrich, sync_idx, clients, validate_all, record_steps: boo
     else:
         for name, fn in (("enrich", lambda: enrich.enrich(False)),
                          ("sync-index", sync_idx.main),
+                         ("build-matcher", lambda: matcher.main([])),
                          ("sync-clients", clients.main)):
             try:
                 rc = fn()
