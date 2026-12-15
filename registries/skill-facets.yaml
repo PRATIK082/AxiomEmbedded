@@ -14,7 +14,7 @@ platform_vocabulary:
 - mpsoc
 - bare-metal
 - rtos
-- linux
+- embedded-linux
 - autosar-classic
 - autosar-adaptive
 skills:

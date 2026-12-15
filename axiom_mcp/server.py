@@ -347,6 +347,32 @@ def tool_test(args: dict) -> dict:
     from packages.toolchain import run_tests
     return run_tests(args.get("framework", "pytest"), args.get("source", "."))
 
+def tool_coverage(args: dict) -> dict:
+    from packages.toolchain import run_coverage
+    return run_coverage(args.get("tool", "gcovr"), args.get("source", "."),
+                        threshold=args.get("threshold"))
+
+def tool_static(args: dict) -> dict:
+    from packages.toolchain import run_static
+    return run_static(args.get("tool", "cppcheck"), args.get("source", "."))
+
+def tool_serial(args: dict) -> dict:
+    from packages.toolchain import capture_serial
+    if args.get("dry_run", False):
+        return {"status": "dry-run", "port": args["port"],
+                "baud": int(args.get("baud", 115200)),
+                "duration": int(args.get("duration", 5)),
+                "output": args.get("output")}
+    return capture_serial(args["port"], int(args.get("baud", 115200)),
+                          int(args.get("duration", 5)), args.get("output"))
+
+def tool_flash(args: dict) -> dict:
+    from packages.toolchain import flash
+    if args.get("dry_run", False):
+        return {"status": "dry-run", "tool": args.get("tool", "openocd"),
+                "firmware": args["firmware"]}
+    return flash(args.get("tool", "openocd"), args["firmware"])
+
 
 TOOLS: dict[str, dict] = {
     "version": {
@@ -410,14 +436,61 @@ TOOLS: dict[str, dict] = {
         "handler": tool_build,
     },
     "test": {
-        "description": "Invoke a test runner (pytest/ceedling) and report results (mirrors `axiom test`).",
+        "description": "Invoke a test runner (pytest/ceedling/robot/renode-test) and report results (mirrors `axiom test`).",
         "inputSchema": _schema(
             {
-                "framework": _opt_str_prop("Test framework: pytest|ceedling|unity (default pytest)."),
+                "framework": _opt_str_prop("Test framework: pytest|ceedling|unity|robot|renode-test (default pytest)."),
                 "source": _opt_str_prop("Source directory (default .)."),
             }
         ),
         "handler": tool_test,
+    },
+    "coverage": {
+        "description": "Run coverage (gcovr) and report the measured percentage against an optional threshold (mirrors `axiom coverage`).",
+        "inputSchema": _schema(
+            {
+                "tool": _opt_str_prop("Coverage tool: gcovr (default gcovr)."),
+                "source": _opt_str_prop("Source directory (default .)."),
+                "threshold": {"type": ["number", "null"], "description": "Fail below this line-coverage percentage."},
+            }
+        ),
+        "handler": tool_coverage,
+    },
+    "static": {
+        "description": "Run static analysis (cppcheck/clang-tidy) and report findings (mirrors `axiom static`).",
+        "inputSchema": _schema(
+            {
+                "tool": _opt_str_prop("Static analyzer: cppcheck|clang-tidy (default cppcheck)."),
+                "source": _opt_str_prop("Source directory (default .)."),
+            }
+        ),
+        "handler": tool_static,
+    },
+    "serial": {
+        "description": "Capture serial/UART output for a duration (mirrors `axiom serial`; needs a real device, use dry_run=true to preview).",
+        "inputSchema": _schema(
+            {
+                "port": _str_prop("Serial port (e.g. COM3 or /dev/ttyUSB0)."),
+                "baud": {"type": "integer", "description": "Baud rate (default 115200)."},
+                "duration": {"type": "integer", "description": "Capture seconds (default 5)."},
+                "output": _opt_str_prop("Optional file to write the captured text."),
+                "dry_run": {"type": "boolean", "description": "Preview without opening the port."},
+            },
+            required=["port"],
+        ),
+        "handler": tool_serial,
+    },
+    "flash": {
+        "description": "Flash firmware through a debug probe (mirrors `axiom flash`; approval-gated, use dry_run=true to preview).",
+        "inputSchema": _schema(
+            {
+                "tool": _opt_str_prop("Flash tool: openocd (default openocd)."),
+                "firmware": _str_prop("Firmware file to flash."),
+                "dry_run": {"type": "boolean", "description": "Preview without touching hardware."},
+            },
+            required=["firmware"],
+        ),
+        "handler": tool_flash,
     },
     "profile_validate": {
         "description": "Validate a profile YAML has required keys (mirrors `axiom profile validate <path>`).",

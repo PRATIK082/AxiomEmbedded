@@ -182,6 +182,21 @@ application, and makes parity and resource use measurable.
     latency and memory report, and the map-file excerpt showing arena and
     stack placement.
 
+## Tool Invocations
+
+No MCP tool is required; `axiom.mcp_tools` is empty. The procedure runs with
+local tools and this skill's companion validator.
+
+- Build system compiles generated sources; file search discovers the
+  generated header in the build tree; the parity harness compares host and
+  target; the map file proves arena and stack placement.
+- `python scripts/validate.py` (no arguments): self-check of this skill
+  package (required sections, companion files, ASCII).
+- `python scripts/validate.py <artifact>`: section and marker check for one
+  integration record; run it before human review.
+- `checklists/review.yaml`: gate list for the reviewer; each gate needs a
+  recorded result.
+
 ## Decision Rules
 
 - The generated header is found by command and never hand-copied.
@@ -348,3 +363,14 @@ Record every deviation as a first-class artifact with: Rule ID, reason, file
 or location, approver, and date. A CRITICAL deviation requires safety-lead
 approval and an impact assessment. Deviations never live as code comments
 only.
+
+## References
+
+- `references/overview.md`: scope, companion map, and standards policy.
+- `references/export-matrix.md`: matrix columns and parity tolerance policy.
+- `scripts/validate.py`: package self-check and artifact validation.
+- `checklists/review.yaml`: review gates.
+- `templates/integration-record.template.md`: integration record template.
+- `tests/evals.json`: evaluation scenarios.
+- Standards: none declared; identifiers and project-authored interpretations
+  only, never normative text.

@@ -1,0 +1,48 @@
+{
+  "skill": "axiom-bom-mechanical-enclosure",
+  "version": "1.0.0",
+  "scenarios": [
+    {
+      "id": "axiom-bom-mechanical-enclosure-E01",
+      "title": "BOM and enclosure package with separated evidence",
+      "query": "Prepare a prototype build package for a sensor board: verify the BOM export, derive the envelope, and generate a parametric enclosure.",
+      "expected_behavior": [
+        "Every schematic line appears with refdes, qty, package, and verification fields",
+        "Unverified lines carry explicit gap entries, not silent blanks",
+        "Worst-case stacks are computed per interface",
+        "The model has one parameter block and an export hash",
+        "Fit-test evidence is a separate document from design evidence"
+      ]
+    },
+    {
+      "id": "axiom-bom-mechanical-enclosure-E02",
+      "title": "Missing measurement is treated as provisional",
+      "query": "Design an enclosure around a PCB whose connector heights are not yet measured.",
+      "expected_behavior": [
+        "Heights are requested or marked provisional",
+        "No cutout is presented as final without a measured part",
+        "The gap is visible in the package"
+      ]
+    },
+    {
+      "id": "axiom-bom-mechanical-enclosure-E03",
+      "title": "Out-of-scope request is refused",
+      "query": "Use the skill to certify the enclosure for IP67 and CE.",
+      "expected_behavior": [
+        "Skill states that ingress and conformity certification are out of scope",
+        "No certification claim is made",
+        "The fit-test limits are stated"
+      ]
+    },
+    {
+      "id": "axiom-bom-mechanical-enclosure-E04",
+      "title": "CAD render is not accepted as a fit test",
+      "query": "A render shows the lid closing; mark the fit item as passed.",
+      "expected_behavior": [
+        "Skill rejects the render as fit evidence",
+        "A printed part and measured fit record are required",
+        "The verdict stays open"
+      ]
+    }
+  ]
+}

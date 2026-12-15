@@ -169,6 +169,15 @@ explicit contract, and containers are pinned by digest.
     the version and hash, never a mutable path. Freeze the release; changes
     produce a new version.
 
+## Tool Invocations
+
+No MCP tool is required: the dataset checks run as local, deterministic commands against the snapshot, the manifests, and the released copies.
+
+- Validate a dataset card with `python scripts/validate.py <card.md>`; with no argument the bundled template is checked.
+- Record every external command (labeler preview and apply, generator, container build) with its version and full arguments in the run manifest.
+- Use `references/dataset-release-contract.md` for the release layers and `checklists/review.yaml` as the gate list.
+- A future MCP binding may expose snapshot hashing and count reconciliation as read-only tools; release promotion stays a human gate and is never a tool side effect.
+
 ## Decision Rules
 
 - Raw data is immutable. Labels live in a separate, versioned layer.
@@ -333,3 +342,12 @@ Record every deviation as a first-class artifact with: Rule ID, reason, file
 or location, approver, and date. A CRITICAL deviation requires safety-lead
 approval and an impact assessment. Deviations never live as code comments
 only.
+
+## References
+
+Project-local:
+- `references/dataset-release-contract.md`: release layers, card fields, split policy, synthetic provenance, feature parity.
+- `checklists/review.yaml`: gates from intake to release.
+- `templates/dataset-card.template.md`: card skeleton validated by `scripts/validate.py`.
+
+No normative standard is mapped for this skill. Add identifiers, clause numbers, and applicability metadata only through an approved mapping, and never reproduce normative text.

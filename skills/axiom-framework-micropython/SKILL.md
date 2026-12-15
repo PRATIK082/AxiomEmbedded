@@ -166,6 +166,20 @@ at it.
     versions, serial port and lock record, deployment manifest, memory
     report, and test log.
 
+## Tool Invocations
+
+No MCP tool is required; `axiom.mcp_tools` is empty. The procedure runs with
+local tools and this skill's companion validator.
+
+- `mpremote` and the port's flashing tool, pinned in a locked host
+  environment; every command names its serial device and holds the port lock.
+- `python scripts/validate.py` (no arguments): self-check of this skill
+  package (required sections, companion files, ASCII).
+- `python scripts/validate.py <artifact>`: section and marker check for one
+  deployment or memory record; run it before human review.
+- `checklists/review.yaml`: gate list for the reviewer; each gate needs a
+  recorded result.
+
 ## Decision Rules
 
 - The exact firmware for the exact board is mandatory; "close enough" is a
@@ -318,3 +332,14 @@ Record every deviation as a first-class artifact with: Rule ID, reason, file
 or location, approver, and date. A CRITICAL deviation requires safety-lead
 approval and an impact assessment. Deviations never live as code comments
 only.
+
+## References
+
+- `references/overview.md`: scope, companion map, and standards policy.
+- `references/mpy-and-heap.md`: .mpy ABI factors and fragmentation diagnosis.
+- `scripts/validate.py`: package self-check and artifact validation.
+- `checklists/review.yaml`: review gates.
+- `templates/deployment-manifest.template.md`: deployment record template.
+- `tests/evals.json`: evaluation scenarios.
+- Standards: none declared; identifiers and project-authored interpretations
+  only, never normative text.

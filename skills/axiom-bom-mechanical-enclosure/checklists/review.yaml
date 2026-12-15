@@ -1,0 +1,17 @@
+gates:
+  - id: bom
+    text: Every schematic line present; exact MPN and package; ratings worst-case checked
+  - id: lifecycle
+    text: Lifecycle checked and price/stock snapshots dated; alternates proven
+  - id: gaps
+    text: Every verify gap explicit and accepted by a named approver
+  - id: envelope
+    text: Outline sourced; keepouts both sides; antenna zone respected; worst-case stack per interface
+  - id: cutouts
+    text: Connector body, latch, and overmold measured; clearance justified; boss wall and insert depth correct
+  - id: model
+    text: One parameter block; exported hash recorded; orientation, material, and print settings recorded
+  - id: fit
+    text: Printed part measured; connectors inserted and removed; PCB seated and torqued; lid closes; verdict per requirement
+  - id: review
+    text: Human review done for accepted gaps, provisional dimensions, or single-sample claims

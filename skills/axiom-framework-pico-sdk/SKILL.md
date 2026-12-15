@@ -175,6 +175,20 @@ ELF before packaging, and treats flashing as a recoverable, evidenced step.
     capture, DMA integrity, multicore stress, watchdog reset, flash write with
     power-cut simulation where possible, and `picotool info` output.
 
+## Tool Invocations
+
+No MCP tool is required; `axiom.mcp_tools` is empty. The procedure runs with
+local tools and this skill's companion validator.
+
+- `cmake` and `ninja` out of source; `arm-none-eabi-size` and the map file for
+  ELF inspection; `picotool` for UF2 packaging, loading, and device info.
+- `python scripts/validate.py` (no arguments): self-check of this skill
+  package (required sections, companion files, ASCII).
+- `python scripts/validate.py <artifact>`: section and marker check for one
+  build or bring-up record; run it before human review.
+- `checklists/review.yaml`: gate list for the reviewer; each gate needs a
+  recorded result.
+
 ## Decision Rules
 
 - PICO_BOARD and PICO_PLATFORM are always explicit. Relying on a default board
@@ -337,3 +351,14 @@ Record every deviation as a first-class artifact with: Rule ID, reason, file
 or location, approver, and date. A CRITICAL deviation requires safety-lead
 approval and an impact assessment. Deviations never live as code comments
 only.
+
+## References
+
+- `references/overview.md`: scope, companion map, and standards policy.
+- `references/resource-ownership.md`: PIO, DMA, and multicore ownership.
+- `scripts/validate.py`: package self-check and artifact validation.
+- `checklists/review.yaml`: review gates.
+- `templates/bring-up-record.template.md`: build record and bring-up report.
+- `tests/evals.json`: evaluation scenarios.
+- Standards: none declared; identifiers and project-authored interpretations
+  only, never normative text.

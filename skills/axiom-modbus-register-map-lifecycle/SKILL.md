@@ -242,6 +242,16 @@ master.
 12. Release with lint report, validation evidence, and the master-facing
     map document.
 
+## Tool Invocations
+
+No MCP tool is required: allocation, linting, and transport validation are local procedures against the exported map and the test master.
+
+- Lint the machine-readable map with the project linter before any review, so the sheet and the exported map cannot diverge.
+- Validate a release document with `python scripts/validate.py <release.md>`; with no argument the bundled template is checked.
+- Use `references/lint-rule-registry.md` for rule ids and dispositions and `checklists/review.yaml` as the release gate.
+- Keep RTU and TCP captures beside the lint report so identical PDU answers can be diffed from evidence.
+- A future MCP binding may read a device over Modbus and capture traffic; it must not write actuators outside a safe load or alter the released map.
+
 ## Decision Rules
 
 - PDU address and human address are both written down, never inferred.
@@ -347,3 +357,12 @@ Record every deviation as a first-class artifact with: Rule ID, reason,
 file or location, approver, and date. CRITICAL-rule deviations require
 safety-lead approval and an impact assessment. A deviation is never
 recorded only as a code comment.
+
+## References
+
+Project-local:
+- `references/lint-rule-registry.md`: MB rule ids, severities, and dispositions.
+- `checklists/review.yaml`: allocation, lint, transport, watchdog, and versioning gates.
+- `templates/register-map-release.template.md`: release document skeleton validated by `scripts/validate.py`.
+
+No normative standard is mapped for this skill. Add identifiers, clause numbers, and applicability metadata only through an approved mapping, and never reproduce normative text.

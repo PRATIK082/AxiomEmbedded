@@ -2,7 +2,7 @@
 
 Snapshot: 2026-12-05.
 
-- 277 skills (215 `axiom-*`, 62 legacy), 35 agents, 13 workflows, 9 profiles,
+- 292 skills (230 `axiom-*`, 62 legacy), 35 agents, 13 workflows, 9 profiles,
   27 platforms, 39 MCP tools.
 - Skill tree is flat: `skills/<id>/SKILL.md` plus `manifest.yaml`, indexed by
   `skills/catalog.yaml` and `skills/registry.yaml`.

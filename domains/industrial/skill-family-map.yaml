@@ -29,8 +29,8 @@ families:
         skills: []
         status: planned
       implementation:
-        skills: []
-        status: planned
+        skills: [axiom-modbus-register-map-lifecycle]
+        status: existing
   review:
     title: Code and design review
     activities:

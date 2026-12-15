@@ -1,0 +1,19 @@
+gates:
+  - id: inventory
+    text: Every load has a rail, state, voltage, typical and maximum current, duty, and a source
+  - id: budget
+    text: Budget referred to the battery with regulator losses, quiescent current, and stated capacity derating
+  - id: chemistry
+    text: Chemistry chosen from load shape and temperature; topology chosen per rail with rejected alternatives
+  - id: headroom
+    text: Peak headroom checked at end of discharge, cold, aged, with a justified margin
+  - id: thermal
+    text: Junction temperature computed at maximum sustained load and ambient with at least 20 percent derating
+  - id: inrush
+    text: Inrush within source, fuse, and connector limits; captured on a scope
+  - id: faults
+    text: Every fault row has a consequence and a fail-safe state; single-point failures stated
+  - id: closure
+    text: Bench items measured or explicitly open with an owner; modeled versus measured reviewed
+  - id: review
+    text: Human review of any provisional runtime claim or open closure item

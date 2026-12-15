@@ -258,6 +258,15 @@ T_j    = T_a + P * R_th_total
 7. Run the bench-closure checklist or mark unmeasured items open.
 8. Deliver the budget, topology, analyses, and closure report.
 
+## Tool Invocations
+
+No MCP tool is required: the budget is a worksheet over sourced numbers, and the closure evidence comes from bench instruments.
+
+- Validate a bench closure report with `python scripts/validate.py <report.md>`; with no argument the bundled template is checked.
+- Use `references/fault-matrix.md` for the fault injection rows and `checklists/review.yaml` as the closure gate.
+- Record instrument, range, shunt, and calibration per measurement so every current number traces to a capture.
+- A future MCP binding may read power-analyzer traces; it must not fill unmeasured cells or mark open items closed.
+
 ## Decision Rules
 
 - Measure at the battery, never at the USB input or regulator output; use
@@ -348,3 +357,12 @@ Record every deviation as a first-class artifact with: Rule ID, reason,
 file or location, approver, and date. CRITICAL-rule deviations require
 safety-lead approval and an impact assessment. A deviation is never
 recorded only as a code comment.
+
+## References
+
+Project-local:
+- `references/fault-matrix.md`: fault injection rows, method, and reporting rules.
+- `checklists/review.yaml`: inventory, budget, headroom, thermal, inrush, fault, and closure gates.
+- `templates/bench-closure-report.template.md`: report skeleton validated by `scripts/validate.py`.
+
+No normative standard is mapped for this skill. Add identifiers, clause numbers, and applicability metadata only through an approved mapping, and never reproduce normative text.

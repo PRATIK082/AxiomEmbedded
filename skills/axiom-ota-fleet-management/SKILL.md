@@ -99,6 +99,15 @@ Out of scope: a specific automotive update standard, the cloud vendor's transpor
 14. Reconcile after each wave; classify stuck devices; do not proceed while a wave is unexplained.
 15. Close the release: archive manifests, audit records, and the final fleet state.
 
+## Tool Invocations
+
+No MCP tool is required: the manifest, wave plan, and reconciliation reports are produced and checked locally, and signing is a controlled external step.
+
+- Validate a rollout plan with `python scripts/validate.py <plan.md>`; with no argument the bundled template is checked.
+- Sign only the canonical manifest bytes through the signing service; record the key id and audit entry in the release record.
+- Use `references/wave-and-halt-playbook.md` for wave math and halt thresholds and `checklists/review.yaml` as the release gate.
+- Reconciliation reads the fleet database as reported state. A future MCP binding may query it read-only, but it must never advance a wave or sign a manifest.
+
 ## Manifest and Component Model
 
 ```yaml
@@ -305,3 +314,12 @@ Rules default to MEDIUM unless marked CRITICAL or HIGH in the rule map.
 ## Deviation management
 
 Every deviation is filed with rule ID, justification, location, approver, and date. A CRITICAL-rule deviation also needs safety-lead approval and an impact assessment. Deviations are tracked artifacts, not comments.
+
+## References
+
+Project-local:
+- `references/wave-and-halt-playbook.md`: wave ladder, halt criteria, stuck classes, rollback triggers.
+- `checklists/review.yaml`: release, wave, reconciliation, rollback, and closure gates.
+- `templates/rollout-plan.template.md`: plan skeleton validated by `scripts/validate.py`.
+
+No normative standard is mapped for this skill. Add identifiers, clause numbers, and applicability metadata only through an approved mapping, and never reproduce normative text.

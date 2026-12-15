@@ -16,7 +16,7 @@ platforms:
 os:
   - bare-metal
   - rtos
-  - linux
+  - embedded-linux
 languages:
   - c
   - cpp

@@ -98,6 +98,21 @@ Scope: bring-up, debug campaigns, calibration, reliability runs, release qualifi
 15. Run the production gate checklist and record GO, NO-GO, or CONDITIONAL with named conditions and owners.
 16. Archive: freeze the log, seal the evidence package with an index and hashes, and record superseded claims.
 
+## Tool Invocations
+
+No MCP tool is required; `axiom.mcp_tools` is empty. The procedure runs with
+local tools and this skill's companion validator.
+
+- File tools keep the evidence root append-only; gate files and the claim
+  audit script are read-only over it; the audit script exits non-zero when a
+  required claim is below VERIFIED.
+- `python scripts/validate.py` (no arguments): self-check of this skill
+  package (required sections, companion files, ASCII).
+- `python scripts/validate.py <artifact>`: section and marker check for one
+  loop or release record; run it before human review.
+- `checklists/review.yaml`: gate list for the reviewer; each gate needs a
+  recorded result.
+
 ## Durable Loop State
 
 ```yaml
@@ -316,3 +331,15 @@ Rules default to MEDIUM unless marked CRITICAL or HIGH in the rule map.
 ## Deviation management
 
 Every deviation is filed with rule ID, justification, location, approver, and date. A CRITICAL-rule deviation also needs safety-lead approval and an impact assessment. Deviations are tracked artifacts, not comments.
+
+## References
+
+- `references/overview.md`: scope, companion map, and standards policy.
+- `references/claim-classes.md`: classes, audit procedure, release rule.
+- `scripts/validate.py`: package self-check and artifact validation.
+- `checklists/review.yaml`: review gates.
+- `templates/evidence-loop-record.template.md`: loop, gate, claim, and
+  release template.
+- `tests/evals.json`: evaluation scenarios.
+- Standards: none declared; identifiers and project-authored interpretations
+  only, never normative text.

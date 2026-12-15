@@ -27,7 +27,7 @@ def test_every_skill_has_complete_frontmatter():
 def test_manifests_carry_facets_and_v120():
     for sid in _skill_ids():
         m = yaml.safe_load((ROOT / "skills" / sid / "manifest.yaml").read_text(encoding="utf-8"))
-        assert m["version"] in ("1.2.0", "1.3.0"), sid
+        assert m["version"].count(".") == 2 and all(p.isdigit() for p in m["version"].split(".")), sid
         assert "domains" in m.get("facets", {}), sid
         assert "platforms" in m.get("facets", {}), sid
 
@@ -54,3 +54,15 @@ def test_engage_automotive_mcu_is_selective():
     assert "robotics" not in sel["skills"]  # robotics is robotics/industrial-only
     assert "embedded-linux" not in sel["skills"]  # mpu/soc only
     assert 0 < sel["skill_count"] < len(_skill_ids())
+
+
+def test_engage_matches_linux_and_embedded_linux_alike():
+    import sys
+
+    sys.path.insert(0, str(ROOT))
+    from packages.skills.engage import engage
+
+    canonical = engage(platform="embedded-linux")["skills"]
+    legacy = engage(platform="linux")["skills"]
+    assert canonical == legacy
+    assert "embedded-linux" in canonical

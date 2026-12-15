@@ -162,6 +162,21 @@ interaction, and memory placement.
     budgets, map-file findings, test output, and the part identity read back
     from the device.
 
+## Tool Invocations
+
+No MCP tool is required; `axiom.mcp_tools` is empty. The procedure runs with
+local tools and this skill's companion validator.
+
+- CubeMX or CubeIDE regenerates from the .ioc; `git diff` reviews every
+  generated change; the debugger reads back clocks, priorities, DMA state,
+  and device identity.
+- `python scripts/validate.py` (no arguments): self-check of this skill
+  package (required sections, companion files, ASCII).
+- `python scripts/validate.py <artifact>`: section and marker check for one
+  Cube change record; run it before human review.
+- `checklists/review.yaml`: gate list for the reviewer; each gate needs a
+  recorded result.
+
 ## Decision Rules
 
 - The .ioc is authoritative for pin, clock, and peripheral initialization.
@@ -332,3 +347,15 @@ Record every deviation as a first-class artifact with: Rule ID, reason, file
 or location, approver, and date. A CRITICAL deviation requires safety-lead
 approval and an impact assessment. Deviations never live as code comments
 only.
+
+## References
+
+- `references/overview.md`: scope, companion map, and standards policy.
+- `references/regeneration-review.md`: .ioc ownership, clock, priority, and
+  cache checks.
+- `scripts/validate.py`: package self-check and artifact validation.
+- `checklists/review.yaml`: review gates.
+- `templates/ioc-change-record.template.md`: .ioc change and bring-up record.
+- `tests/evals.json`: evaluation scenarios.
+- Standards: none declared; identifiers and project-authored interpretations
+  only, never normative text.

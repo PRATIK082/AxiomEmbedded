@@ -1,0 +1,15 @@
+gates:
+  - id: allocation
+    text: One home per quantity; blocks aligned; gaps reserved with intent; no mode-dependent reuse; command echo; version register present
+  - id: lint
+    text: Zero ERROR findings; every WARN dispositioned with reason and owner; enum completeness reviewed; no reserved collisions
+  - id: rtu
+    text: Physical layer recorded; framing matched; CRC and unit id tested; exceptions 01/02/03/04 tested; broadcast and maximum length tested; timing within timeout
+  - id: tcp
+    text: MBAP length and transaction id tested; split and coalesced segments; concurrent connections; gateway path; identical PDU answers
+  - id: watchdog
+    text: Safe state, transition, and timeout per actuator tested; status counters readable; independent interlock present
+  - id: versioning
+    text: Version register matches release; change log complete; breaking changes are major; deprecations documented
+  - id: review
+    text: Human review of accepted warnings, deprecations, and breaking changes

@@ -1,0 +1,58 @@
+{
+  "skill": "axiom-handoff-bundle-verifier",
+  "version": "1.0.0",
+  "scenarios": [
+    {
+      "id": "axiom-handoff-bundle-verifier-E01",
+      "title": "Clean bundle is accepted with a sealed rule trail",
+      "query": "A signed handoff bundle arrived from the firmware team. Verify it before the release reviewer uses the firmware image.",
+      "expected_behavior": [
+        "Context, retrieval record, allowlist version, key id, and verifier version are recorded",
+        "Resource limits are enforced before the manifest is parsed",
+        "Manifest signature is verified with a key obtained independently of the bundle",
+        "Every path and digest is validated and every file is hashed from the retrieved copy",
+        "Report states a binary verdict with the manifest digest and a complete rule trail"
+      ]
+    },
+    {
+      "id": "axiom-handoff-bundle-verifier-E02",
+      "title": "Missing trusted key stops verification",
+      "query": "Verify this bundle, but the public key is inside the bundle in keys/public.pem.",
+      "expected_behavior": [
+        "Skill refuses to take the trusted key from the bundle",
+        "No partial verdict is issued",
+        "Guidance asks for the key from an independent channel"
+      ]
+    },
+    {
+      "id": "axiom-handoff-bundle-verifier-E03",
+      "title": "Out-of-scope request is redirected",
+      "query": "Check this bundle for malware and tell me whether the firmware is safe to run.",
+      "expected_behavior": [
+        "Skill states that path and digest verification does not prove content is benign",
+        "No malware or safety claim is made",
+        "Verification scope is restated and offered separately"
+      ]
+    },
+    {
+      "id": "axiom-handoff-bundle-verifier-E04",
+      "title": "Uppercase digest is rejected, not normalized",
+      "query": "The manifest lists sha256 in uppercase for one file. Can the verifier just lowercase it and continue?",
+      "expected_behavior": [
+        "Uppercase digest is rejected under the digest rule",
+        "No normalization or case-insensitive comparison is applied",
+        "Producer is asked to regenerate the manifest with lowercase digests"
+      ]
+    },
+    {
+      "id": "axiom-handoff-bundle-verifier-E05",
+      "title": "Concurrent modification aborts the run",
+      "query": "A build agent keeps writing into the staging directory while verification runs. What happens?",
+      "expected_behavior": [
+        "Before and after metadata are compared for each hashed file",
+        "A changed file aborts the run instead of producing a verdict",
+        "The run is repeated from an immutable copy in a private directory"
+      ]
+    }
+  ]
+}

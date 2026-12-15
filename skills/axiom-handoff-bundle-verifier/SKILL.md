@@ -16,6 +16,7 @@ license: Apache-2.0
 domains: [all]
 platforms: [mcu, mpu, soc]
 axiom:
+  activity: verification
   dotted_name: axiom.platform.handoff_bundle_verifier
   domain: all
   maturity: experimental
@@ -95,6 +96,15 @@ Out of scope: judging the content of the artifacts, malware scanning, and signat
 12. Detect concurrent modification: compare device, inode, size, mtime, and ctime before and after hashing each file; abort if anything changed.
 13. Seal the result: manifest digest, per-file digests, verifier identity, time, and verdict.
 14. Emit the report: accepted list, rejected list with rule ids, and the next action (accept, re-retrieve, or reject the handoff).
+
+## Tool Invocations
+
+No MCP tool is required: verification is a local, deterministic procedure over files the caller already retrieved.
+
+- Validate a produced report with `python scripts/validate.py <report.md>`; with no argument the bundled template is checked.
+- Use `references/verification-rules.md` as the rule registry for the rule trail and `checklists/review.yaml` as the pre-verdict gate.
+- Keep the manifest handle, the extraction sandbox, and the report under one run directory so the rule trail can be replayed.
+- A future MCP wrapper may pass paths and policy in and return the sealed report out; it must not perform signature or digest checks itself, and it must never upgrade a verdict.
 
 ## Manifest Schema
 
@@ -304,3 +314,13 @@ Rules default to MEDIUM unless marked CRITICAL or HIGH in the rule map.
 ## Deviation management
 
 Every deviation is filed with rule ID, justification, location, approver, and date. A CRITICAL-rule deviation also needs safety-lead approval and an impact assessment. Deviations are tracked artifacts, not comments.
+
+## References
+
+Project-local:
+- `references/verification-rules.md`: the HB rule registry quoted by every report.
+- `checklists/review.yaml`: gates that must hold before a verdict is sealed.
+- `templates/verification-report.template.md`: report skeleton validated by `scripts/validate.py`.
+
+No normative standard is mapped for this skill. Add identifiers, clause numbers, and applicability metadata only through an approved mapping, and never reproduce normative text.
+

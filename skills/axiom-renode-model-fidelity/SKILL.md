@@ -17,6 +17,7 @@ license: Apache-2.0
 domains: [platform]
 platforms: [mcu, mpu]
 axiom:
+  activity: verification
   dotted_name: axiom.platform.renode.model.fidelity
   domain: platform
   maturity: experimental
@@ -240,6 +241,15 @@ model_issue:
 9. Handle divergences through the model-bug procedure and update the log.
 10. Deliver the fidelity matrix, the pinned project, and the evidence.
 
+## Tool Invocations
+
+No MCP tool is required: the project files, the fidelity matrix, and the CI evidence bundle are local artifacts.
+
+- Validate a fidelity matrix with `python scripts/validate.py <matrix.md>`; with no argument the bundled template is checked.
+- Use `references/fidelity-classification.md` when assigning a class and `checklists/review.yaml` as the pre-verdict gate.
+- Run the exact CI command recorded in the recipe, never a hand-typed variant.
+- A future MCP binding may fetch simulator versions and run the suite read-only; classification of a claim stays a reviewed decision.
+
 ## Decision Rules
 
 - The .repl is a model, not a schematic or a device tree.
@@ -345,3 +355,12 @@ Record every deviation as a first-class artifact with: Rule ID, reason,
 file or location, approver, and date. CRITICAL-rule deviations require
 safety-lead approval and an impact assessment. A deviation is never
 recorded only as a code comment.
+
+## References
+
+Project-local:
+- `references/fidelity-classification.md`: class definitions, evidence, promotion rules.
+- `checklists/review.yaml`: project-file, claim, CI, model-bug, and verdict gates.
+- `templates/fidelity-matrix.template.md`: matrix skeleton validated by `scripts/validate.py`.
+
+No normative standard is mapped for this skill. Add identifiers, clause numbers, and applicability metadata only through an approved mapping, and never reproduce normative text.

@@ -1,7 +1,124 @@
-hardware:
-  processor: {}
-  memory: {}
-  peripherals: []
-  interfaces: []
-  debug: {}
-  deployment: {}
+# Hardware model: board identity and the board registry.
+#
+# A board profile describes exactly one identity tuple. Pin plans, firmware
+# assumptions and bench setups are only valid for that tuple. Documentary
+# identity and physical status are separate: a registry match is never a
+# physical verification.
+schema_version: 1
+model: board-identity
+description: >-
+  Contract for board profiles stored under hardware/boards/. Identity fields
+  are source-backed; missing evidence is an open question, never a default.
+
+registry:
+  path: hardware/boards/
+  file_glob: "*.yaml"
+  key: full identity tuple, serialized canonically
+  index: derived from the profiles, never hand-maintained
+  rules:
+    - One profile per exact identity.
+    - Aliases require written proof of equivalence stored next to the alias.
+    - A profile with no source reference is rejected at review.
+
+registry_document:
+  required_fields: [schema_version, registry_version, boards]
+  fields:
+    schema_version: {type: integer, const: 1}
+    registry_version: {type: integer, description: Increments when the registry shape changes.}
+    boards: {type: list, items: profile}
+
+profile:
+  required_fields: [profile_id, identity, sources, physical_status]
+  optional_fields:
+    - disambiguators
+    - pin_disclaimers
+    - voltage_domains
+    - processor
+    - memory
+    - peripherals
+    - interfaces
+    - debug
+    - deployment
+
+  profile_id:
+    type: string
+    description: Stable kebab-case id for one exact identity tuple.
+
+  identity:
+    exact_match: true
+    required_fields: [part, board_revision, module_suffix, memory_population]
+    missing_member: incomplete identity, never "probably fine"
+    fields:
+      part:
+        type: string
+        description: Exact orderable MCU, module or board part, not the family prefix.
+        example: SC0915
+      board_revision:
+        type: string
+        description: Assembly revision including rework letters.
+        example: Rev3
+      module_suffix:
+        type: string
+        description: Module variant suffix that changes pins, antenna or fitted devices; "none" when absent.
+        example: none
+      memory_population:
+        type: mapping
+        description: Fitted external memory devices, with an explicit zero for each known device.
+        fields:
+          flash_mb: {type: number, unit: MB}
+          psram_mb: {type: number, unit: MB}
+        rule: An absent device is recorded as 0, never omitted silently.
+
+  sources:
+    type: mapping
+    keyed_by: identity field name, plus optional section names
+    required_keys: [part, board_revision, module_suffix, memory_population]
+    entry_fields: [kind, reference, revision, retrieved]
+    kind:
+      enum:
+        - datasheet
+        - schematic
+        - silkscreen
+        - unit-marking
+        - identification-eeprom
+        - bootloader-banner
+        - vendor-documentation
+        - measurement
+    rules:
+      - reference is a URL, document number or repository path.
+      - retrieved is an ISO 8601 date.
+      - An assumption is not a source; list it as an open question.
+
+  physical_status:
+    enum: [unverified, verified]
+    default: unverified
+    rule: >-
+      Stays unverified until an on-unit check (marking, EEPROM dump, boot
+      banner) is recorded with date and observer.
+
+  disambiguators:
+    type: mapping
+    description: Extra identity evidence such as USB descriptor, EEPROM layout, bootloader banner or silkscreen.
+    rule: They extend the mandatory tuple; they never replace a member.
+
+  pin_disclaimers:
+    type: list
+    item_fields: [pins, claimed_by]
+    description: Pins owned by on-board functions that a pin plan must not claim.
+
+  voltage_domains:
+    type: mapping
+    description: Domain name to nominal voltage and tolerance; referenced by pin current budgets.
+
+  processor:
+    description: Part, architecture, cores, clock limits and on-chip memory.
+  memory:
+    description: On-chip and external memory devices with size, interface and fitted state.
+  peripherals:
+    description: On-board devices such as sensors, actuators, radios and memory, with interface and address.
+  interfaces:
+    description: Buses and connectors (I2C, SPI, UART, USB, SWD) with pins and voltage domain.
+  debug:
+    description: Debug access (SWD, JTAG, serial console) and connector.
+  deployment:
+    description: Power input, enclosure, temperature and other deployment constraints.

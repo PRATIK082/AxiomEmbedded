@@ -96,6 +96,15 @@ Out of scope: application business logic, TLS configuration, and the scheduling 
 13. Produce conformance vectors: valid, boundary, malformed, and version-mismatched frames.
 14. Review against the checklists; run the fault-injection matrix; record measured latency and throughput against the budget.
 
+## Tool Invocations
+
+No MCP tool is required: the specification, error registry, and conformance vectors are written and checked locally.
+
+- Validate a protocol specification with `python scripts/validate.py <spec.md>`; with no argument the bundled template is checked.
+- Use `references/frame-and-error-reference.md` for field constraints and the error space, and `checklists/review.yaml` as the design gate.
+- Generate conformance vectors from the production codec, never from a second parser.
+- A future MCP binding may capture and decode traffic read-only; it must not mutate the error registry or the bridge layout.
+
 ## Frame Format and Versioning
 
 Fixed header, then an optional TLV payload. One endianness on the wire, stated once, usually little-endian.
@@ -347,3 +356,12 @@ Rules default to MEDIUM unless marked CRITICAL or HIGH in the rule map.
 ## Deviation management
 
 Every deviation is filed with rule ID, justification, location, approver, and date. A CRITICAL-rule deviation also needs safety-lead approval and an impact assessment. Deviations are tracked artifacts, not comments.
+
+## References
+
+Project-local:
+- `references/frame-and-error-reference.md`: field constraints, version negotiation, error space, vector classes.
+- `checklists/review.yaml`: wire-format, semantics, topology, flow, timers, errors, bridge, and debug gates.
+- `templates/protocol-spec.template.md`: specification skeleton validated by `scripts/validate.py`.
+
+No normative standard is mapped for this skill. Add identifiers, clause numbers, and applicability metadata only through an approved mapping, and never reproduce normative text.

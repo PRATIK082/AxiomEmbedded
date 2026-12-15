@@ -16,6 +16,7 @@ license: Apache-2.0
 domains: [platform]
 platforms: [mcu, mpu, soc]
 axiom:
+  activity: architecture
   dotted_name: axiom.platform.cloud_device_management
   domain: platform
   maturity: experimental
@@ -97,6 +98,20 @@ Out of scope: application-specific analytics on the collected data, the internal
 12. Write conformance tests for the device client and the service.
 13. Review the full contract against the checklists.
 14. Produce the deliverables and record open decisions with owners.
+
+## Tool Invocations
+
+No MCP tool is required; `axiom.mcp_tools` is empty. The procedure runs with
+local tools and this skill's companion validator.
+
+- Schema tooling validates every document and message against its versioned
+  schema; the conformance tests run against device and service sides.
+- `python scripts/validate.py` (no arguments): self-check of this skill
+  package (required sections, companion files, ASCII).
+- `python scripts/validate.py <artifact>`: section and marker check for one
+  contract record; run it before human review.
+- `checklists/review.yaml`: gate list for the reviewer; each gate needs a
+  recorded result.
 
 ## Identity and Provisioning
 
@@ -299,3 +314,15 @@ Rules default to MEDIUM unless marked CRITICAL or HIGH in the rule map.
 ## Deviation management
 
 Every deviation is filed with rule ID, justification, location, approver, and date. A CRITICAL-rule deviation also needs safety-lead approval and an impact assessment. Deviations are tracked artifacts, not comments.
+
+## References
+
+- `references/overview.md`: scope, companion map, and standards policy.
+- `references/service-contract.md`: required service fields and invariants.
+- `scripts/validate.py`: package self-check and artifact validation.
+- `checklists/review.yaml`: review gates.
+- `templates/device-cloud-contract.template.md`: contract template for the
+  six services.
+- `tests/evals.json`: evaluation scenarios.
+- Standards: none declared; identifiers and project-authored interpretations
+  only, never normative text.

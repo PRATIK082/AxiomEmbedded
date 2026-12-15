@@ -1,0 +1,21 @@
+gates:
+  - id: identity
+    text: Port, board variant, chip, firmware version, and serial mapping recorded
+  - id: host
+    text: Host OS, Python, mpremote, and flashing tool pinned in a locked environment
+  - id: firmware
+    text: Firmware matches port, board, flash size, and features; hash verified; erase decision recorded
+  - id: backup
+    text: Device filesystem and configuration backed up with device identity
+  - id: deployment
+    text: Staged, checksummed, renamed atomically; manifest maps files to revisions and hashes
+  - id: modules
+    text: Frozen versus filesystem decision documented; import resolution verified after deploy
+  - id: compatibility
+    text: mpy version read from device and matched by mpy-cross; no .mpy from another release
+  - id: memory
+    text: Heap measured at boot, after init, and steady state; fragmentation trend observed
+  - id: recovery
+    text: BOOTSEL or bootloader procedure tested; known-good image offline; reset causes logged
+  - id: review
+    text: Human review done for secrets redaction and unreproducible steps

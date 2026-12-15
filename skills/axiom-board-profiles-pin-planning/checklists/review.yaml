@@ -1,0 +1,15 @@
+gates:
+  - id: identity
+    text: Exact orderable part, revision, module suffix, memory population, and a source per field
+  - id: registry
+    text: Registry version recorded; profile source present; index derived; aliases proven
+  - id: resolution
+    text: Envelope status valid; one candidate when resolved; concrete questions when ambiguous
+  - id: physical
+    text: physical_status unverified, or verified with a dated on-unit check
+  - id: pin-plan
+    text: One owner per pin; reserved pins excepted in writing; alternates and domain recorded
+  - id: budget
+    text: External loads counted; port sums under limits; regulator derated; sleep budget separate
+  - id: review
+    text: Human review done for any gap, ambiguity, or profile exception

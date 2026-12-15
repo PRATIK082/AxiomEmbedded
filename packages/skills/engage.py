@@ -14,6 +14,27 @@ import yaml
 from packages.paths import ROOT
 
 
+_ALIASES: dict[str, str] | None = None
+
+
+def _platform_aliases() -> dict[str, str]:
+    """Legacy platform ids -> canonical ids, from registries/platforms.json.
+
+    The registry uses `embedded-linux` while older skill frontmatter still
+    says `linux`; matching both spellings keeps `engage --platform` from
+    silently under-selecting during the vocabulary transition.
+    """
+    global _ALIASES
+    if _ALIASES is None:
+        try:
+            data = json.loads(
+                (ROOT / "registries" / "platforms.json").read_text(encoding="utf-8"))
+            _ALIASES = {str(k): str(v) for k, v in (data.get("aliases") or {}).items()}
+        except Exception:
+            _ALIASES = {}
+    return _ALIASES
+
+
 def load_index() -> dict:
     p = ROOT / "registries" / "skill-index.json"
     if not p.exists():
@@ -27,7 +48,12 @@ def load_index() -> dict:
 def _match(facets: list[str], wanted: str | None) -> bool:
     if not wanted:
         return True
-    return "all" in facets or wanted in facets
+    if "all" in facets:
+        return True
+    aliases = _platform_aliases()
+    wanted_set = {wanted, aliases.get(wanted, wanted)}
+    facet_set = set(facets) | {aliases.get(f, f) for f in facets}
+    return bool(wanted_set & facet_set)
 
 
 def engage(domain: str | None = None, platform: str | None = None,

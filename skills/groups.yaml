@@ -60,11 +60,13 @@ groups:
     match_any:
       - {subdomain: [zonal, v2x]}
       - {id: [automotive-ota, automotive-body, automotive-cockpit]}
+      - {id_prefix: [axiom-ota-]}
   release-process:
     title: Release readiness and process
     description: ASPICE-flavoured gates, V-cycle evidence, release packaging.
     match_any:
       - {subdomain: [release]}
+      - {id_prefix: [axiom-evidence-loop-]}
       - {id: [automotive-spice, automotive-vcycle, automotive-coding, release,
                evidence, validation, change-impact, configuration-management,
                documentation, project-audit, legacy-recovery, requirements,
@@ -84,7 +86,7 @@ groups:
                embedded-c, embedded-cpp, embedded-linux, rust-embedded,
                hardware-bringup, hardware-architecture, debugging,
                performance, edge-ai, ai-validation, fault-injection,
-               embedded-c, ros1, robot-bringup, axiom-misra-c-cpp-review, axiom-mil-sil-hil-testing, codebase-analysis, axiom-board-profiles-pin-planning, axiom-power-budget-rail-design, axiom-bom-mechanical-enclosure, axiom-modbus-register-map-lifecycle, axiom-renode-model-fidelity, axiom-framework-stm32cube, axiom-framework-pico-sdk, axiom-framework-micropython, axiom-edge-ml-inference-integration, axiom-ml-data-operations, axiom-evidence-loop-production-gate, axiom-rpc-ipc-protocol-design, axiom-ota-fleet-management, axiom-cloud-device-management, axiom-handoff-bundle-verifier]}
+               ros1, robot-bringup, axiom-misra-c-cpp-review, axiom-mil-sil-hil-testing, codebase-analysis, axiom-board-profiles-pin-planning, axiom-power-budget-rail-design, axiom-bom-mechanical-enclosure, axiom-modbus-register-map-lifecycle, axiom-renode-model-fidelity, axiom-framework-stm32cube, axiom-framework-pico-sdk, axiom-framework-micropython, axiom-edge-ml-inference-integration, axiom-ml-data-operations, axiom-evidence-loop-production-gate, axiom-rpc-ipc-protocol-design, axiom-ota-fleet-management, axiom-cloud-device-management, axiom-handoff-bundle-verifier]}
       - {id_prefix: [axiom-iot-, axiom-semiconductor-, axiom-telecom-, axiom-aerospace-, axiom-space-, axiom-medical-, axiom-rail-, axiom-energy-, axiom-cross-domain-]}
   testing-verification:
     title: Test strategy and verification
@@ -93,6 +95,7 @@ groups:
       - {id: [axiom-test-automation, axiom-hil-test-planning,
                axiom-static-analysis-triage, test-automation, unit-test,
                integration-test, system-test, coverage, simulation]}
+      - {id_prefix: [axiom-renode-]}
   robotics:
     title: Robotics systems
     description: ROS 2 integration, sensor fusion, motion control.
@@ -104,6 +107,7 @@ groups:
     description: PLC-adjacent review, fieldbus, industrial safety.
     match_any:
       - {domain: [industrial]}
+      - {id_prefix: [axiom-modbus-]}
   aerospace-defense:
     title: Aerospace and defense
     description: Safety review aligned to aerospace/defense practice.
@@ -117,6 +121,7 @@ groups:
       - {id: [architecture, software-architecture,
                axiom-architecture-decision-records,
                axiom-interface-contract-design]}
+      - {id_prefix: [axiom-rpc-]}
   ways-of-working:
     title: Ways of working (CI, debt, process)
     description: Embedded CI/CD, technical-debt assessment, code review,
@@ -131,7 +136,7 @@ groups:
       traceable assurance artifacts.
     match_any:
       - {id_prefix: [axiom-scope-, axiom-hazard-, axiom-safety-,
-                      axiom-vnv-, axiom-threat-]}
+                      axiom-vnv-, axiom-threat-, axiom-handoff-]}
       - {subdomain: [assurance]}
   embedded-sensors-peripherals:
     title: Embedded sensors, peripherals and frameworks
@@ -140,7 +145,8 @@ groups:
     match_any:
       - {id_prefix: [axiom-sensor-, axiom-hardware-aware-, axiom-framework-,
                       axiom-peripheral-, axiom-storage-, axiom-hmi-,
-                      axiom-validation-levels, axiom-multi-sensor-]}
+                      axiom-validation-levels, axiom-multi-sensor-,
+                      axiom-board-, axiom-power-, axiom-bom-]}
       - {id: [axiom-digital-filtering, axiom-sampling-timestamping]}
   ai-agent-engineering:
     title: AI agent engineering and meta-skills
@@ -152,9 +158,8 @@ groups:
     description: Cloud architecture, Kubernetes for edge, IaC, observability, SRE for device fleets.
     match_any:
       - {id_prefix: [axiom-cloud-, axiom-kubernetes-, axiom-terraform-, axiom-monitoring-, axiom-sre-]}
-      - {domain: [platform]}
   extended-quality-integration:
     title: Extended quality, integration and recovery
     description: Chaos engineering, CLI dev, data pipelines, APIs, testing, debugging, legacy modernization.
     match_any:
-      - {id_prefix: [axiom-chaos-, axiom-cli-, axiom-rag-, axiom-data-, axiom-database-, axiom-graphql-, axiom-microservices-, axiom-websocket-, axiom-test-, axiom-playwright-, axiom-debugging-, axiom-legacy-, axiom-secure-, axiom-code-]}
+      - {id_prefix: [axiom-chaos-, axiom-cli-, axiom-rag-, axiom-data-, axiom-database-, axiom-graphql-, axiom-microservices-, axiom-websocket-, axiom-test-, axiom-playwright-, axiom-debugging-, axiom-legacy-, axiom-secure-, axiom-code-, axiom-edge-ml-, axiom-ml-]}
