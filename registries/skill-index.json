@@ -2799,6 +2799,161 @@
       "platforms": [
         "mcu"
       ]
+    },
+    "axiom-board-profiles-pin-planning": {
+      "description": "Resolves an exact board identity (part, board revision, module suffix, memory population) against a board profile registry before any pin is assigned, disambiguates variants with recorded evidence, and emits a machine-readable resolution envelope plus a pin-ownership plan with voltage-domain and cur",
+      "domains": [
+        "generic-embedded"
+      ],
+      "platforms": [
+        "mcu",
+        "mpu"
+      ]
+    },
+    "axiom-bom-mechanical-enclosure": {
+      "description": "Produces a sourced bill of materials with per-line verification fields and explicit verify gaps, derives the mechanical envelope from the PCB and component heights, sizes connector cutouts and standoffs from measured parts, generates a parametric enclosure (for example OpenSCAD), and keeps fit-test ",
+      "domains": [
+        "generic-embedded"
+      ],
+      "platforms": [
+        "mcu",
+        "mpu"
+      ]
+    },
+    "axiom-cloud-device-management": {
+      "description": "Designs vendor-neutral device-cloud services for connected products: provisioning and credential lifecycle, telemetry streaming with buffering and dedupe, desired/reported state reconciliation, layered settings, request/response RPC, and remote logging. Use when building or reviewing a device manage",
+      "domains": [
+        "platform"
+      ],
+      "platforms": [
+        "mcu",
+        "mpu",
+        "soc"
+      ]
+    },
+    "axiom-edge-ml-inference-integration": {
+      "description": "Integrates a generated embedded model into a real-time firmware sample path: discovering the generated model header by command instead of guessing, honoring the signal callback contract, keeping classifier calls outside ISRs, using generated constants instead of literals, maintaining the export matr",
+      "domains": [
+        "all"
+      ],
+      "platforms": [
+        "mcu",
+        "mpu",
+        "soc"
+      ]
+    },
+    "axiom-evidence-loop-production-gate": {
+      "description": "Runs a long engineering loop that survives context loss and refuses to promote unproven claims: durable loop state (goal, next todo, evidence folders, resume token), an append-only experiment log, a physical gate protocol that asks one evidence-bearing question at a time, claim-audit tooling, and a ",
+      "domains": [
+        "all"
+      ],
+      "platforms": [
+        "mcu",
+        "mpu",
+        "soc"
+      ]
+    },
+    "axiom-framework-micropython": {
+      "description": "Engineering procedure for MicroPython firmware and applications: exact port and board identity, mpremote workflows, REPL behavior, frozen modules, .mpy compatibility, heap fragmentation, a locked host environment, and an explicit serial device. Use when flashing, deploying to, or debugging a MicroPy",
+      "domains": [
+        "all"
+      ],
+      "platforms": [
+        "mcu",
+        "mpu"
+      ]
+    },
+    "axiom-framework-pico-sdk": {
+      "description": "Engineering procedure for native RP2040 and RP2350 firmware built with the Pico SDK. Covers PICO_BOARD and PICO_PLATFORM identity, out-of-source CMake builds, ELF verification before UF2 packaging, PIO program review, multicore ownership, and BOOTSEL/picotool flashing and recovery. Use when a projec",
+      "domains": [
+        "all"
+      ],
+      "platforms": [
+        "mcu"
+      ]
+    },
+    "axiom-framework-stm32cube": {
+      "description": "Engineering procedure for STM32 projects generated with STM32CubeMX or STM32CubeIDE and built on the HAL or LL drivers. Covers .ioc ownership and regeneration discipline, USER CODE section hygiene, clock-tree verification, implemented NVIC priority bits, DMA and cache coherency, startup and linker f",
+      "domains": [
+        "all"
+      ],
+      "platforms": [
+        "mcu"
+      ]
+    },
+    "axiom-handoff-bundle-verifier": {
+      "description": "Verifies a handoff bundle before it is trusted: validates the manifest schema, enforces a role allowlist, requires lowercase sha256 digests, rejects unsafe paths, hardens verification against time-of-check to time-of-use races, and hashes the retrieved copy instead of trusting the producer workspace",
+      "domains": [
+        "all"
+      ],
+      "platforms": [
+        "mcu",
+        "mpu",
+        "soc"
+      ]
+    },
+    "axiom-ml-data-operations": {
+      "description": "Operates the data side of an embedded ML pipeline: dataset labeling with preview/apply staging, synthetic-data provenance, the DSP feature-server contract, training-container packaging, and dataset-layout reality checks. Use when curating, labeling, generating, validating, or packaging data that fee",
+      "domains": [
+        "all"
+      ],
+      "platforms": [
+        "mcu",
+        "mpu",
+        "soc"
+      ]
+    },
+    "axiom-modbus-register-map-lifecycle": {
+      "description": "Allocates a Modbus register map across coils, discrete inputs, input registers and holding registers, lints it for duplicates, overlaps, range overflows, type mismatches and bitfield collisions, validates the same semantics over RTU and TCP, defines watchdog fail-safe behavior for every writable out",
+      "domains": [
+        "industrial"
+      ],
+      "platforms": [
+        "mcu",
+        "mpu"
+      ]
+    },
+    "axiom-ota-fleet-management": {
+      "description": "Runs a general over-the-air update lifecycle for device fleets outside the automotive stack: a signed manifest and component model, bootloader and slot strategy, image signing and key hierarchy, staged rollout waves with halt criteria, fleet reconciliation of desired versus reported versions, and a ",
+      "domains": [
+        "all"
+      ],
+      "platforms": [
+        "mcu",
+        "mpu",
+        "soc"
+      ]
+    },
+    "axiom-power-budget-rail-design": {
+      "description": "Builds a battery-runtime power budget measured at the battery, chooses a cell chemistry from the actual load shape, selects regulator topology (LDO, buck, boost, power mux), and verifies headroom at peak current, thermal dissipation, inrush, and fault behavior before bench closure. Use when sizing a",
+      "domains": [
+        "generic-embedded"
+      ],
+      "platforms": [
+        "mcu",
+        "mpu"
+      ]
+    },
+    "axiom-renode-model-fidelity": {
+      "description": "Owns the four project files of an emulated target (.repl platform, .resc script, .robot test, .elf image), pins each one by hash and revision, classifies every test claim as SUPPORTED, APPROXIMATE, MISSING or UNVERIFIED, defines a CI evidence recipe, and handles model bugs without silently patching ",
+      "domains": [
+        "platform"
+      ],
+      "platforms": [
+        "mcu",
+        "mpu"
+      ]
+    },
+    "axiom-rpc-ipc-protocol-design": {
+      "description": "Designs and reviews inter-processor and inter-process communication: framed messages with explicit versioning, request/response/notify semantics, router topology and addressing, credit-based backpressure, timeout and retry budgets, a canonical error space, traffic sniffing and decoding for debug, an",
+      "domains": [
+        "platform"
+      ],
+      "platforms": [
+        "mcu",
+        "mpu",
+        "soc"
+      ]
     }
   },
   "by_domain": {
@@ -2834,15 +2989,21 @@
       "axiom-diagnosing-bugs",
       "axiom-doc-coauthoring",
       "axiom-document-skills",
+      "axiom-edge-ml-inference-integration",
       "axiom-embedded-cicd",
       "axiom-embedded-firmware-bringup",
+      "axiom-evidence-loop-production-gate",
       "axiom-firmware-lifecycle",
       "axiom-framework-arduino",
       "axiom-framework-esp-idf",
+      "axiom-framework-micropython",
+      "axiom-framework-pico-sdk",
+      "axiom-framework-stm32cube",
       "axiom-framework-zephyr",
       "axiom-frontend-design",
       "axiom-git-commit-plan",
       "axiom-graphql-architect",
+      "axiom-handoff-bundle-verifier",
       "axiom-hardware-aware-checks",
       "axiom-hil-test-planning",
       "axiom-hmi-and-actuators",
@@ -2855,6 +3016,8 @@
       "axiom-microservices-architect",
       "axiom-mil-sil-hil-testing",
       "axiom-misra-c-cpp-review",
+      "axiom-ml-data-operations",
+      "axiom-ota-fleet-management",
       "axiom-peripheral-timers",
       "axiom-platform-architecture-review",
       "axiom-playwright-e2e",
@@ -2982,11 +3145,14 @@
     ],
     "generic-embedded": [
       "ai-validation",
+      "axiom-board-profiles-pin-planning",
+      "axiom-bom-mechanical-enclosure",
       "axiom-data-pipeline",
       "axiom-deployment-readiness",
       "axiom-digital-filtering",
       "axiom-iot-connectivity-stack",
       "axiom-multi-sensor-synchronization",
+      "axiom-power-budget-rail-design",
       "axiom-production-readiness",
       "axiom-prompt-engineering",
       "axiom-rag-architect",
@@ -3030,6 +3196,7 @@
       "axiom-machinery-safety-lifecycle-plan",
       "axiom-machinery-safety-lifecycle-plan-review",
       "axiom-medical-iec62304-lifecycle",
+      "axiom-modbus-register-map-lifecycle",
       "axiom-multi-sensor-synchronization",
       "axiom-operator-training-matrix",
       "axiom-operator-training-matrix-review",
@@ -3083,6 +3250,7 @@
       "axiom-agent-evaluation",
       "axiom-agent-observability",
       "axiom-cloud-architecture",
+      "axiom-cloud-device-management",
       "axiom-context-engineering",
       "axiom-human-in-the-loop",
       "axiom-kubernetes-edge",
@@ -3090,6 +3258,8 @@
       "axiom-mcp-developer",
       "axiom-monitoring-observability",
       "axiom-multi-agent-orchestration",
+      "axiom-renode-model-fidelity",
+      "axiom-rpc-ipc-protocol-design",
       "axiom-skill-creator",
       "axiom-skill-seekers",
       "axiom-skills-purge",
@@ -3302,6 +3472,8 @@
       "axiom-autosar-rte-design",
       "axiom-bms-design",
       "axiom-bms-diagnostics",
+      "axiom-board-profiles-pin-planning",
+      "axiom-bom-mechanical-enclosure",
       "axiom-bus-protocol-validation",
       "axiom-can-network-design",
       "axiom-can-stack-integration",
@@ -3309,6 +3481,7 @@
       "axiom-clean-ai-slop",
       "axiom-cli-developer",
       "axiom-cloud-architecture",
+      "axiom-cloud-device-management",
       "axiom-code-documenter",
       "axiom-code-explainer",
       "axiom-code-reviewer",
@@ -3326,17 +3499,23 @@
       "axiom-digital-filtering",
       "axiom-doc-coauthoring",
       "axiom-document-skills",
+      "axiom-edge-ml-inference-integration",
       "axiom-embedded-cicd",
       "axiom-embedded-firmware-bringup",
       "axiom-energy-grid-interface",
+      "axiom-evidence-loop-production-gate",
       "axiom-firmware-lifecycle",
       "axiom-framework-arduino",
       "axiom-framework-esp-idf",
+      "axiom-framework-micropython",
+      "axiom-framework-pico-sdk",
+      "axiom-framework-stm32cube",
       "axiom-framework-zephyr",
       "axiom-frontend-design",
       "axiom-functional-safety",
       "axiom-git-commit-plan",
       "axiom-graphql-architect",
+      "axiom-handoff-bundle-verifier",
       "axiom-hardware-aware-checks",
       "axiom-hazard-risk",
       "axiom-hazard-risk-review",
@@ -3368,6 +3547,8 @@
       "axiom-medical-iec62304-lifecycle",
       "axiom-memory-and-performance-analysis",
       "axiom-microservices-architect",
+      "axiom-ml-data-operations",
+      "axiom-modbus-register-map-lifecycle",
       "axiom-monitoring-observability",
       "axiom-multi-agent-orchestration",
       "axiom-multi-sensor-synchronization",
@@ -3375,16 +3556,20 @@
       "axiom-operator-training-matrix-review",
       "axiom-ot-asset-inventory",
       "axiom-ot-asset-inventory-review",
+      "axiom-ota-fleet-management",
       "axiom-peripheral-timers",
       "axiom-platform-architecture-review",
       "axiom-playwright-e2e",
+      "axiom-power-budget-rail-design",
       "axiom-production-readiness",
       "axiom-prompt-engineering",
       "axiom-prompt-injection-defense",
       "axiom-rag-architect",
       "axiom-rail-en50128-safety",
+      "axiom-renode-model-fidelity",
       "axiom-robot-sop",
       "axiom-robot-sop-review",
+      "axiom-rpc-ipc-protocol-design",
       "axiom-rtos-architecture",
       "axiom-safety-requirements",
       "axiom-safety-requirements-review",
@@ -3483,7 +3668,10 @@
       "axiom-autosar-adaptive-deployment",
       "axiom-behavior-tree-spec",
       "axiom-behavior-tree-spec-review",
+      "axiom-board-profiles-pin-planning",
+      "axiom-bom-mechanical-enclosure",
       "axiom-bus-protocol-validation",
+      "axiom-cloud-device-management",
       "axiom-cobot-hand-guiding",
       "axiom-cobot-hand-guiding-review",
       "axiom-dataset-documentation",
@@ -3493,14 +3681,18 @@
       "axiom-diagnostics-doip",
       "axiom-diagnostics-uds",
       "axiom-digital-filtering",
+      "axiom-edge-ml-inference-integration",
       "axiom-embedded-cicd",
       "axiom-eoat-spec",
       "axiom-eoat-spec-review",
+      "axiom-evidence-loop-production-gate",
       "axiom-firmware-lifecycle",
       "axiom-fleet-manager-architecture",
       "axiom-fleet-manager-architecture-review",
+      "axiom-framework-micropython",
       "axiom-framework-zephyr",
       "axiom-functional-safety",
+      "axiom-handoff-bundle-verifier",
       "axiom-hardware-aware-checks",
       "axiom-hazard-risk",
       "axiom-hazard-risk-review",
@@ -3532,6 +3724,8 @@
       "axiom-machinery-safety-lifecycle-plan",
       "axiom-machinery-safety-lifecycle-plan-review",
       "axiom-memory-and-performance-analysis",
+      "axiom-ml-data-operations",
+      "axiom-modbus-register-map-lifecycle",
       "axiom-model-card",
       "axiom-model-card-review",
       "axiom-multi-sensor-synchronization",
@@ -3543,11 +3737,14 @@
       "axiom-operator-training-matrix-review",
       "axiom-ot-asset-inventory",
       "axiom-ot-asset-inventory-review",
+      "axiom-ota-fleet-management",
       "axiom-perception-test-catalog",
       "axiom-perception-test-catalog-review",
       "axiom-pfl-plan",
       "axiom-pfl-plan-review",
       "axiom-platform-architecture-review",
+      "axiom-power-budget-rail-design",
+      "axiom-renode-model-fidelity",
       "axiom-robot-acceptance-protocol",
       "axiom-robot-acceptance-protocol-review",
       "axiom-robot-cell-layout",
@@ -3563,6 +3760,7 @@
       "axiom-robotics-system-integration",
       "axiom-ros2-system-architecture",
       "axiom-ros2-system-architecture-review",
+      "axiom-rpc-ipc-protocol-design",
       "axiom-safety-io-matrix",
       "axiom-safety-io-matrix-review",
       "axiom-safety-requirements",
@@ -3636,17 +3834,21 @@
       "axiom-adas-validation",
       "axiom-behavior-tree-spec",
       "axiom-behavior-tree-spec-review",
+      "axiom-cloud-device-management",
       "axiom-cobot-hand-guiding",
       "axiom-cobot-hand-guiding-review",
       "axiom-dataset-documentation",
       "axiom-dataset-documentation-review",
       "axiom-digital-filtering",
+      "axiom-edge-ml-inference-integration",
       "axiom-eoat-spec",
       "axiom-eoat-spec-review",
+      "axiom-evidence-loop-production-gate",
       "axiom-fleet-manager-architecture",
       "axiom-fleet-manager-architecture-review",
       "axiom-framework-esp-idf",
       "axiom-framework-zephyr",
+      "axiom-handoff-bundle-verifier",
       "axiom-hardware-aware-checks",
       "axiom-hmi-and-actuators",
       "axiom-interlock-estop-architecture",
@@ -3659,6 +3861,7 @@
       "axiom-iso15066-biomechanical-limits-review",
       "axiom-iso9283-performance-test",
       "axiom-iso9283-performance-test-review",
+      "axiom-ml-data-operations",
       "axiom-model-card",
       "axiom-model-card-review",
       "axiom-multi-sensor-synchronization",
@@ -3666,6 +3869,7 @@
       "axiom-nav2-config-review",
       "axiom-operating-envelope",
       "axiom-operating-envelope-review",
+      "axiom-ota-fleet-management",
       "axiom-perception-test-catalog",
       "axiom-perception-test-catalog-review",
       "axiom-pfl-plan",
@@ -3684,6 +3888,7 @@
       "axiom-robotics-system-integration",
       "axiom-ros2-system-architecture",
       "axiom-ros2-system-architecture-review",
+      "axiom-rpc-ipc-protocol-design",
       "axiom-safety-io-matrix",
       "axiom-safety-io-matrix-review",
       "axiom-sampling-timestamping",
@@ -3797,6 +4002,7 @@
       "axiom-agent-observability",
       "axiom-bus-protocol-validation",
       "axiom-cloud-architecture",
+      "axiom-cloud-device-management",
       "axiom-context-engineering",
       "axiom-embedded-firmware-bringup",
       "axiom-firmware-lifecycle",
@@ -3815,6 +4021,8 @@
       "axiom-monitoring-observability",
       "axiom-multi-agent-orchestration",
       "axiom-peripheral-timers",
+      "axiom-renode-model-fidelity",
+      "axiom-rpc-ipc-protocol-design",
       "axiom-rtos-architecture",
       "axiom-sil-hil-bridge",
       "axiom-skill-creator",
@@ -3845,16 +4053,25 @@
       "axiom-aerospace-standards-applicability",
       "axiom-agent-evaluation",
       "axiom-agent-observability",
+      "axiom-board-profiles-pin-planning",
+      "axiom-bom-mechanical-enclosure",
       "axiom-bus-protocol-validation",
       "axiom-cloud-architecture",
+      "axiom-cloud-device-management",
       "axiom-context-engineering",
       "axiom-cross-domain-traceability",
+      "axiom-edge-ml-inference-integration",
       "axiom-embedded-firmware-bringup",
       "axiom-energy-grid-interface",
+      "axiom-evidence-loop-production-gate",
       "axiom-firmware-lifecycle",
       "axiom-framework-arduino",
       "axiom-framework-esp-idf",
+      "axiom-framework-micropython",
+      "axiom-framework-pico-sdk",
+      "axiom-framework-stm32cube",
       "axiom-framework-zephyr",
+      "axiom-handoff-bundle-verifier",
       "axiom-hardware-aware-checks",
       "axiom-hil-test-planning",
       "axiom-hmi-and-actuators",
@@ -3868,10 +4085,16 @@
       "axiom-memory-and-performance-analysis",
       "axiom-mil-sil-hil-testing",
       "axiom-misra-c-cpp-review",
+      "axiom-ml-data-operations",
+      "axiom-modbus-register-map-lifecycle",
       "axiom-monitoring-observability",
       "axiom-multi-agent-orchestration",
+      "axiom-ota-fleet-management",
       "axiom-peripheral-timers",
+      "axiom-power-budget-rail-design",
       "axiom-rail-en50128-safety",
+      "axiom-renode-model-fidelity",
+      "axiom-rpc-ipc-protocol-design",
       "axiom-rtos-architecture",
       "axiom-semiconductor-test-coverage",
       "axiom-sil-hil-bridge",
@@ -3914,6 +4137,9 @@
       "axiom-digital-filtering",
       "axiom-framework-arduino",
       "axiom-framework-esp-idf",
+      "axiom-framework-micropython",
+      "axiom-framework-pico-sdk",
+      "axiom-framework-stm32cube",
       "axiom-framework-zephyr",
       "axiom-hardware-aware-checks",
       "axiom-hmi-and-actuators",
@@ -3972,6 +4198,7 @@
       "axiom-machinery-safety-lifecycle-plan",
       "axiom-machinery-safety-lifecycle-plan-review",
       "axiom-medical-iec62304-lifecycle",
+      "axiom-modbus-register-map-lifecycle",
       "axiom-operator-training-matrix",
       "axiom-operator-training-matrix-review",
       "axiom-ot-asset-inventory",

@@ -1,0 +1,19 @@
+id: axiom-handoff-bundle-verifier
+version: 1.0.0
+contract_version: 1
+type: reusable-skill
+source_of_truth:
+  instructions: SKILL.md
+  contract: manifest.yaml
+facets:
+  domains:
+  - all
+  platforms:
+  - mcu
+  - mpu
+  - soc
+standards: []
+axiom:
+  dotted_name: axiom.platform.handoff_bundle_verifier
+  maturity: experimental
+  category: verification

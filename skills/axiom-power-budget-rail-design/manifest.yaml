@@ -1,0 +1,37 @@
+id: axiom-power-budget-rail-design
+version: 1.0.0
+contract_version: 1
+type: reusable-skill
+source_of_truth:
+  instructions: SKILL.md
+  contract: manifest.yaml
+facets:
+  domains:
+  - generic-embedded
+  platforms:
+  - mcu
+  - mpu
+standards: []
+axiom:
+  dotted_name: axiom.generic-embedded.power.budget.rail.design
+  domain: generic-embedded
+  maturity: experimental
+  related_skills:
+  - axiom-hw-interface-control
+  - axiom-hardware-aware-checks
+  - axiom-board-profiles-pin-planning
+  - axiom-bms-design
+  lifecycle:
+  - plan
+  - design
+  - implement
+  - verify
+  standards: []
+  artifact_types:
+  - power budget
+  - rail topology decision
+  - thermal and inrush analysis
+  - bench closure report
+  risk_level: high
+  review_required: true
+  safety_critical: false

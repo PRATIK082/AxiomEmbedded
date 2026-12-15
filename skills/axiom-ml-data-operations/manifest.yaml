@@ -1,0 +1,50 @@
+id: axiom-ml-data-operations
+version: 1.0.0
+contract_version: 1
+type: reusable-skill
+source_of_truth:
+  instructions: SKILL.md
+  contract: manifest.yaml
+facets:
+  domains:
+  - all
+  platforms:
+  - mcu
+  - mpu
+  - soc
+standards: []
+axiom:
+  dotted_name: axiom.platform.ml.data_operations
+  domain: all
+  maturity: experimental
+  related_skills: []
+  lifecycle:
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - dataset card
+  - label manifest
+  - synthetic-data manifest
+  - feature contract
+  - training container spec
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
+  safety_critical: false
+  inputs:
+  - raw dataset snapshot
+  - label schema
+  - annotation exports
+  - synthetic generator configuration
+  - DSP feature configuration
+  - training environment requirements
+  outputs:
+  - validated dataset release
+  - label and synthetic manifests
+  - feature-server contract
+  - pinned training container
+  required_tools: []
+  optional_tools: []
