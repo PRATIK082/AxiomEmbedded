@@ -1,8 +1,14 @@
 gates:
   - id: scope
-    text: Scope, inputs, prerequisites recorded
+    text: Scope, inputs, prerequisites, review depth and authorizing question recorded
   - id: method
     text: Workflow steps executed with evidence
+  - id: evaluation
+    text: Five axes rated with evidence; Unknowns carried with a validation plan
+  - id: gate
+    text: Proceed/Revise/Reject stated with named blockers
+  - id: evidence
+    text: Proposed architecture separated from demonstrated evidence
   - id: validation
     text: Scripts + checklist gates green
   - id: traceability

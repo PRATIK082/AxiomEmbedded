@@ -96,7 +96,7 @@ skills:
 - id: architecture
   name: axiom.legacy.architecture
   title: architecture
-  version: 1.2.0
+  version: 1.3.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -478,7 +478,7 @@ skills:
 - id: automotive-ota
   name: axiom.legacy.automotive-ota
   title: automotive-ota
-  version: 1.2.0
+  version: 1.2.1
   domain: automotive
   subdomain: legacy
   category: legacy
@@ -1287,7 +1287,7 @@ skills:
 - id: axiom-agents-md-generator
   name: axiom-agents-md-generator
   title: AGENTS.md Generator
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: all
   category: implementation
@@ -1501,7 +1501,7 @@ skills:
 - id: axiom-architecture-decision-records
   name: axiom.legacy.axiom-architecture-decision-records
   title: Architecture Decision Records
-  version: 0.1.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -3056,7 +3056,7 @@ skills:
 - id: axiom-context-engineering
   name: axiom-context-engineering
   title: Context Engineering (prompt budget)
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: platform
   category: implementation
@@ -3191,7 +3191,7 @@ skills:
 - id: axiom-data-pipeline
   name: axiom-data-pipeline
   title: Data Pipeline
-  version: 1.2.0
+  version: 1.2.1
   domain: generic-embedded
   subdomain: generic-embedded
   category: implementation
@@ -3281,7 +3281,7 @@ skills:
 - id: axiom-dataset-documentation
   name: axiom.robotics.dataset.documentation
   title: Dataset Documentation
-  version: 0.1.0
+  version: 1.2.1
   domain: robotics
   subdomain: ai-data
   category: documentation
@@ -3778,7 +3778,7 @@ skills:
 - id: axiom-digital-filtering
   name: axiom.generic-embedded.sensor.digital.filtering
   title: Digital Filtering for Sensor Data
-  version: 1.2.0
+  version: 1.2.1
   domain: generic-embedded
   subdomain: sensor
   category: implementation
@@ -3989,7 +3989,7 @@ skills:
 - id: axiom-embedded-firmware-bringup
   name: axiom.platform.embedded.firmware.bringup
   title: Embedded Firmware Bring-up
-  version: 0.1.0
+  version: 1.2.1
   domain: platform
   subdomain: bringup
   category: implementation
@@ -4218,7 +4218,7 @@ skills:
 - id: axiom-firmware-lifecycle
   name: axiom.platform.validation.firmware_lifecycle
   title: Firmware Lifecycle and Target Management
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: validation
   category: verification
@@ -4392,7 +4392,7 @@ skills:
 - id: axiom-framework-arduino
   name: axiom.platform.framework.arduino
   title: Arduino Framework Engineering
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: arduino
   category: implementation
@@ -4523,7 +4523,7 @@ skills:
 - id: axiom-framework-zephyr
   name: axiom.platform.framework.zephyr
   title: Zephyr RTOS Framework Engineering
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: zephyr
   category: implementation
@@ -4785,7 +4785,7 @@ skills:
 - id: axiom-hardware-aware-checks
   name: axiom.platform.hardware_aware_checks
   title: Hardware-Aware Pre-Generation Checks for Firmware
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: hardware-checks
   category: verification
@@ -5099,7 +5099,7 @@ skills:
 - id: axiom-human-in-the-loop
   name: axiom-human-in-the-loop
   title: Human-in-the-Loop Orchestration
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: platform
   category: implementation
@@ -5144,7 +5144,7 @@ skills:
 - id: axiom-hw-interface-control
   name: axiom.platform.validation.hw_interface
   title: Hardware Interface Control and Bench Abstraction
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: validation
   category: verification
@@ -5544,7 +5544,7 @@ skills:
 - id: axiom-interface-contract-design
   name: axiom.legacy.axiom-interface-contract-design
   title: Interface Contract Design
-  version: 0.1.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -5723,7 +5723,7 @@ skills:
 - id: axiom-iot-connectivity-stack
   name: axiom-iot-connectivity-stack
   title: IoT Connectivity Stack
-  version: 1.2.0
+  version: 1.2.1
   domain: generic-embedded
   subdomain: generic-embedded
   category: implementation
@@ -6984,7 +6984,7 @@ skills:
 - id: axiom-memory-and-performance-analysis
   name: axiom.platform.memory.and.performance.analysis
   title: Memory and Performance Analysis
-  version: 0.1.0
+  version: 1.2.1
   domain: platform
   subdomain: performance
   category: verification
@@ -7376,7 +7376,7 @@ skills:
 - id: axiom-multi-sensor-synchronization
   name: axiom.generic-embedded.sensor.multi.sensor.synchronization
   title: Multi-Sensor Synchronization
-  version: 1.2.0
+  version: 1.2.1
   domain: generic-embedded
   subdomain: sensor
   category: implementation
@@ -8030,7 +8030,7 @@ skills:
 - id: axiom-peripheral-timers
   name: axiom.platform.peripheral.timers
   title: Peripheral Timers, PWM and RTC Engineering
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: timers
   category: implementation
@@ -8210,7 +8210,7 @@ skills:
 - id: axiom-platform-architecture-review
   name: axiom.cross-domain.platform.architecture.review
   title: Platform Architecture Review
-  version: 0.1.0
+  version: 1.2.1
   domain: cross-domain
   subdomain: architecture
   category: architecture
@@ -9433,7 +9433,7 @@ skills:
 - id: axiom-rtos-architecture
   name: axiom.platform.rtos.architecture
   title: RTOS Architecture Review
-  version: 0.1.0
+  version: 1.2.1
   domain: platform
   subdomain: rtos
   category: architecture
@@ -9923,7 +9923,7 @@ skills:
 - id: axiom-security-best-practices
   name: axiom-security-best-practices
   title: Security Best Practices
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: all
   category: implementation
@@ -10058,7 +10058,7 @@ skills:
 - id: axiom-security-threat-model
   name: axiom-security-threat-model
   title: Security Threat Model
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: all
   category: implementation
@@ -10148,7 +10148,7 @@ skills:
 - id: axiom-sensor-acquisition
   name: axiom.generic-embedded.sensor.acquisition
   title: Sensor Data Acquisition
-  version: 1.2.0
+  version: 1.2.1
   domain: generic-embedded
   subdomain: sensor
   category: implementation
@@ -10219,7 +10219,7 @@ skills:
 - id: axiom-sensor-calibration
   name: axiom.generic-embedded.sensor.calibration
   title: Sensor Calibration
-  version: 1.2.0
+  version: 1.2.1
   domain: generic-embedded
   subdomain: sensor
   category: implementation
@@ -10286,7 +10286,7 @@ skills:
 - id: axiom-sensor-diagnostics
   name: axiom.generic-embedded.sensor.diagnostics
   title: Sensor Diagnostics
-  version: 1.2.0
+  version: 1.2.1
   domain: generic-embedded
   subdomain: sensor
   category: implementation
@@ -10355,7 +10355,7 @@ skills:
 - id: axiom-sensor-driver-integration
   name: axiom.generic-embedded.sensor.driver.integration
   title: Sensor Driver Integration
-  version: 1.2.0
+  version: 1.2.1
   domain: generic-embedded
   subdomain: sensor
   category: implementation
@@ -10424,7 +10424,7 @@ skills:
 - id: axiom-sil-hil-bridge
   name: axiom.platform.validation.sil_hil_bridge
   title: SIL-to-HIL Promotion Bridge
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: validation
   category: verification
@@ -10483,7 +10483,7 @@ skills:
 - id: axiom-skill-creator
   name: axiom-skill-creator
   title: Skill Creator (with eval loop and description optimization)
-  version: 1.2.0
+  version: 1.3.0
   domain: platform
   subdomain: platform
   category: implementation
@@ -11202,7 +11202,7 @@ skills:
 - id: axiom-test-master
   name: axiom-test-master
   title: Test Master
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: all
   category: implementation
@@ -11734,7 +11734,7 @@ skills:
 - id: axiom-validation-levels
   name: axiom.platform.validation.levels
   title: Validation Levels and Evidence Framework
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: validation
   category: verification
@@ -11923,7 +11923,7 @@ skills:
 - id: axiom-vnv-plan
   name: axiom.assurance.vnv_plan
   title: Verification and Validation Planning
-  version: 0.1.0
+  version: 1.2.1
   domain: industrial
   subdomain: assurance
   category: verification
@@ -12414,7 +12414,7 @@ skills:
 - id: bootloader
   name: axiom.legacy.bootloader
   title: bootloader
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -12462,7 +12462,7 @@ skills:
 - id: build-system
   name: axiom.legacy.build-system
   title: build-system
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -12509,7 +12509,7 @@ skills:
 - id: change-impact
   name: axiom.legacy.change-impact
   title: change-impact
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -12554,7 +12554,7 @@ skills:
 - id: code-review
   name: axiom.legacy.code-review
   title: code-review
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -12650,7 +12650,7 @@ skills:
 - id: configuration-management
   name: axiom.legacy.configuration-management
   title: configuration-management
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -12695,7 +12695,7 @@ skills:
 - id: coverage
   name: axiom.legacy.coverage
   title: coverage
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -12890,7 +12890,7 @@ skills:
 - id: edge-ai
   name: axiom.legacy.edge-ai
   title: edge-ai
-  version: 1.2.0
+  version: 1.2.1
   domain: generic-embedded
   subdomain: legacy
   category: legacy
@@ -12978,7 +12978,7 @@ skills:
 - id: embedded-cpp
   name: axiom.legacy.embedded-cpp
   title: embedded-cpp
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -13066,7 +13066,7 @@ skills:
 - id: evidence
   name: axiom.legacy.evidence
   title: evidence
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -13113,7 +13113,7 @@ skills:
 - id: fault-injection
   name: axiom.legacy.fault-injection
   title: fault-injection
-  version: 1.2.0
+  version: 1.3.1
   domain: generic-embedded
   subdomain: legacy
   category: legacy
@@ -13158,7 +13158,7 @@ skills:
 - id: feature-development
   name: axiom.legacy.feature-development
   title: feature-development
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -13297,7 +13297,7 @@ skills:
 - id: hardware-bringup
   name: axiom.legacy.hardware-bringup
   title: hardware-bringup
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -13390,7 +13390,7 @@ skills:
 - id: integration-test
   name: axiom.legacy.integration-test
   title: integration-test
-  version: 1.2.0
+  version: 1.3.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -13673,7 +13673,7 @@ skills:
 - id: project-audit
   name: axiom.legacy.project-audit
   title: project-audit
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -13994,7 +13994,7 @@ skills:
 - id: rtos
   name: axiom.legacy.rtos
   title: rtos
-  version: 1.2.0
+  version: 1.3.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -14134,7 +14134,7 @@ skills:
 - id: security
   name: axiom.legacy.security
   title: security
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -14277,7 +14277,7 @@ skills:
 - id: software-architecture
   name: axiom.legacy.software-architecture
   title: software-architecture
-  version: 1.2.0
+  version: 1.3.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -14371,7 +14371,7 @@ skills:
 - id: system-test
   name: axiom.legacy.system-test
   title: system-test
-  version: 1.2.0
+  version: 1.3.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -14418,7 +14418,7 @@ skills:
 - id: test-automation
   name: axiom.legacy.test-automation
   title: test-automation
-  version: 1.2.0
+  version: 1.3.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -14515,7 +14515,7 @@ skills:
 - id: unit-test
   name: axiom.legacy.unit-test
   title: unit-test
-  version: 1.2.0
+  version: 1.3.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -14565,7 +14565,7 @@ skills:
 - id: validation
   name: axiom.legacy.validation
   title: validation
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy

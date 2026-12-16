@@ -8,7 +8,7 @@ description: >
   serial ports, IP addresses, or instrument strings. Enforces idempotent setup
   and fail-safe teardown on every hardware interaction. Use when any SIL, HIL,
   or system test touches physical bench hardware.
-version: 1.2.0
+version: 1.2.1
 author: AxiomEmbedded
 license: Apache-2.0
 domains: [all]
@@ -105,11 +105,118 @@ safe_state:
 Rules: logical names match `[A-Z0-9_]+`; physical values live only here;
 this file is the single place a bench move requires an edit.
 
+## Channel Ownership and Electrical Limits
+
+One owner per logical channel, and one physical channel per owner. For every
+channel record: logical name, physical target, instrument kind, voltage domain,
+logic level, current limit, and owner. A channel declared twice is a
+configuration error even when both declarations point at the same port.
+
+- Voltage domain and logic level are declared per channel and checked in both
+  directions between DUT and instrument: a 5 V instrument into a 3.3 V DUT
+  input is not fixed by a common ground.
+- Set the supply current limit below the DUT's expected draw before enabling
+  the output; record voltage setpoint and limit in the session log. A tripped
+  limit is a stop, not a retry.
+- Budget current per channel, per instrument, per regulator, and for the bench
+  aggregate; the aggregate limit is smaller than the sum of channel limits.
+- Reserve channels for DUT power, reset, boot straps, and console before
+  allocating stimulus channels.
+- Relay contact ratings constrain voltage and current at the contact, not just
+  the DUT rail.
+
+Optional annotations are documentation and never a second address source:
+
+```yaml
+channels:
+  PSU_CHANNEL_1: {kind: scpi, visa: USB0::0x1AB1::0x0E11::DP8A0001::INSTR, voltage_domain: DUT_3V3, max_current_a: 0.5}
+  DUT_UART_MAIN: {kind: serial, port: COM7, baud: 115200, level: 3.3}
+limits:
+  aggregate_current_a: 1.5
+```
+
+## Bench Bring-Up Order
+
+For a new DUT or a new bench, follow first-article order with the instruments
+as the evidence source:
+
+1. **Power off.** Continuity and isolation at the DUT connector, polarity, no
+   rail-to-ground short. Relays open, supply output off.
+2. **Current-limited power-up.** Supply voltage set, current limit below the
+   expected draw. An unexpected draw is a stop.
+3. **Rails at no load and at maximum load**, measured at the DUT test points
+   with the scope channel annotated.
+4. **Reset reason and boot identity** from the DUT console, matched to the
+   attested firmware hash.
+5. **Programming path** writes, verifies, and reads back the image hash.
+6. **Buses and peripherals** with datasheet-defined transactions; capture
+   framing with the analyzer and confirm levels with the scope.
+7. **Actuators last**, with the safe state verified and the cut path tested
+   before the first motion.
+
+Every step records channel, instrument setting, timestamp, and result.
+Teardown stays unconditional.
+
+## Bus Debugging Order on the Bench
+
+When a bus does not answer, spend the cheapest check first:
+
+1. Power at the device pin (not at the regulator), common ground, logic level.
+2. Pull-ups versus bus capacitance and clock rate; internal pull-ups are
+   usually too weak.
+3. Address: 7-bit versus 8-bit notation, strap pins, collisions between
+   devices.
+4. Wiring: SDA/SCL swap, series resistors, long stubs.
+5. Bus recovery: clock pulses for a slave holding SDA low, not a reboot.
+6. Driver/API: initialization order, clock stretching, timeout.
+
+Rules:
+
+- Use the minimal transaction the datasheet defines; compare expected versus
+  observed byte order, framing, and timeout.
+- A scan can write to a device: keep actuators in their safe state.
+- Check DMA before adding delays: buffer lifetime, alignment, cache coherency,
+  completion/error path, concurrent ownership.
+- Split USB by layer: no electrical connection -> failed enumeration ->
+  missing driver/interface -> port ownership -> application protocol. Native USB
+  can disappear during reset while a UART bridge stays enumerated.
+- An analyzer trace proves framing, not signal integrity; a scope proves edges,
+  not protocol intent. Keep both when the question spans the two.
+
+## Datasheet Facts and Instrument Settings
+
+Every instrument setting used as evidence is recorded with its origin: expected
+bus speed, supply tolerance, reset timing, and current limits come from the
+exact-board and component documents with revision and page/section. Typical is
+not a limit; absolute maximum is not an operating point. A setting without an
+origin is an assumption, labeled as one in the session log.
+
+## Evidence Vocabulary
+
+- MEASURED: a value captured from the bench with channel, instrument, setting,
+  and timestamp.
+- DATASHEET: a value from a cited document with page and revision.
+- DESIGN: a planned stimulus or limit, not yet observed.
+- NOT RUN: no attempt; state why.
+- BLOCKED: attempted, but pre-check or a prerequisite failed.
+- UNVERIFIED: capture missing or contradictory.
+
+Only MEASURED evidence can close a bench gate. A configured instrument is not
+a measurement.
+
 ## Decision Rules
 
 - Prefer explicit configuration over invented defaults; flag every assumption.
 - No physical address outside `board_config.yaml`; reviewers reject violations.
+- A logical name resolves to exactly one physical channel; ambiguity blocks
+  pre-check by name.
 - Teardown runs unconditionally; teardown failure blocks the campaign verdict.
+- A tripped current limit is a finding: stop and record it; never raise the
+  limit to get past it.
+- Prefer the cheapest measurement that can disprove the hypothesis.
+- Never blame a library before the electrical basics (power, ground, level,
+  pull-ups, wiring) are checked.
+- A configured instrument is not a measurement; record the captured value.
 
 ## Tool Invocations
 
@@ -151,6 +258,14 @@ runner reports into one structured output directory per test run.
 - Hardcoded `/dev/ttyUSB0` or VISA strings in test code -> reject at review.
 - Skipped teardown leaving relays energized -> bench lockout; fail the campaign.
 - Uncalibrated instruments cited as evidence -> require calibration record.
+- Channel declared twice or resolved ambiguously -> reject the configuration.
+- Supply current limit raised to stop a trip -> hides a fault; stop instead.
+- Analyzer decode presented as signal-integrity proof -> add scope evidence.
+- DMA failure "fixed" by adding delays -> check lifetime, alignment,
+  coherency, and completion first.
+- Bench moved without editing `board_config.yaml` -> pre-check fails by logical
+  name; fix the config, not the test.
+- Instrument setting with no documented origin -> record it as an assumption.
 
 ## Guardrails
 

@@ -408,7 +408,7 @@ approval. Never claim certification or compliance from a heuristic check.
 
 - `axiom-sil-hil-bridge` -- Runs identical test logic against a virtual target (QEMU/Renode) first, then promotes the exact same validation criteria to physical HIL hardware with timing tolerances widened for real-world latency. Tracks per-case SIL status, HIL status, and tolerance deltas so no SIL pass is ever reported as hardware proof. Use when a campaign must graduate simulation cases to the bench without rewriting assertions.
 
-- `axiom-skill-creator` -- Skill Creator (with eval loop and description optimization) workflow for platform. Use when skill creator (with eval loop and description optimization) tasks arise in platform projects.
+- `axiom-skill-creator` -- Create or improve Axiom skills: find the right home in the catalog, shape the package for progressive disclosure, write trigger-rich descriptions, and run observable behavioral evals with paired baselines. Use when adding a skill, rewriting a skill body, tuning when a skill loads, merging external practices into existing skills, or wiring the skill tooling pipeline.
 
 - `axiom-skill-evolution` -- Skill Evolution workflow for all. Use when skill evolution tasks arise in all projects.
 

@@ -3,7 +3,7 @@ name: fault-injection
 description: >
   FMEA-derived fault lists, SWIFI/HWIFI levels, and SPFM/LFM accounting. Use
   when proving safe-state behavior under faults.
-version: 1.3.0
+version: 1.3.1
 domains: [generic-embedded, automotive, aerospace, defense, industrial]
 platforms: [all]
 
@@ -116,15 +116,75 @@ glitch) before hardware availability; promote sampled cases to hardware.
 Physical voltage-glitch fault injection against security/safety mechanisms
 with FTTI measurement; coordinate with security team, separate claims.
 
-## 7. Release gates (blocking)
+## 7. Injection at boundaries
+
+Faults are injected at component boundaries, where real failures enter, not
+only inside pure functions:
+
+| Boundary | Injection | Observable to assert |
+|---|---|---|
+| Sensor pull | Return error, short read, stuck value, out-of-range, stale timestamp | Error propagation, fallback source, degraded output, safe state |
+| Task starvation | Delay a task, hold a mutex, raise a higher-priority load, disable preemption | Deadline-miss detection, watchdog policy, priority inheritance, recovery |
+| Bus hold | Clock stretch forever, NACK, bus error, arbitration loss, stuck line | Bounded timeout, bus reset, retry bound, error counter |
+| Clock removal | Stop or change a clock, wrong frequency, clock glitch | Timing-error detection, fallback clock, safe shutdown |
+| Malformed frame | Bad CRC, wrong length, duplicate, out-of-order, truncated, oversized | Rejection, error frame, no partial state commit, recovery |
+| Watchdog recovery | Stop feeding, feed too early (window), feed from the wrong task | Reset, reset reason, recovery to a valid state |
+
+`[HIGH]` Each case records: injection point, method, duration, expected
+detection mechanism, expected state after the fault-tolerant time interval,
+and the measured result. A fault with no specified expected outcome is a
+test-design defect, not a test.
+
+## 8. Reset-reason analysis
+
+`[CRITICAL]` After every fault that can reset the device, read and record the
+reset cause before clearing it: power-on, brownout, watchdog, software,
+pin/external, lockup, clock failure. Classify the run by the actual reason.
+
+- A reset is not automatically a recovery: an unexpected reset reason is a
+  finding even if the system boots.
+- Persist the reason across boots and assert it in the test, not only in a
+  serial log a human reads.
+- Confirm post-reset state validity: configuration restored, outputs safe,
+  stored state consistent, no repeated reset loop.
+
+## 9. Bounded retries and degraded state
+
+- `[HIGH]` Retries are bounded with backoff and a defined final action; assert
+  the retry count and the final action, not only that the operation eventually
+  succeeded.
+- `[CRITICAL]` Every fault case names its expected outcome class: full
+  recovery, degraded mode (list the lost functions), or safe state (list the
+  output states). Assert the class and the transition time against the
+  fault-tolerant time interval.
+- `[HIGH]` A case that recovers only because the fault was removed before
+  detection is invalid; the fault duration is part of the test.
+
+## 10. Golden-window parity before debugging live capture
+
+When a live capture disagrees with expectation, do not debug the firmware
+first. Replay a golden window -- a known stimulus with a known-good expected
+response -- through the exact capture path (probe, buffer, decoder,
+timestamping). If the golden window fails, the instrumentation is at fault; if
+it passes, the capture path is trustworthy and the investigation moves to the
+firmware.
+
+- Store golden windows with the capture configuration that produced them.
+- Re-baseline intentionally when the capture setup changes, and record why.
+- Never tune the golden window to match a suspicious capture; that hides the
+  defect.
+
+## 11. Release gates (blocking)
 
 1. Fault list traced to FMEA/FTA; every safety mechanism has fault cases.
 2. Injection levels justified per claim; sampling rationale recorded.
 3. Zero open undetected-unsafe results.
 4. Coverage numbers computed and meeting ASIL targets; ledger archived.
 5. Results packaged per `safety` S7 evidence schema.
+6. Boundary cases (S7) specified with expected outcome class and asserted.
+7. Reset reasons recorded and classified; no unexplained reset accepted.
 
-## 8. Standards rule map (copyright-safe: IDs + clauses only)
+## 12. Standards rule map (copyright-safe: IDs + clauses only)
 
 | Rule ID | Standard clause | Intent (paraphrased) |
 |---|---|---|
@@ -132,15 +192,23 @@ with FTTI measurement; coordinate with security team, separate claims.
 | FI-R2 | ISO 26262-6 Cl. 9 | Software verification incl. fault injection |
 | FI-R3 | IEC 61508-7 Annex B | Fault-injection and diagnostic techniques |
 
-## 9. Verification of this skill (Phase 4 gate)
+## 13. Verification of this skill (Phase 4 gate)
 
 - No coverage number without a reproducible campaign behind it (S5).
 - Safety-sensitive content -> human review flag on verification.
+- Every injected fault has an asserted expected outcome class (S9).
+- Live-capture investigations start from golden-window parity (S10).
 
 ## Workflow
 
-Follow the skill's numbered rules and gates; record per-step evidence in the
-run manifest.
+1. Derive the fault list from FMEA/FTA and map it to safety mechanisms (S3).
+2. Classify each fault by injection level and boundary (S7); record the
+   expected detection and outcome class before running.
+3. Establish the golden window for the capture path (S10).
+4. Inject, measure, and classify each run (S4); record reset reasons (S8).
+5. Assert bounded retries and the degraded/safe state transition (S9).
+6. Re-campaign after every mitigation; archive the classification ledger
+   under `.axiom/runs/`.
 
 ## Acceptance
 

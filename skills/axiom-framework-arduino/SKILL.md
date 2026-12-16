@@ -8,7 +8,7 @@ description: >
   safety/security notes. Hardware-aware: board selection and pin constraints.
   Does not assume Arduino is appropriate for all products. Use when framework
   arduino tasks arise in all projects.
-version: 1.2.0
+version: 1.2.1
 author: PRATIK PATIL
 license: Apache-2.0
 domains: [all]
@@ -107,6 +107,10 @@ Scope: framework engineering (platform). Maturity: experimental. This skill is o
 - Library dependencies must be pinned to versions.
 - Arduino is not approved for safety-critical use without an overlay and review.
 - Portability across cores must be tested, not assumed.
+- Generated constants are read from the generated header; a literal frame size,
+  interval, or label count is a defect even when it currently matches.
+- The classifier runs in loop context only; an ISR that classifies is a
+  watchdog and missed-interrupt bug.
 
 ## Workflow
 Follow Execution Workflow. Record board, core, pin map, memory budget, build command, and debug method in the run manifest.
@@ -142,6 +146,10 @@ Follow Execution Workflow. Record board, core, pin map, memory budget, build com
 - Heap fragmentation on AVR -> avoid dynamic allocation or bound it.
 - Library version drift -> pin versions in manifest.
 - Serial debug left enabled in production -> gate behind build flag.
+- Classifier called from an ISR -> watchdog reset or missed interrupts; move it to loop().
+- Hardcoded frame size or interval -> overrun or wrong timing after a retrain; read the header.
+- Two porting implementations linked -> duplicate symbols or wrong selection; compile exactly one.
+- Feature buffer too small for the window -> silent truncation; assert the generated size.
 
 ## Guardrails
 - No secrets in files; no unsafe shell; no unvalidated paths; no network calls.
@@ -212,6 +220,101 @@ Follow Execution Workflow. Record board, core, pin map, memory budget, build com
 - Pin constraints: respect reserved pins and electrical limits.
 - External components: verify voltage compatibility and bus loading.
 
+## Inference Integration on Arduino Targets
+
+The deployment package for a trained model is an Arduino library. The
+integration below is the contract; every constant comes from the generated
+header, never from this document.
+
+### Discover the generated header by command
+
+The main header name is derived from the project name, so it drifts. Search
+the extracted library directory for the generated header -- the one that
+declares the model constants and the classifier entry points -- and record the
+command you used and its result in the run manifest. Include that header in
+the sketch; it pulls in the generated constants and the classifier API. If the
+include fails, the search was wrong: search again, never guess.
+
+### Integration workflow
+
+1. Declare the feature buffer statically and size it with the generated
+   frame-size constant, never a literal number.
+2. Read the sampling interval and label count from the generated header and use
+   those symbols for timing and printing.
+3. Fill the buffer through a bounds-safe callback: copy exactly the requested
+   length from the requested offset; reject `offset + length` beyond the frame
+   and return the runtime error code.
+4. Sample the sensor at the generated interval with the board's Wire, SPI, or
+   sensor library, in the training channel order and units.
+5. Call the classifier from `loop()` only. Never from an ISR or a timer
+   callback: it may allocate and it takes milliseconds.
+6. Check the returned error enum; on failure print the code, drop the window,
+   and continue.
+7. Print every label's score, and the detection/anomaly fields when the
+   generated macros declare them.
+
+### Sketch skeleton
+
+```cpp
+#include <generated_header.h>        // the name found by the search above
+
+static float features[GENERATED_FRAME_SIZE];   // generated symbol
+
+static int fill_features(size_t offset, size_t length, float *out) {
+    if (offset + length > GENERATED_FRAME_SIZE) return -1;   // bounds
+    memcpy(out, features + offset, length * sizeof(float));
+    return 0;
+}
+
+void loop() {
+    // 1. read one window at GENERATED_INTERVAL_MS
+    // 2. build the signal over fill_features
+    // 3. classify here -- loop context only
+    // 4. check the error enum, print scores
+}
+```
+
+### Export matrix for Arduino targets
+
+| Export | Use when | Notes |
+|---|---|---|
+| Arduino library | The target is a supported Arduino board | Build with arduino-cli; the library carries its own Arduino porting implementation |
+| Portable C++ library | The sketch is a shell around a larger C++ application, or the core lacks vendor acceleration | No hardware acceleration; keep it as the numerical reference |
+| Platform-accelerated library | The core supports the optimized kernels and the latency budget needs them | Record that this export produced the latency numbers |
+
+- The library ships its own Arduino porting implementation. Do not add a
+  second one; two implementations mean duplicate symbols or a wrong selection.
+- When porting to a non-Arduino environment, implement exactly one set of
+  hooks -- print, millisecond timer, microsecond timer, sleep, allocate/free --
+  and document each hook: semantics, units, and file.
+- Build through arduino-cli rather than a hand-written compile line; it encodes
+  the core variant, flags, and library resolution.
+
+### Memory and concurrency on AVR and small MCUs
+
+- Static buffers only in the inference path. On AVR every byte of SRAM is
+  budgeted: frame buffer + stack + serial buffers + library state.
+- Keep constant tables in flash (PROGMEM) where the core supports it.
+- ISR writes samples into a ring buffer and publishes an index with
+  volatile/atomic release semantics; `loop()` consumes a complete snapshot.
+  Never read a buffer an ISR is writing.
+- Keep ISRs short: no Serial printing, no allocation, no classification.
+- Measure stack high-water and free SRAM. A sketch that "works" with 100 bytes
+  left fails at a different call depth.
+- Count missed samples and dropped windows and print them next to the scores.
+
+### Golden-window parity
+
+- Feed one known-good window -- recorded sample values plus the expected output
+  vector from the training pipeline -- through the exact sketch before
+  debugging live capture.
+- Match: the model, layout, units, and scaling are correct; the bug is in
+  acquisition.
+- Mismatch: suspect layout (axis order), units, scaling, and preprocessing --
+  not the sensor.
+- Record window ID, expected and observed vectors, tolerance, board FQBN, and
+  library version.
+
 
 
 
@@ -270,7 +373,3 @@ and an impact assessment. Deviations are first-class artifacts, not comments.
 - Arduino documentation (landing: https://www.arduino.cc/reference/en/).
 - arduino-cli documentation (landing: https://arduino.github.io/arduino-cli/latest/).
 - AVR libc reference (landing: https://www.nongnu.org/avr-libc/).
----
-
-Manifest and checklist.<|end|><|start|>startup to=assistant<|channel|>analysis <|constrain|>xml<|message|><rfl:parameter name="path">
-E:/My_Project/My_Github/AxiomEmbedded/skills/axiom-framework-arduino/manifest.yaml

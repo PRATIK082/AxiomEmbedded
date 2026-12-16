@@ -3,7 +3,7 @@ name: software-architecture
 description: >
   Embedded software layering, concurrency design, and variability without forks.
   Use when structuring firmware/software tasks, partitions, or product lines.
-version: 1.3.0
+version: 1.3.1
 domains: [all]
 platforms: [all]
 
@@ -98,21 +98,115 @@ an evaluated software architecture with ADRs.
 
 
 
+## 6. Software architecture workflow
+
+### 6.1 Review depth
+
+Choose the depth before reading code and record the reason:
+
+| Depth | Choose when | What runs |
+|---|---|---|
+| Full | New software architecture, new product line, or a new concurrency model | All steps below, ending in an explicit approval gate |
+| Delta | Bounded change to layering, a task, IPC, or a variant | Re-evaluate only the affected layers, tasks, and budgets |
+| Fast path | Local fix with no contract, task, or budget change | No gate; state the reason and hand off to implementation |
+
+When in doubt, choose delta. A fast-path task that touches a module contract or
+a task budget stops and re-enters at delta or full depth.
+
+### 6.2 Phase 1 -- structure and decision
+
+1. **Context.** Allocated software requirements, exact target and toolchain,
+   OS/RTOS and version, existing tasks and ISRs, timing and memory budgets,
+   safety/security classification, and unknowns labeled as such.
+2. **Structure.** Layer diagram with allowed dependency direction, task and
+   ISR inventory, IPC map, boot and update sequence, persistent state, and
+   error/recovery paths.
+3. **Interface-first.** For each component define responsibility, provided and
+   required interfaces, data ownership, error semantics, timing expectations,
+   concurrency assumptions, and compatibility rule before writing code.
+4. **Options and evaluation.** Compare credible structures (superloop,
+   event-driven, RTOS tasks, processes, mixed) on the matrix in 6.3. Include
+   "keep the current structure" as an option.
+5. **Decision gate.** State Proceed, Revise, or Reject with named blockers,
+   then ask for explicit approval of the plan revision. A generic "go ahead"
+   does not authorize a different plan revision.
+
+### 6.3 Five-axis evaluation
+
+Gate hard constraints first (deadline, safety mechanism, memory ceiling,
+certified toolchain). Then rate each option as **Good**, **Trade-off**,
+**Problem**, or **Unknown** with one evidence sentence per axis:
+
+| Axis | Software question | Typical evidence |
+|---|---|---|
+| Hardware efficiency | CPU load, stack and heap per task, ISR cost, flash footprint | Map file, measured idle time, stack high-water |
+| Complexity | Task count, sync primitives, state machines, error paths | Task table, dependency graph |
+| Maintainability | Test seams, layer purity, observability, variant clarity | Contract tests, include graph |
+| Real-time behavior | WCET per task, priorities, blocking, jitter, priority inversion | Scheduling analysis, trace on target |
+| Safety/robustness | Fault containment, watchdog, safe state, error propagation | Fault-injection plan, MPU/partition map |
+
+Unknown is a finding, not a pass. No aggregate score may hide a missed
+deadline or a violated isolation boundary.
+
+### 6.4 Phase 2 -- module loop
+
+After approval, for each module in dependency order:
+
+**contract -> implementation -> build/test evidence -> checkpoint -> next module**
+
+At the checkpoint report: module index/total, approved plan revision, public
+interface, changed files, dependency status, observed evidence (command and
+result), known gaps, and whether the next module needs approval. Batch
+continuation requires explicit bounded authorization. A contract break or a
+budget overrun reopens Phase 1.
+
+### 6.5 Checkpoint template
+
+```text
+Module: <name> [index/total] | approved plan: <revision>
+Interface: <public contracts and owners>
+Changed files: <paths>
+Dependency status: <blocking / non-blocking>
+Observed evidence: <build, unit, integration; pass/fail; scope>
+Known gaps: <unverified timing, hardware, variants>
+Next module: <name> | approval: needed | batch-authorized (<bounds>)
+```
+
+### 6.6 Decisions, ADRs, and evidence
+
+- Record layering, concurrency, and variability decisions as short ADRs
+  (context, options, decision, consequences, reopen trigger), one decision per
+  record.
+- Separate the proposed architecture from demonstrated evidence: a task table
+  or layer diagram is design evidence; a measured trace, stack high-water, or
+  passing test is implementation evidence.
+- A build log proves compilation, not timing or behavior. Never report a host
+  or simulated result as on-target evidence.
+
+### 6.7 Failure modes
+
+- ISR and task share state without a documented contract -> torn data, rare crashes.
+- Task priorities set by intuition -> priority inversion or missed deadline under load.
+- Layer skipped "temporarily" -> permanent coupling at the next change.
+- Variant handled by cloned code instead of configuration -> fixes diverge.
+- Stack sized by guess -> overflow corrupts an unrelated task.
+- Architecture approved by silence -> implementation churn later.
+
 ## 7. Firmware project structure and dependency rules
 
 ### 7.1 Mandatory project layout
 Firmware projects must use:
 ```
 project/
-"oe"EUR"EUR app/
-"oe"EUR"EUR module/
-"oe"EUR"EUR interface/
-"oe"EUR"EUR bsp/
-"oe"EUR"EUR platform/
-"oe"EUR"EUR middleware/
-"oe"EUR"EUR docs/
-"oe"EUR"EUR tools/
-"""EUR"EUR tests/
+|-- app/
+|-- module/
+|-- interface/
+|-- bsp/
+|-- platform/
+|-- middleware/
+|-- docs/
+|-- tools/
+`-- tests/
 ```
 - `app/` -- state machines, orchestration, startup, task creation. Must not contain register access, HAL calls, or peripheral drivers.
 - `module/` -- business logic (motor, imu, control, telemetry, navigation, power). May depend only on `interface/`. Must not access HAL, CMSIS, GPIO/UART/SPI registers.

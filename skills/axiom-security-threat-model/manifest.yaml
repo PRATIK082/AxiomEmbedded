@@ -1,5 +1,5 @@
 id: axiom-security-threat-model
-version: 1.2.0
+version: 1.2.1
 contract_version: 1
 type: reusable-skill
 facets:

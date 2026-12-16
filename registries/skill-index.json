@@ -2098,7 +2098,7 @@
       ]
     },
     "axiom-skill-creator": {
-      "description": "Skill Creator (with eval loop and description optimization) workflow for platform. Use when skill creator (with eval loop and description optimization) tasks arise in platform projects.\n",
+      "description": "Create or improve Axiom skills: find the right home in the catalog, shape the package for progressive disclosure, write trigger-rich descriptions, and run observable behavioral evals with paired baselines. Use when adding a skill, rewriting a skill body, tuning when a skill loads, merging external p",
       "domains": [
         "platform"
       ],

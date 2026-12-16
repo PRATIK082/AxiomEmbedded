@@ -1,5 +1,5 @@
 id: feature-development
-version: 1.2.0
+version: 1.2.1
 contract_version: 1
 type: reusable-skill
 standards_refs:
@@ -19,6 +19,11 @@ changelog:
   date: '2026-10-03'
   summary: 'Skill packaging: agent-skills frontmatter for multi-harness discovery,
     domain/platform facets, engagement linkage'
+- version: 1.2.1
+  date: '2026-12-15'
+  summary: 'Deepened delivery discipline: stage routing and intake gate, planning-mode
+    signals, backflow escalation, task sizing and DAG checks, review rounds and
+    completion summary, failure-mode table'
 source_of_truth:
   instructions: SKILL.md
   contract: manifest.yaml
