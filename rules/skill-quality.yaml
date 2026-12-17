@@ -32,3 +32,6 @@ rules:
 applies_to:
 - "skills/**/SKILL.md"
 - "skills/**/manifest.yaml"
+- "skills/**/tests/**"
+- "skills/**/scripts/**"
+- "skills/**/references/**"

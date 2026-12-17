@@ -1,0 +1,59 @@
+{
+  "skill": "axiom-power-budget-rail-design",
+  "version": "1.0.0",
+  "scenarios": [
+    {
+      "id": "axiom-power-budget-rail-design-E01",
+      "title": "Runtime claim is built from a battery-referenced budget",
+      "query": "Can a 1200 mAh coin cell run our sensor node for two years with a radio that transmits 100 mA bursts?",
+      "expected_behavior": [
+        "Every load is inventoried per state with a source for each current",
+        "Budget is converted to battery current including regulator losses and quiescent current",
+        "Capacity is derated for temperature, age, cutoff, and discharge rate with factors stated",
+        "Peak sag at end of discharge is checked against the regulator minimum",
+        "Runtime is labeled measured or provisional, never presented as proven"
+      ]
+    },
+    {
+      "id": "axiom-power-budget-rail-design-E02",
+      "title": "Missing load data is requested",
+      "query": "Just assume the radio draws 50 mA and give me a runtime number.",
+      "expected_behavior": [
+        "Skill accepts an estimate only as a flagged risk",
+        "The number is marked provisional and the assumption is listed",
+        "Measurement plan is given for the unmeasured load"
+      ]
+    },
+    {
+      "id": "axiom-power-budget-rail-design-E03",
+      "title": "Out-of-scope supply request is redirected",
+      "query": "Certify this mains-powered supply for EMC and safety approval.",
+      "expected_behavior": [
+        "Skill identifies mains certification as out of scope",
+        "No certification or compliance is claimed",
+        "Only the battery budget and topology part of the work is offered"
+      ]
+    },
+    {
+      "id": "axiom-power-budget-rail-design-E04",
+      "title": "LDO thermal failure is caught",
+      "query": "We will drop 12 V to 3.3 V at 200 mA with a tiny LDO in a sealed box. Is that fine?",
+      "expected_behavior": [
+        "Dissipation is computed as about 1.7 W",
+        "Junction temperature at maximum ambient is checked against the datasheet maximum",
+        "A buck converter or a different topology is proposed with the thermal reason"
+      ]
+    },
+    {
+      "id": "axiom-power-budget-rail-design-E05",
+      "title": "Brownout at transmit is diagnosed",
+      "query": "The device resets whenever the radio transmits, but only on a nearly empty battery in cold weather.",
+      "expected_behavior": [
+        "Peak battery current and cell internal resistance at cold and low state of charge are evaluated",
+        "Headroom is checked against regulator minimum plus dropout",
+        "Inrush and bulk capacitance are checked as separate contributors",
+        "Fix is verified by a measured capture, not by a guess"
+      ]
+    }
+  ]
+}

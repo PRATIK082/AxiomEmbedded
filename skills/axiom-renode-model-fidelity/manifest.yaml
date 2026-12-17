@@ -1,0 +1,37 @@
+id: axiom-renode-model-fidelity
+version: 1.0.0
+contract_version: 1
+type: reusable-skill
+source_of_truth:
+  instructions: SKILL.md
+  contract: manifest.yaml
+facets:
+  domains:
+  - platform
+  platforms:
+  - mcu
+  - mpu
+standards: []
+axiom:
+  dotted_name: axiom.platform.renode.model.fidelity
+  domain: platform
+  maturity: experimental
+  related_skills:
+  - axiom-sil-hil-bridge
+  - axiom-mil-sil-hil-testing
+  - axiom-validation-levels
+  - axiom-embedded-cicd
+  lifecycle:
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - emulator project
+  - fidelity matrix
+  - CI evidence package
+  - model-bug record
+  risk_level: medium
+  review_required: true
+  safety_critical: false

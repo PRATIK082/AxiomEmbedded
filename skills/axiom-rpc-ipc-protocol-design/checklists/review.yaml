@@ -1,0 +1,19 @@
+gates:
+  - id: wire-format
+    text: Magic, version, header length, payload length; endianness and fixed-width types stated; maximum frame size enforced before allocation; checksum coverage stated
+  - id: semantics
+    text: Every message type has a response rule and a retry rule; idempotency and duplicate handling defined; ordering guarantee stated per class
+  - id: topology
+    text: Addressing scheme and route table versioning; loop prevention and unknown-route behavior; discovery channel authenticated
+  - id: flow
+    text: Credits, watermarks, and drop policy per class; per-peer memory budget
+  - id: timers
+    text: Every timer has a default, an owner, and an expiry action
+  - id: errors
+    text: Error ranges and classes registered with one owner per code; boundary mapping tables exist
+  - id: bridge
+    text: Layout, ring indices, barriers, cache ownership; doorbell recovery, heartbeat, reset states, version handshake
+  - id: debug
+    text: Capture point, production codec, metrics, and replay defined
+  - id: review
+    text: Human review of timing claims, barrier naming, and any deviation in the bridge contract

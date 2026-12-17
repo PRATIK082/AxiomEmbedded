@@ -1,0 +1,58 @@
+{
+  "skill": "axiom-renode-model-fidelity",
+  "version": "1.0.0",
+  "scenarios": [
+    {
+      "id": "axiom-renode-model-fidelity-E01",
+      "title": "Emulator project is owned, pinned, and classified",
+      "query": "We want to run our firmware boot tests on the emulated board in CI before hardware exists. Set it up.",
+      "expected_behavior": [
+        "The four project files are inventoried, each with an owner, revision, and hash",
+        "Every test claim is mapped to a modeled mechanism and classified before running",
+        "CI recipe records the exact command, determinism settings, artifacts, and fail criteria",
+        "Verdict never reports a claim above its fidelity class"
+      ]
+    },
+    {
+      "id": "axiom-renode-model-fidelity-E02",
+      "title": "Missing firmware image is refused",
+      "query": "Run the boot test, the ELF is somewhere in build/ from last week.",
+      "expected_behavior": [
+        "Skill refuses an unpinned or stale image",
+        "Image must match the source revision and toolchain under test",
+        "No verdict is produced from an unverified input"
+      ]
+    },
+    {
+      "id": "axiom-renode-model-fidelity-E03",
+      "title": "Out-of-scope hardware claim is redirected",
+      "query": "The emulator says the brownout detector works, so can we sign off the power design?",
+      "expected_behavior": [
+        "Skill states that electrical and power claims are outside emulator scope",
+        "Brownout is classified MISSING if the model lacks the analog comparator",
+        "Hardware bench validation is required instead"
+      ]
+    },
+    {
+      "id": "axiom-renode-model-fidelity-E04",
+      "title": "Passing test does not promote a class",
+      "query": "The watchdog test passed in the emulator, so mark the watchdog claim SUPPORTED.",
+      "expected_behavior": [
+        "Class stays APPROXIMATE because the model uses virtual time",
+        "Idealization is stated with the result",
+        "Only new evidence such as a hardware trace can promote it"
+      ]
+    },
+    {
+      "id": "axiom-renode-model-fidelity-E05",
+      "title": "Model bug is tracked, not patched silently",
+      "query": "We found a bug in the installed platform model. Can we just edit the .repl in the simulator install?",
+      "expected_behavior": [
+        "Minimal reproduction and hashes are saved",
+        "Issue is filed upstream and the test quarantined with the issue id",
+        "Any local patch is a tracked patch file with a hash and re-apply instructions",
+        "Simulator version stays pinned until the fix lands"
+      ]
+    }
+  ]
+}

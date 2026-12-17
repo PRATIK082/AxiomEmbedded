@@ -1,0 +1,13 @@
+gates:
+  - id: project-files
+    text: .repl, .resc, .robot, and .elf each pinned by hash and revision with one owner
+  - id: claims
+    text: Every claim has an id, mechanism, class, and evidence; APPROXIMATE states idealization; MISSING routed to hardware; UNVERIFIED provisional
+  - id: ci
+    text: Command recorded verbatim; all input hashes verified; determinism recorded; artifacts retained; fail criteria explicit; retries zero or justified
+  - id: model-bugs
+    text: Minimal reproduction saved; cause separated from test and firmware; upstream issue referenced; quarantine with reason; workaround with removal condition; version pinned
+  - id: verdict
+    text: No claim reported above its class; PASS not used with MISSING or UNVERIFIED claims; release use listed per claim
+  - id: review
+    text: Human review for any APPROXIMATE claim used as a release input

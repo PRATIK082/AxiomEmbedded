@@ -1,0 +1,19 @@
+gates:
+  - id: contract
+    text: Every service states delivery guarantee, ordering, offline behavior, and size limit
+  - id: identity
+    text: Hardware-rooted immutable identity; tenant derived from credential; rotation, revocation, recovery defined
+  - id: telemetry
+    text: Schema versioned; sequence and time semantics; dedupe key; bounded buffer; dropped counts; retention and redaction
+  - id: state
+    text: Desired and reported ownership clear; version-based concurrency; patch semantics documented
+  - id: settings
+    text: Layers and precedence; type, range, default, unit per setting; validation both sides; effective value reported
+  - id: rpc
+    text: Catalog complete; idempotency, timeout, offline policy per method; authorization and audit
+  - id: logging
+    text: TTL on remote levels; bounded ring buffer and triggers; redaction before buffer and upload; quotas
+  - id: security
+    text: Threat model covers credentials and every server authorization point
+  - id: review
+    text: Human review done for tenant isolation and secret handling

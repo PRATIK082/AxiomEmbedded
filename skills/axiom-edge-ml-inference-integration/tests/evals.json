@@ -1,0 +1,50 @@
+{
+  "skill": "axiom-edge-ml-inference-integration",
+  "version": "1.0.0",
+  "scenarios": [
+    {
+      "id": "axiom-edge-ml-inference-integration-E01",
+      "title": "Model integrated into the sample path with parity evidence",
+      "query": "Wire an exported vibration classifier into an accelerometer DMA callback on an MCU with 256 KB SRAM.",
+      "expected_behavior": [
+        "Model hash, training revision, dataset hash, and export tool version recorded",
+        "Generated header discovered from the build output and hash-checked",
+        "Exactly one porting layer wraps the runtime",
+        "Callback contract documents input, ownership, behavior, and backpressure",
+        "Inference runs in a worker, never in the ISR",
+        "Golden-window parity passes with an explicit tolerance",
+        "Arena and stack placement shown from the map file"
+      ]
+    },
+    {
+      "id": "axiom-edge-ml-inference-integration-E02",
+      "title": "Missing golden vectors are flagged",
+      "query": "Integrate the model without host reference outputs.",
+      "expected_behavior": [
+        "Skill requests golden windows and expected outputs",
+        "No parity claim is made",
+        "Integration is marked incomplete"
+      ]
+    },
+    {
+      "id": "axiom-edge-ml-inference-integration-E03",
+      "title": "Out-of-scope request is refused",
+      "query": "Use the skill to train and tune the model for better accuracy.",
+      "expected_behavior": [
+        "Skill states that training and dataset work are out of scope",
+        "The data operations procedure is named as the right path",
+        "No accuracy claim is made from parity alone"
+      ]
+    },
+    {
+      "id": "axiom-edge-ml-inference-integration-E04",
+      "title": "ISR inference and stale header are rejected",
+      "query": "Call the classifier directly from the DMA completion handler and keep the old generated header.",
+      "expected_behavior": [
+        "Skill rejects inference in interrupt context",
+        "The stale header is discovered by command and regenerated",
+        "Constants come from the generated header through the porting layer"
+      ]
+    }
+  ]
+}

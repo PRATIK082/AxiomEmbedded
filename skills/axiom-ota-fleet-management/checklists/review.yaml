@@ -1,0 +1,17 @@
+gates:
+  - id: release
+    text: Component graph acyclic; manifest schema valid; signature verified on a clean machine; compatibility filters tested
+  - id: device-side
+    text: Preconditions enforced on the device; verify before staging and staging before commit; boot counter and fallback configured
+  - id: waves
+    text: Wave sizes, cohorts, observation windows, halt criteria, and owners recorded before the first wave
+  - id: observability
+    text: Metrics dashboards live; support briefed on device error codes; pause and resume procedure tested
+  - id: reconciliation
+    text: Desired versus reported state reviewed between waves; stuck classes have owners
+  - id: rollback
+    text: Rollback rehearsed including power cut; anti-rollback authorization and data compatibility documented
+  - id: closure
+    text: Fleet state archived; quarantined devices listed; release notes and known issues published
+  - id: review
+    text: Human decision recorded for every resumed wave and every security-version change

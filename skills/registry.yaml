@@ -192,6 +192,14 @@ skills:
   path: skills/axiom-bms-diagnostics
   domain: automotive
   maturity: experimental
+- name: axiom.generic-embedded.board.profiles.pin.planning
+  path: skills/axiom-board-profiles-pin-planning
+  domain: generic-embedded
+  maturity: experimental
+- name: axiom.generic-embedded.bom.mechanical.enclosure
+  path: skills/axiom-bom-mechanical-enclosure
+  domain: generic-embedded
+  maturity: experimental
 - name: axiom.platform.bus.protocol.validation
   path: skills/axiom-bus-protocol-validation
   domain: platform
@@ -220,6 +228,10 @@ skills:
   path: skills/axiom-cloud-architecture
   domain: platform
   maturity: experimental
+- name: axiom.platform.cloud.device.management
+  path: skills/axiom-cloud-device-management
+  domain: platform
+  maturity: experimental
 - name: axiom.robotics.cobot.hand.guiding
   path: skills/axiom-cobot-hand-guiding
   domain: robotics
@@ -228,8 +240,16 @@ skills:
   path: skills/axiom-cobot-hand-guiding-review
   domain: robotics
   maturity: experimental
+- name: axiom.all.code.documenter
+  path: skills/axiom-code-documenter
+  domain: all
+  maturity: experimental
 - name: axiom.all.code.explainer
   path: skills/axiom-code-explainer
+  domain: all
+  maturity: experimental
+- name: axiom.all.code.reviewer
+  path: skills/axiom-code-reviewer
   domain: all
   maturity: experimental
 - name: axiom.platform.context.engineering
@@ -300,6 +320,10 @@ skills:
   path: skills/axiom-document-skills
   domain: all
   maturity: experimental
+- name: axiom.all.edge.ml.inference.integration
+  path: skills/axiom-edge-ml-inference-integration
+  domain: all
+  maturity: experimental
 - name: axiom.all.embedded.cicd
   path: skills/axiom-embedded-cicd
   domain: all
@@ -319,6 +343,10 @@ skills:
 - name: axiom.robotics.eoat.spec.review
   path: skills/axiom-eoat-spec-review
   domain: robotics
+  maturity: experimental
+- name: axiom.all.evidence.loop.production.gate
+  path: skills/axiom-evidence-loop-production-gate
+  domain: all
   maturity: experimental
 - name: axiom.platform.firmware.lifecycle
   path: skills/axiom-firmware-lifecycle
@@ -340,6 +368,18 @@ skills:
   path: skills/axiom-framework-esp-idf
   domain: platform
   maturity: experimental
+- name: axiom.all.framework.micropython
+  path: skills/axiom-framework-micropython
+  domain: all
+  maturity: experimental
+- name: axiom.all.framework.pico.sdk
+  path: skills/axiom-framework-pico-sdk
+  domain: all
+  maturity: experimental
+- name: axiom.all.framework.stm32cube
+  path: skills/axiom-framework-stm32cube
+  domain: all
+  maturity: experimental
 - name: axiom.platform.framework.zephyr
   path: skills/axiom-framework-zephyr
   domain: platform
@@ -358,6 +398,10 @@ skills:
   maturity: experimental
 - name: axiom.all.graphql.architect
   path: skills/axiom-graphql-architect
+  domain: all
+  maturity: experimental
+- name: axiom.all.handoff.bundle.verifier
+  path: skills/axiom-handoff-bundle-verifier
   domain: all
   maturity: experimental
 - name: axiom.platform.hardware.aware.checks
@@ -532,6 +576,14 @@ skills:
   path: skills/axiom-misra-c-cpp-review
   domain: all
   maturity: production
+- name: axiom.all.ml.data.operations
+  path: skills/axiom-ml-data-operations
+  domain: all
+  maturity: experimental
+- name: axiom.industrial.modbus.register.map.lifecycle
+  path: skills/axiom-modbus-register-map-lifecycle
+  domain: industrial
+  maturity: experimental
 - name: axiom.robotics.model.card
   path: skills/axiom-model-card
   domain: robotics
@@ -584,6 +636,10 @@ skills:
   path: skills/axiom-ot-asset-inventory-review
   domain: industrial
   maturity: experimental
+- name: axiom.all.ota.fleet.management
+  path: skills/axiom-ota-fleet-management
+  domain: all
+  maturity: experimental
 - name: axiom.robotics.perception.test.catalog
   path: skills/axiom-perception-test-catalog
   domain: robotics
@@ -612,6 +668,10 @@ skills:
   path: skills/axiom-playwright-e2e
   domain: all
   maturity: experimental
+- name: axiom.generic-embedded.power.budget.rail.design
+  path: skills/axiom-power-budget-rail-design
+  domain: generic-embedded
+  maturity: experimental
 - name: axiom.generic-embedded.production.readiness
   path: skills/axiom-production-readiness
   domain: generic-embedded
@@ -631,6 +691,10 @@ skills:
 - name: axiom.industrial.rail.en50128.safety
   path: skills/axiom-rail-en50128-safety
   domain: industrial
+  maturity: experimental
+- name: axiom.platform.renode.model.fidelity
+  path: skills/axiom-renode-model-fidelity
+  domain: platform
   maturity: experimental
 - name: axiom.robotics.robot.acceptance.protocol
   path: skills/axiom-robot-acceptance-protocol
@@ -691,6 +755,10 @@ skills:
 - name: axiom.robotics.ros2.system.architecture.review
   path: skills/axiom-ros2-system-architecture-review
   domain: robotics
+  maturity: experimental
+- name: axiom.platform.rpc.ipc.protocol.design
+  path: skills/axiom-rpc-ipc-protocol-design
+  domain: platform
   maturity: experimental
 - name: axiom.platform.rtos.architecture
   path: skills/axiom-rtos-architecture
@@ -1100,11 +1168,3 @@ skills:
   path: skills/validation
   domain: all
   maturity: production
-- name: axiom.all.code.reviewer
-  path: skills/axiom-code-reviewer
-  domain: all
-  maturity: experimental
-- name: axiom.all.code.documenter
-  path: skills/axiom-code-documenter
-  domain: all
-  maturity: experimental

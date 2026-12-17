@@ -8,7 +8,7 @@ A domain-aware engineering environment that connects specialist AI agents, engin
 
 [![CI](https://github.com/PRATIK082/AxiomEmbedded/actions/workflows/ci.yml/badge.svg)](https://github.com/PRATIK082/AxiomEmbedded/actions/workflows/ci.yml)
 [![Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/PRATIK082/AxiomEmbedded/blob/main/LICENSE)
-[![Skills](https://img.shields.io/badge/skills-275-16865b.svg)](https://github.com/PRATIK082/AxiomEmbedded/blob/main/skills/catalog.yaml)
+[![Skills](https://img.shields.io/badge/skills-292-16865b.svg)](https://github.com/PRATIK082/AxiomEmbedded/blob/main/skills/catalog.yaml)
 
 ## One engineering workspace, multiple domains
 
@@ -26,13 +26,13 @@ AxiomEmbedded supports work from early requirements through architecture, implem
 
 | Inventory | Count |
 |---|---:|
-| Skills | **275** |
-| Specialist agents | **30** |
+| Skills | **292** |
+| Specialist agents | **35** |
 | Domains | **15** |
 | Platforms | **27** |
-| MCP tools | **38** |
+| MCP tools | **43** |
 
-The skill catalogue currently contains 213 `axiom-*` entries and 62 legacy-compatible entries. Each skill has its own maturity status; experimental and beta skills should be reviewed for suitability before being used in a production engineering workflow.
+The skill catalogue currently contains 230 `axiom-*` entries and 62 legacy-compatible entries. Each skill has its own maturity status; experimental and beta skills should be reviewed for suitability before being used in a production engineering workflow.
 
 ## Architecture at a glance
 

@@ -1,0 +1,17 @@
+gates:
+  - id: loop-start
+    text: Goal is one observable outcome with non-goals; evidence root exists and is backed up
+  - id: state
+    text: IDs and counters initialized without reuse; resume token written and hash verified
+  - id: experiment
+    text: Experiment pre-registered; raw evidence unmodified; record appended with verdict
+  - id: gate
+    text: One action and one question; target, power state, and evidence path named; reply in an allowed form
+  - id: claim-audit
+    text: Every claim has a class and evidence reference; VERIFIED claims re-opened against raw evidence
+  - id: release
+    text: Required claims VERIFIED; limitations accepted by a named owner; rollback exercised or documented
+  - id: package
+    text: Evidence package sealed with index and hashes; package reproducible from the log
+  - id: review
+    text: Independent reviewer signed the claim audit and the gate record

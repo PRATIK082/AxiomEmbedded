@@ -1,0 +1,19 @@
+gates:
+  - id: context
+    text: Bundle, manifest, retrieval record, allowlist version, key id, and verifier version recorded
+  - id: limits
+    text: File count, total size, and nesting depth enforced before parsing
+  - id: manifest
+    text: Manifest opened once, parsed with limits, and signature verified with an independently obtained key
+  - id: schema-roles
+    text: Schema version supported; producer and consumer roles authenticated and allowed by the role matrix
+  - id: paths
+    text: Every path normalized, safe, unique, and free of case or normalization collisions before extraction
+  - id: digests
+    text: Every digest is exactly 64 lowercase sha256 characters with a matching non-negative size
+  - id: copy
+    text: Retrieved copy hashed from no-follow handles; no extra files and no missing files
+  - id: toctou
+    text: Before and after metadata compared per file; no file changed during hashing
+  - id: report
+    text: Binary verdict, manifest digest, verifier identity, timestamp, and complete rule trail sealed in the report

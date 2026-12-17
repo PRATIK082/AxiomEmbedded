@@ -1,0 +1,51 @@
+id: axiom-edge-ml-inference-integration
+version: 1.0.0
+contract_version: 1
+type: reusable-skill
+source_of_truth:
+  instructions: SKILL.md
+  contract: manifest.yaml
+facets:
+  domains:
+  - all
+  platforms:
+  - mcu
+  - mpu
+  - soc
+standards: []
+axiom:
+  dotted_name: axiom.platform.ml.edge_inference_integration
+  domain: all
+  maturity: experimental
+  related_skills: []
+  lifecycle:
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - porting layer
+  - generated model header
+  - golden vectors
+  - export matrix
+  - latency report
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
+  safety_critical: false
+  inputs:
+  - model artifact and hash
+  - export tool version and configuration
+  - generated model header
+  - target board and runtime
+  - signal source and window definition
+  - golden input windows and expected outputs
+  outputs:
+  - single porting layer
+  - callback adapter
+  - golden-window parity report
+  - export matrix row
+  - memory and latency report
+  required_tools: []
+  optional_tools: []

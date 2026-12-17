@@ -563,6 +563,38 @@
       "weight": 1.0
     },
     {
+      "id": "axiom-board-profiles-pin-planning",
+      "keywords": [
+        "board",
+        "design",
+        "embedded",
+        "generic",
+        "pin",
+        "planning",
+        "profile",
+        "profiles",
+        "resolution",
+        "skill"
+      ],
+      "path": "skills/axiom-board-profiles-pin-planning",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-bom-mechanical-enclosure",
+      "keywords": [
+        "bom",
+        "design",
+        "embedded",
+        "enclosure",
+        "generic",
+        "mechanical",
+        "skill",
+        "sourcing"
+      ],
+      "path": "skills/axiom-bom-mechanical-enclosure",
+      "weight": 1.0
+    },
+    {
       "id": "axiom-bus-protocol-validation",
       "keywords": [
         "ble",
@@ -649,6 +681,19 @@
         "skill"
       ],
       "path": "skills/axiom-cloud-architecture",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-cloud-device-management",
+      "keywords": [
+        "cloud",
+        "device",
+        "implementation",
+        "management",
+        "platform",
+        "skill"
+      ],
+      "path": "skills/axiom-cloud-device-management",
       "weight": 1.0
     },
     {
@@ -942,6 +987,20 @@
       "weight": 1.0
     },
     {
+      "id": "axiom-edge-ml-inference-integration",
+      "keywords": [
+        "all",
+        "edge",
+        "implementation",
+        "inference",
+        "integration",
+        "ml",
+        "skill"
+      ],
+      "path": "skills/axiom-edge-ml-inference-integration",
+      "weight": 1.0
+    },
+    {
       "id": "axiom-embedded-cicd",
       "keywords": [
         "cd",
@@ -1019,6 +1078,20 @@
       "weight": 1.0
     },
     {
+      "id": "axiom-evidence-loop-production-gate",
+      "keywords": [
+        "all",
+        "assessment",
+        "evidence",
+        "gate",
+        "loop",
+        "production",
+        "skill"
+      ],
+      "path": "skills/axiom-evidence-loop-production-gate",
+      "weight": 1.0
+    },
+    {
       "id": "axiom-firmware-lifecycle",
       "keywords": [
         "attestation",
@@ -1091,6 +1164,51 @@
       "weight": 1.0
     },
     {
+      "id": "axiom-framework-micropython",
+      "keywords": [
+        "all",
+        "engineering",
+        "framework",
+        "implementation",
+        "micropython",
+        "port",
+        "skill"
+      ],
+      "path": "skills/axiom-framework-micropython",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-framework-pico-sdk",
+      "keywords": [
+        "all",
+        "engineering",
+        "firmware",
+        "framework",
+        "implementation",
+        "pi",
+        "pico",
+        "raspberry",
+        "sdk",
+        "skill"
+      ],
+      "path": "skills/axiom-framework-pico-sdk",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-framework-stm32cube",
+      "keywords": [
+        "all",
+        "engineering",
+        "firmware",
+        "framework",
+        "implementation",
+        "skill",
+        "stm32cube"
+      ],
+      "path": "skills/axiom-framework-stm32cube",
+      "weight": 1.0
+    },
+    {
       "id": "axiom-framework-zephyr",
       "keywords": [
         "engineering",
@@ -1149,6 +1267,19 @@
         "skill"
       ],
       "path": "skills/axiom-graphql-architect",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-handoff-bundle-verifier",
+      "keywords": [
+        "all",
+        "bundle",
+        "handoff",
+        "skill",
+        "verification",
+        "verifier"
+      ],
+      "path": "skills/axiom-handoff-bundle-verifier",
       "weight": 1.0
     },
     {
@@ -1750,6 +1881,36 @@
       "weight": 1.0
     },
     {
+      "id": "axiom-ml-data-operations",
+      "keywords": [
+        "all",
+        "data",
+        "embedded",
+        "implementation",
+        "ml",
+        "operations",
+        "pipelines",
+        "skill"
+      ],
+      "path": "skills/axiom-ml-data-operations",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-modbus-register-map-lifecycle",
+      "keywords": [
+        "allocation",
+        "design",
+        "industrial",
+        "lifecycle",
+        "map",
+        "modbus",
+        "register",
+        "skill"
+      ],
+      "path": "skills/axiom-modbus-register-map-lifecycle",
+      "weight": 1.0
+    },
+    {
       "id": "axiom-model-card",
       "keywords": [
         "ai",
@@ -1931,6 +2092,19 @@
       "weight": 1.0
     },
     {
+      "id": "axiom-ota-fleet-management",
+      "keywords": [
+        "all",
+        "deployment",
+        "fleet",
+        "management",
+        "ota",
+        "skill"
+      ],
+      "path": "skills/axiom-ota-fleet-management",
+      "weight": 1.0
+    },
+    {
       "id": "axiom-perception-test-catalog",
       "keywords": [
         "ai",
@@ -2029,6 +2203,22 @@
       "weight": 1.0
     },
     {
+      "id": "axiom-power-budget-rail-design",
+      "keywords": [
+        "battery",
+        "budget",
+        "design",
+        "embedded",
+        "generic",
+        "power",
+        "rail",
+        "skill",
+        "topology"
+      ],
+      "path": "skills/axiom-power-budget-rail-design",
+      "weight": 1.0
+    },
+    {
       "id": "axiom-production-readiness",
       "keywords": [
         "embedded",
@@ -2094,6 +2284,23 @@
         "software"
       ],
       "path": "skills/axiom-rail-en50128-safety",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-renode-model-fidelity",
+      "keywords": [
+        "emulator",
+        "fidelity",
+        "file",
+        "model",
+        "ownership",
+        "platform",
+        "project",
+        "renode",
+        "skill",
+        "verification"
+      ],
+      "path": "skills/axiom-renode-model-fidelity",
       "weight": 1.0
     },
     {
@@ -2307,6 +2514,20 @@
         "system"
       ],
       "path": "skills/axiom-ros2-system-architecture-review",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-rpc-ipc-protocol-design",
+      "keywords": [
+        "architecture",
+        "design",
+        "ipc",
+        "platform",
+        "protocol",
+        "rpc",
+        "skill"
+      ],
+      "path": "skills/axiom-rpc-ipc-protocol-design",
       "weight": 1.0
     },
     {

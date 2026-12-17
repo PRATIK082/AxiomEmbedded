@@ -1,0 +1,62 @@
+# Board registry entry for the Raspberry Pi Pico (RP2040), Rev3.
+# Documentary identity only: physical status stays unverified until an
+# on-unit check is recorded.
+schema_version: 1
+registry_version: 1
+boards:
+  - profile_id: raspberry-pi-pico-sc0915-rev3
+    identity:
+      part: SC0915
+      board_revision: Rev3
+      module_suffix: none
+      memory_population:
+        flash_mb: 2
+        psram_mb: 0
+    processor:
+      part: RP2040
+      architecture: arm-cortex-m0plus
+      cores: 2
+      max_clock_mhz: 133
+      sram_kb: 264
+    pin_disclaimers:
+      - pins: [GPIO23]
+        claimed_by: on-board SMPS mode control
+      - pins: [GPIO24]
+        claimed_by: VBUS sense
+      - pins: [GPIO25]
+        claimed_by: user LED
+      - pins: [GPIO29]
+        claimed_by: VSYS/3 ADC sense
+    sources:
+      part:
+        kind: datasheet
+        reference: https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf
+        revision: Raspberry Pi Pico datasheet, ordering code
+        retrieved: 2026-12-15
+      board_revision:
+        kind: datasheet
+        reference: https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf
+        revision: Raspberry Pi Pico datasheet, Rev3 board figures and schematic
+        retrieved: 2026-12-15
+      module_suffix:
+        kind: datasheet
+        reference: https://datasheets.raspberrypi.com/pico/pico-w-datasheet.pdf
+        revision: Pico W datasheet ordering code (wireless variants are separate part numbers)
+        retrieved: 2026-12-15
+      memory_population:
+        kind: datasheet
+        reference: https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf
+        revision: Raspberry Pi Pico datasheet, feature list (2MB flash, no external PSRAM)
+        retrieved: 2026-12-15
+      processor:
+        kind: datasheet
+        reference: https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf
+        revision: RP2040 datasheet, dual-core Cortex-M0+ at up to 133MHz, 264KB SRAM
+        retrieved: 2026-12-15
+      pin_disclaimers:
+        kind: datasheet
+        reference: https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf
+        revision: Raspberry Pi Pico datasheet, internal board functions on RP2040 GPIO
+        retrieved: 2026-12-15
+    physical_status: unverified
+    physical_check: null

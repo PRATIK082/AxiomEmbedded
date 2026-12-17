@@ -27,3 +27,8 @@ Production output: end every run with verdict block [verdict, domain_used, skill
 - iot: embedded-linux, code-review, edge-ai
 - generic-embedded: code-review, static-analysis, implementation
 Full map: registries/agent-domain-matrix.json (agent=security). Guide: docs/agents/domain-aware-execution.md.
+
+### Skill links (owner / reviewer / consumer)
+- reviewer: `axiom-cloud-device-management` (from `cloud-infra`)
+- reviewer: `axiom-ota-fleet-management` (from `release`)
+- consumer: `axiom-handoff-bundle-verifier`

@@ -1,0 +1,47 @@
+id: axiom-framework-stm32cube
+version: 1.0.0
+contract_version: 1
+type: reusable-skill
+source_of_truth:
+  instructions: SKILL.md
+  contract: manifest.yaml
+facets:
+  domains:
+  - all
+  platforms:
+  - mcu
+standards: []
+axiom:
+  dotted_name: axiom.platform.framework.stm32cube
+  domain: all
+  maturity: experimental
+  related_skills: []
+  lifecycle:
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - .ioc project
+  - generated peripheral init
+  - linker script
+  - clock configuration record
+  - bring-up report
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
+  safety_critical: false
+  inputs:
+  - exact MCU part number and package
+  - .ioc project file
+  - board schematic and oscillator values
+  - pin and peripheral requirements
+  - toolchain and firmware package versions
+  outputs:
+  - updated .ioc and regenerated project diff
+  - clock and pin budget record
+  - startup and linker configuration
+  - bring-up test report
+  required_tools: []
+  optional_tools: []

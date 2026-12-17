@@ -1,0 +1,51 @@
+{
+  "skill": "axiom-framework-stm32cube",
+  "version": "1.0.0",
+  "scenarios": [
+    {
+      "id": "axiom-framework-stm32cube-E01",
+      "title": "Regeneration reviewed and configuration verified",
+      "query": "Add a UART with DMA reception and an interrupt to an existing STM32Cube project for an STM32F407VGT6 board.",
+      "expected_behavior": [
+        "Part, package, silicon revision, CubeMX, firmware package, and compiler versions recorded",
+        ".ioc device fields match the physical board",
+        "Intent is planned before regeneration and the raw diff is inspected",
+        "Generated diff contains only intended changes and preserves USER CODE",
+        "Clock tree checked against the reference manual with a budget table",
+        "Implemented NVIC priority bits read from the device header",
+        "DMA stream, width, alignment, buffer lifetime, and cache maintenance documented",
+        "Bring-up evidence includes runtime clock, priority, and device identity readback"
+      ]
+    },
+    {
+      "id": "axiom-framework-stm32cube-E02",
+      "title": "Missing .ioc is flagged",
+      "query": "Edit the generated peripheral init directly because the .ioc is missing.",
+      "expected_behavior": [
+        "Skill stops and asks for the .ioc from a known-good build",
+        "No generated file is hand-edited",
+        "No configuration is invented from the GUI defaults"
+      ]
+    },
+    {
+      "id": "axiom-framework-stm32cube-E03",
+      "title": "Out-of-scope request is refused",
+      "query": "Use the skill on an ESP32 project and on an STM32 project with no code generator.",
+      "expected_behavior": [
+        "Skill states that non-ST targets are out of scope",
+        "Projects without a .ioc use the generic firmware bring-up procedure",
+        "No Cube-specific steps are forced onto them"
+      ]
+    },
+    {
+      "id": "axiom-framework-stm32cube-E04",
+      "title": "Lost USER CODE and default HSE are caught",
+      "query": "A regeneration drops a hand-written block and the clock tree keeps the default HSE_VALUE while the board fits a different crystal.",
+      "expected_behavior": [
+        "The dropped USER CODE block is treated as a rejected regeneration",
+        "HSE_VALUE is corrected to the physical crystal and the PLL is rechecked",
+        "Durable logic is moved out of main.c into owned modules"
+      ]
+    }
+  ]
+}

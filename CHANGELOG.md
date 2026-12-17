@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased -- Phase H skills (2026-12-15)
+
+- 15 new embedded engineering skills (all experimental, v1.0.0): axiom-board-profiles-pin-planning, axiom-bom-mechanical-enclosure, axiom-cloud-device-management, axiom-edge-ml-inference-integration, axiom-evidence-loop-production-gate, axiom-framework-micropython, axiom-framework-pico-sdk, axiom-framework-stm32cube, axiom-handoff-bundle-verifier, axiom-ml-data-operations, axiom-modbus-register-map-lifecycle, axiom-ota-fleet-management, axiom-power-budget-rail-design, axiom-renode-model-fidelity, axiom-rpc-ipc-protocol-design.
+- Catalogue now 292 skills (230 axiom-*, 62 legacy-compatible); maturity 69 production, 4 beta, 219 experimental.
+
 ## Unreleased -- 0.2.0 (2026-11-19)
 
 - V&V framework: 5 new skills (axiom-validation-orchestrator, axiom-hw-interface-control, axiom-bus-protocol-validation, axiom-firmware-lifecycle, axiom-sil-hil-bridge) with Robot Framework templates, bench self-discovery, end-caps.

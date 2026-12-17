@@ -1,0 +1,17 @@
+gates:
+  - id: intake
+    text: Raw snapshot hashed and read-only; source, license, collection conditions, and privacy review recorded
+  - id: layout
+    text: Actual tree reconciled with the documented layout; counts, corrupt files, duplicates, and leakage checked
+  - id: labels
+    text: Schema frozen with stable ids; preview diff reviewed; applied to staging, validated, promoted atomically
+  - id: synthetic
+    text: Generator version, seed, command, and output hash recorded; no synthetic item in validation or test
+  - id: features
+    text: Feature-server contract versioned and pinned by image digest; host and firmware vectors compared
+  - id: container
+    text: Base image pinned by digest, dependencies locked with hashes, no network at training time
+  - id: release
+    text: Card complete, content hash reproducible, downstream references use version plus hash
+  - id: review
+    text: Human review of any unexplained count, split, schema delta, or provisional claim

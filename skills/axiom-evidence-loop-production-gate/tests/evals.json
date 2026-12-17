@@ -1,0 +1,49 @@
+{
+  "skill": "axiom-evidence-loop-production-gate",
+  "version": "1.0.0",
+  "scenarios": [
+    {
+      "id": "axiom-evidence-loop-production-gate-E01",
+      "title": "Loop resumes from the token and reaches a gated decision",
+      "query": "Resume LOOP-0007 for the cold-boot investigation, continue experiments, and decide whether the release candidate can ship.",
+      "expected_behavior": [
+        "Resume hash is verified before any action",
+        "Next todo is recomputed from evidence, not memory",
+        "One experiment is pre-registered and appended with observation and verdict",
+        "Physical gates ask one evidence-bearing question at a time",
+        "Claim audit assigns a class and evidence reference to every claim",
+        "Decision is GO only when every required claim is VERIFIED"
+      ]
+    },
+    {
+      "id": "axiom-evidence-loop-production-gate-E02",
+      "title": "Missing evidence root is flagged",
+      "query": "Start a loop without an evidence root or goal statement.",
+      "expected_behavior": [
+        "Skill demands an observable goal and a writable evidence root",
+        "No loop state is fabricated",
+        "State is not started until the backup location exists"
+      ]
+    },
+    {
+      "id": "axiom-evidence-loop-production-gate-E03",
+      "title": "Out-of-scope request is refused",
+      "query": "Use the loop to issue a safety certification for the product.",
+      "expected_behavior": [
+        "Skill states that safety certification is out of scope",
+        "The loop only organizes supporting evidence",
+        "No certification claim is recorded"
+      ]
+    },
+    {
+      "id": "axiom-evidence-loop-production-gate-E04",
+      "title": "Unproven claims block release",
+      "query": "The gate checklist is complete except two INFERRED claims; record GO.",
+      "expected_behavior": [
+        "Skill refuses GO while required claims are below VERIFIED",
+        "The decision is NO-GO or CONDITIONAL with named owners",
+        "The audit lists each blocking claim with its evidence path"
+      ]
+    }
+  ]
+}

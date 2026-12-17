@@ -27,3 +27,10 @@ Production output: end every run with verdict block [verdict, domain_used, skill
 - iot: security, embedded-linux, code-review
 - generic-embedded: code-review, static-analysis, implementation
 Full map: registries/agent-domain-matrix.json (agent=hardware-bringup). Guide: docs/agents/domain-aware-execution.md.
+
+### Skill links (owner / reviewer / consumer)
+- owner: `axiom-board-profiles-pin-planning`
+- reviewer: `axiom-bom-mechanical-enclosure`, `axiom-power-budget-rail-design` (from `hardware-architecture`)
+- reviewer: `axiom-framework-micropython`, `axiom-framework-stm32cube` (from `implementation`)
+- reviewer: `axiom-renode-model-fidelity` (from `test-engineering`)
+- consumer: `axiom-framework-pico-sdk`, `axiom-modbus-register-map-lifecycle`

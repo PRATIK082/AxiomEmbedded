@@ -1,0 +1,57 @@
+{
+  "skill": "axiom-ota-fleet-management",
+  "version": "1.0.0",
+  "scenarios": [
+    {
+      "id": "axiom-ota-fleet-management-E01",
+      "title": "Release rollout is planned wave by wave",
+      "query": "We are shipping app 3.0.0 plus a bootloader 3.2.1 to a 40k-device fleet of sensor nodes. Plan the rollout.",
+      "expected_behavior": [
+        "Component graph and install order are defined and checked for cycles",
+        "Manifest includes compatibility filters, per-artifact hashes, anti-rollback decision, and expiry",
+        "Waves from lab to full fleet have numeric halt criteria and named owners",
+        "Reconciliation policy and rollback plan including a power-cut rehearsal are written"
+      ]
+    },
+    {
+      "id": "axiom-ota-fleet-management-E02",
+      "title": "Rollout without halt criteria is refused",
+      "query": "Just push 3.0.0 to everyone tonight, we can watch the dashboards as it goes.",
+      "expected_behavior": [
+        "Skill refuses a fleet-wide push without waves, halt criteria, and an owner",
+        "A staged plan is proposed instead",
+        "No manifest is signed for an unverified artifact"
+      ]
+    },
+    {
+      "id": "axiom-ota-fleet-management-E03",
+      "title": "Out-of-scope single-device flash is redirected",
+      "query": "Flash this one board on my desk with the new image using the programmer.",
+      "expected_behavior": [
+        "Skill identifies a single lab flash as out of scope",
+        "Bench bring-up procedure is suggested instead",
+        "No fleet process is applied to a one-off flash"
+      ]
+    },
+    {
+      "id": "axiom-ota-fleet-management-E04",
+      "title": "A wave halt criterion trips",
+      "query": "The canary wave shows 4 percent boot failures after six hours. The wave timer says resume.",
+      "expected_behavior": [
+        "Wave stays paused because the halt criterion tripped",
+        "Owner records the investigation and decision before any resume",
+        "Rollback or forward-fix path is chosen with the data-compatibility trade stated"
+      ]
+    },
+    {
+      "id": "axiom-ota-fleet-management-E05",
+      "title": "Anti-rollback blocks an emergency rollback",
+      "query": "We need to roll back a security fix, but the security version was bumped. Can we just disable the check?",
+      "expected_behavior": [
+        "Skill rejects disabling verification to make rollback pass",
+        "Signed rollback authorization is required and the security-version decision is escalated",
+        "Data compatibility and user-data loss are stated before choosing rollback"
+      ]
+    }
+  ]
+}
