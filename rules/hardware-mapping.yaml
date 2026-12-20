@@ -1,0 +1,23 @@
+group: hardware-mapping
+version: 1.0.0
+rules:
+  - id: board-identity-complete
+    severity: blocking
+    automated: true
+    description: Every board profile identity member (part, board_revision, module_suffix, memory_population) has a source; missing evidence is an open question, never a default
+  - id: single-pin-owner
+    severity: blocking
+    automated: true
+    description: The board profile owns pin ownership, voltage domains and current limits; a pin has exactly one owner and no artifact redefines a rail limit
+  - id: bench-addresses-only-in-board-config
+    severity: blocking
+    automated: true
+    description: Physical instrument addresses live only in board_config.yaml; tests and plans use logical names that resolve through it
+  - id: registry-index-derived
+    severity: blocking
+    automated: true
+    description: The board registry index is derived from hardware/boards/*.yaml, never hand-maintained; one profile per exact identity tuple
+applies_to:
+- "hardware/**"
+- "skills/axiom-board-profiles-*/**"
+- "skills/axiom-hw-interface-control/**"

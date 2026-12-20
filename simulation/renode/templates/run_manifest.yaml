@@ -1,0 +1,28 @@
+# run_manifest.yaml - template for one reproducible Renode run.
+# Fill every hash from the exact files under test; never reuse a hash from
+# another build. Paths are relative to the bundle root.
+schema_version: 1
+simulator:
+  name: renode
+  version: "1.x.y"
+  sha256: "<simulator-archive-hash>"
+target:
+  board_profile: "<profile_id from hardware/boards>"
+  platform: {path: "boards/board.repl", sha256: "<hash>"}
+script: {path: "tests/project.resc", sha256: "<hash>"}
+suite: {path: "tests/boot.robot", sha256: "<hash>"}
+image:
+  path: "build/firmware.elf"
+  sha256: "<hash>"
+  source_rev: "<git-rev>"
+  toolchain: "<toolchain-id>"
+command: >-
+  renode-test --variable PLATFORM:boards/board.repl
+  --variable IMAGE:build/firmware.elf tests/boot.robot
+working_directory: "."
+determinism: {virtual_time: true, network: disabled, test_order: fixed, seed: 0}
+artifacts: [robot_output.xml, console.log, uart.log]
+fail_on: [nonzero_exit, any_fail, hash_mismatch, missing_artifact]
+timeout_s: 600
+retries: 0
+result: {exit_code: null, verdict: not-run, date: null}

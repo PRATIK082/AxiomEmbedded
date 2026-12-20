@@ -2541,10 +2541,13 @@ skills:
   tags:
   - skill
   inputs:
-  - repository path
-  - objective
+  - board identity evidence
+  - board profile registry
+  - peripheral requirements
   outputs:
-  - report
+  - resolution envelope
+  - pin-ownership plan
+  - voltage and current budget
   dependencies: []
   related_skills:
   - axiom-hw-interface-control
@@ -2591,10 +2594,14 @@ skills:
   tags:
   - skill
   inputs:
-  - repository path
-  - objective
+  - schematic or BOM export
+  - PCB outline and connector placement
+  - enclosure requirements
+  - manufacturing process
   outputs:
-  - report
+  - verified BOM with gap register
+  - enclosure model
+  - fit-test report
   dependencies: []
   related_skills:
   - axiom-board-profiles-pin-planning
@@ -3001,10 +3008,19 @@ skills:
   tags:
   - skill
   inputs:
-  - repository path
-  - objective
+  - device classes
+  - connectivity profile
+  - data classes and rates
+  - tenancy model
+  - security boundary
+  - offline behavior
   outputs:
-  - report
+  - device-cloud contract
+  - provisioning design
+  - state and settings schema
+  - telemetry pipeline spec
+  - RPC catalog
+  - remote logging policy
   dependencies: []
   related_skills: []
   path: skills/axiom-cloud-device-management
@@ -4184,10 +4200,18 @@ skills:
   tags:
   - skill
   inputs:
-  - repository path
-  - objective
+  - model artifact and hash
+  - export tool version and configuration
+  - generated model header
+  - target board and runtime
+  - signal source and window definition
+  - golden input windows and expected outputs
   outputs:
-  - report
+  - single porting layer
+  - callback adapter
+  - golden-window parity report
+  - export matrix row
+  - memory and latency report
   dependencies: []
   related_skills: []
   path: skills/axiom-edge-ml-inference-integration
@@ -4518,10 +4542,17 @@ skills:
   tags:
   - skill
   inputs:
-  - repository path
-  - objective
+  - goal statement
+  - scope boundaries
+  - evidence root
+  - release candidate identity
+  - prior loop state
   outputs:
-  - report
+  - updated loop state
+  - append-only experiment log
+  - claim audit report
+  - gate decision record
+  - sealed evidence package
   dependencies: []
   related_skills: []
   path: skills/axiom-evidence-loop-production-gate
@@ -4868,10 +4899,16 @@ skills:
   tags:
   - skill
   inputs:
-  - repository path
-  - objective
+  - exact port and board variant
+  - MicroPython firmware version
+  - serial device identity
+  - application module set
+  - heap and feature requirements
   outputs:
-  - report
+  - reproducible host environment record
+  - deployment manifest
+  - heap and fragmentation report
+  - test log
   dependencies: []
   related_skills:
   - axiom-embedded-firmware-bringup
@@ -4918,10 +4955,16 @@ skills:
   tags:
   - skill
   inputs:
-  - repository path
-  - objective
+  - exact chip and board identity
+  - Pico SDK version
+  - toolchain version
+  - pin and peripheral plan
+  - flash layout and boot requirements
   outputs:
-  - report
+  - build configuration record
+  - verified ELF and UF2 image
+  - PIO and multicore review notes
+  - bring-up test report
   dependencies: []
   related_skills:
   - axiom-embedded-firmware-bringup
@@ -4968,10 +5011,16 @@ skills:
   tags:
   - skill
   inputs:
-  - repository path
-  - objective
+  - exact MCU part number and package
+  - .ioc project file
+  - board schematic and oscillator values
+  - pin and peripheral requirements
+  - toolchain and firmware package versions
   outputs:
-  - report
+  - updated .ioc and regenerated project diff
+  - clock and pin budget record
+  - startup and linker configuration
+  - bring-up test report
   dependencies: []
   related_skills:
   - axiom-embedded-firmware-bringup
@@ -5279,10 +5328,16 @@ skills:
   tags:
   - skill
   inputs:
-  - repository path
-  - objective
+  - handoff bundle
+  - manifest
+  - retrieval record
+  - role allowlist
+  - trusted public key
   outputs:
-  - report
+  - verification report
+  - accepted file list with digests
+  - rejected path list with rules
+  - manifest hash
   dependencies: []
   related_skills: []
   path: skills/axiom-handoff-bundle-verifier
@@ -7721,10 +7776,17 @@ skills:
   tags:
   - skill
   inputs:
-  - repository path
-  - objective
+  - raw dataset snapshot
+  - label schema
+  - annotation exports
+  - synthetic generator configuration
+  - DSP feature configuration
+  - training environment requirements
   outputs:
-  - report
+  - validated dataset release
+  - label and synthetic manifests
+  - feature-server contract
+  - pinned training container
   dependencies: []
   related_skills: []
   path: skills/axiom-ml-data-operations
@@ -7767,10 +7829,16 @@ skills:
   tags:
   - skill
   inputs:
-  - repository path
-  - objective
+  - device behavior specification
+  - master requirements
+  - table and data type definitions
+  - transport settings
   outputs:
-  - report
+  - allocated register map
+  - lint report
+  - RTU and TCP validation evidence
+  - watchdog fail-safe table
+  - versioned map with change log
   dependencies: []
   related_skills:
   - axiom-bus-protocol-validation
@@ -8558,10 +8626,19 @@ skills:
   tags:
   - skill
   inputs:
-  - repository path
-  - objective
+  - product and component inventory
+  - bootloader capabilities
+  - fleet inventory
+  - signing policy
+  - connectivity profile
+  - health signals
   outputs:
-  - report
+  - signed manifest
+  - rollout wave plan
+  - halt criteria
+  - reconciliation report
+  - rollback plan
+  - fleet audit record
   dependencies: []
   related_skills: []
   path: skills/axiom-ota-fleet-management
@@ -9013,10 +9090,15 @@ skills:
   tags:
   - skill
   inputs:
-  - repository path
-  - objective
+  - load inventory
+  - battery candidates
+  - operating states and duty cycles
+  - regulator candidates
   outputs:
-  - report
+  - battery-referenced power budget
+  - rail topology
+  - headroom analysis
+  - bench closure checklist
   dependencies: []
   related_skills:
   - axiom-hw-interface-control
@@ -9288,10 +9370,15 @@ skills:
   tags:
   - skill
   inputs:
-  - repository path
-  - objective
+  - firmware image
+  - platform description
+  - test claims
+  - simulator version
   outputs:
-  - report
+  - owned and pinned project files
+  - per-claim fidelity matrix
+  - CI evidence bundle
+  - model-bug log
   dependencies: []
   related_skills:
   - axiom-sil-hil-bridge
@@ -10226,10 +10313,18 @@ skills:
   tags:
   - skill
   inputs:
-  - repository path
-  - objective
+  - peer inventory
+  - transport capabilities
+  - payload classes
+  - latency and throughput targets
+  - failure modes
   outputs:
-  - report
+  - protocol specification
+  - frame layout
+  - error mapping
+  - bridge contract
+  - sniffing guide
+  - conformance test vectors
   dependencies: []
   related_skills: []
   path: skills/axiom-rpc-ipc-protocol-design

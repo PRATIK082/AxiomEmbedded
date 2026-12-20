@@ -29,8 +29,8 @@ families:
         skills: []
         status: planned
       implementation:
-        skills: []
-        status: planned
+        skills: [axiom-ml-data-operations]
+        status: existing
   review:
     title: Code and design review
     activities:
@@ -74,8 +74,8 @@ families:
         skills: []
         status: planned
       integration-testing:
-        skills: []
-        status: planned
+        skills: [axiom-renode-model-fidelity]
+        status: existing
       system-testing:
         skills: []
         status: planned

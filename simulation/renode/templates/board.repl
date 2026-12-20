@@ -1,0 +1,19 @@
+# board.repl - Renode platform description template.
+# Extend a verified upstream board description; never copy an unrelated one.
+# This models emulated behavior, not the real board's electrical truth.
+# Pin the model revision and sha256 in run_manifest.yaml.
+
+# CPU: name the exact core model, not only the architecture.
+cpu: CPU.CortexM @ sysbus
+    cpuType: "cortex-m0plus"
+
+# Memory: one entry per mapped region, sizes in hex.
+sram: Memory.MappedMemory @ sysbus 0x20000000
+    size: 0x40000
+
+# Peripherals: one entry per modeled device, IRQs attached explicitly.
+# uart0: UART.PL011 @ sysbus 0x40000000
+#     -> nvic@0
+
+# Model coverage: record what is represented, approximated or absent.
+# SUPPORTED / APPROXIMATE / MISSING / UNVERIFIED must match the claims.

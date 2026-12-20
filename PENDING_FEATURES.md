@@ -82,7 +82,6 @@ Every item below is verified against the actual tree; no assumption-only claims.
 - [ ] agents.json omits 5 skill-* agents
 - [ ] profiles.json omits skill-update-profile
 - [ ] workflows.json omits embedded-skills-deep-update
-- [ ] platforms.json count mismatch (26 vs 27 dirs)
 - [ ] No agent for: skill evaluation, skill adoption, documentation generation, cloud/infra, data/ML
 - [ ] No workflow for: skill adoption/import, evaluation runs, release of skill catalog
 

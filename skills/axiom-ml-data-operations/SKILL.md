@@ -18,8 +18,15 @@ platforms: [mcu, mpu, soc]
 axiom:
   dotted_name: axiom.platform.ml.data_operations
   domain: all
+  subdomain: all
+  category: implementation
   maturity: experimental
+  owner: axiom-embedded
+  tags: [skill]
   related_skills: []
+  checklists: [checklists/review.yaml]
+  templates: [templates/dataset-card.template.md]
+  scripts: [scripts/validate.py]
   lifecycle: [plan, implement, verify, evidence]
   standards: []
   artifact_types:

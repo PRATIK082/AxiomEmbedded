@@ -18,8 +18,15 @@ platforms: [mcu, mpu, soc]
 axiom:
   dotted_name: axiom.platform.ota_fleet_management
   domain: all
+  subdomain: all
+  category: deployment
   maturity: experimental
+  owner: axiom-embedded
+  tags: [skill]
   related_skills: []
+  checklists: [checklists/review.yaml]
+  templates: [templates/rollout-plan.template.md]
+  scripts: [scripts/validate.py]
   lifecycle: [architecture, design, implementation, verify, release]
   standards: []
   artifact_types: [update manifest, release notes, rollout plan, reconciliation report, rollback plan, fleet audit]

@@ -1,0 +1,6 @@
+id: modbus
+family: industrial
+description: "Modbus application protocol (serial line and TCP/IP) reference"
+normative_text_included: false
+authority: external
+applicability: project-defined

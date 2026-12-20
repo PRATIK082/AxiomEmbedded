@@ -368,10 +368,12 @@ def tool_serial(args: dict) -> dict:
 
 def tool_flash(args: dict) -> dict:
     from packages.toolchain import flash
-    if args.get("dry_run", False):
-        return {"status": "dry-run", "tool": args.get("tool", "openocd"),
-                "firmware": args["firmware"]}
-    return flash(args.get("tool", "openocd"), args["firmware"])
+    return flash(args.get("tool", "openocd"), args["firmware"],
+                 dry_run=bool(args.get("dry_run", False)),
+                 port=args.get("port"), baud=args.get("baud"),
+                 address=args.get("address"), target_cfg=args.get("target_cfg"),
+                 interface_cfg=args.get("interface_cfg"),
+                 chip=args.get("chip"), remote=args.get("remote"))
 
 
 TOOLS: dict[str, dict] = {
@@ -481,12 +483,20 @@ TOOLS: dict[str, dict] = {
         "handler": tool_serial,
     },
     "flash": {
-        "description": "Flash firmware through a debug probe (mirrors `axiom flash`; approval-gated, use dry_run=true to preview).",
+        "description": "Flash or deploy firmware through a probe (mirrors `axiom flash`; approval-gated, use dry_run=true to preview the argv).",
         "inputSchema": _schema(
             {
-                "tool": _opt_str_prop("Flash tool: openocd (default openocd)."),
-                "firmware": _str_prop("Firmware file to flash."),
+                "tool": _opt_str_prop(
+                    "Strategy: openocd (default), picotool-uf2, mpremote, esptool, dfu, stm32cube-programmer."),
+                "firmware": _str_prop("Firmware file to flash or deploy."),
                 "dry_run": {"type": "boolean", "description": "Preview without touching hardware."},
+                "port": _opt_str_prop("Serial/probe port (mpremote, esptool, stm32cube-programmer)."),
+                "baud": {"type": ["integer", "null"], "description": "Baud rate for esptool (default 460800)."},
+                "address": _opt_str_prop("Flash offset/address (esptool, dfu, stm32cube-programmer)."),
+                "target_cfg": _opt_str_prop("OpenOCD target config (default target/stm32f4x.cfg)."),
+                "interface_cfg": _opt_str_prop("OpenOCD interface config (default interface/stlink.cfg)."),
+                "chip": _opt_str_prop("esptool chip family (default auto)."),
+                "remote": _opt_str_prop("Remote path for mpremote file copy."),
             },
             required=["firmware"],
         ),

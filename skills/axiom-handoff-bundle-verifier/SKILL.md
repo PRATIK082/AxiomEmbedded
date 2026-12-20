@@ -19,8 +19,15 @@ axiom:
   activity: verification
   dotted_name: axiom.platform.handoff_bundle_verifier
   domain: all
+  subdomain: all
+  category: verification
   maturity: experimental
+  owner: axiom-embedded
+  tags: [skill]
   related_skills: []
+  checklists: [checklists/review.yaml]
+  templates: [templates/verification-report.template.md]
+  scripts: [scripts/validate.py]
   lifecycle: [verify, evidence]
   standards: []
   artifact_types: [verification report, handoff manifest, accepted artifact list, rejection record]

@@ -43,31 +43,31 @@
 
 ## 0.3 Functional platform
 
-- Persistent repository index and change graph.
-- C/C++ symbol/dependency extraction adapters.
-- Real workflow state machine and evidence store.
-- Schema-driven CLI/API.
-- MCP server implementation behind a stable tool/resource registry.
+- Persistent repository index and change graph. (done -- `axiom analyze` / `axiom graph build` write `.axiom/index.json`; `axiom impact` consumes it)
+- C/C++ symbol/dependency extraction adapters. (partial -- file/include indexing, no symbol extraction)
+- Real workflow state machine and evidence store. (partial -- workflow schema loader + evidence ledger)
+- Schema-driven CLI/API. (partial -- artifact schemas exist, CLI is hand-written argparse)
+- MCP server implementation behind a stable tool/resource registry. (partial -- 43 typed tools, no MCP resources)
 
 ## 0.4 Engineering automation
 
-- Unit/integration/test generation adapters.
-- Static-analysis aggregation.
-- Coverage ingestion.
-- Requirement/code/test traceability automation.
-- Brownfield architecture recovery.
+- Unit/integration/test generation adapters. (partial -- test-plan generation only)
+- Static-analysis aggregation. (done -- `axiom static` over cppcheck/clang-tidy with SARIF-ish parsing)
+- Coverage ingestion. (done -- `axiom coverage` via gcovr and threshold reporting)
+- Requirement/code/test traceability automation. (done -- `axiom trace generate` + `packages/requirements/traceability.py`)
+- Brownfield architecture recovery. (partial -- analyze/graph/context on existing trees)
 
 ## 0.5 Agent platform
 
-- Agent registry and permission model.
-- Specialist agent handoffs.
-- MCP skill/resource packaging.
-- A2A agent cards and task exchange.
-- Agent evaluation and regression harness.
+- Agent registry and permission model. (done -- `registries/agents.json` + `packages/agents/permissions.py`)
+- Specialist agent handoffs. (done -- `packages/agents/router.py`)
+- MCP skill/resource packaging. (partial -- skill tools, no MCP resources)
+- A2A agent cards and task exchange. (done -- `integrations/a2a/agent-card.json` + `/v1/a2a/tasks`)
+- Agent evaluation and regression harness. (partial -- static grading via `axiom eval`; no live model grading)
 
 ## 0.6 Domain expansion
 
-Automotive -> Embedded Linux -> Industrial -> Robotics -> Aerospace/Space -> Defense -> broader cyber-physical domains.
+Automotive -> Embedded Linux -> Industrial -> Robotics -> Aerospace/Space -> Defense -> broader cyber-physical domains. (done for the current 15 domains under `domains/`)
 
 ## 1.0
 

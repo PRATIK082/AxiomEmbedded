@@ -18,8 +18,15 @@ platforms: [mcu, mpu]
 axiom:
   dotted_name: axiom.generic-embedded.power.budget.rail.design
   domain: generic-embedded
+  subdomain: generic-embedded
+  category: design
   maturity: experimental
+  owner: axiom-embedded
+  tags: [skill]
   related_skills: [axiom-hw-interface-control, axiom-hardware-aware-checks, axiom-board-profiles-pin-planning, axiom-bms-design]
+  checklists: [checklists/review.yaml]
+  templates: [templates/bench-closure-report.template.md]
+  scripts: [scripts/validate.py]
   lifecycle: [plan, design, implement, verify]
   standards: []
   artifact_types: [power budget, rail topology decision, thermal and inrush analysis, bench closure report]
@@ -234,7 +241,9 @@ T_j    = T_a + P * R_th_total
 - Fail-safe states: actuators off, radio off, outputs defined; never hold
   an actuator command through a watchdog reset.
 
-## Bench-Closure Checklist
+## Checklists
+
+Bench-closure gates (the full review gates live in `checklists/review.yaml`):
 
 - [ ] Current measured at the battery in every state, including sleep after boot and after shutdown.
 - [ ] Peak and inrush captured on a scope at the cold corner and low battery.

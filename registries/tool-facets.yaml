@@ -66,3 +66,23 @@ tools:
     domains: [all]
     platforms: [all]
     standards: []
+  renode-sim:
+    description: Renode simulation runner for firmware boot and peripheral-fidelity checks.
+    domains: [all]
+    platforms: [mcu, mpu, soc]
+    standards: []
+  modbus-map-lint:
+    description: Lints Modbus register maps for overlap, alignment and lifecycle drift.
+    domains: [industrial]
+    platforms: [mcu, mpu]
+    standards: []
+  ml-model-parity:
+    description: Compares exported ML models against golden vectors for numerical parity.
+    domains: [all]
+    platforms: [mcu, mpu, soc]
+    standards: []
+  ota-artifact-sign:
+    description: Signs and verifies OTA artifacts and rollout manifests.
+    domains: [all]
+    platforms: [all]
+    standards: []
