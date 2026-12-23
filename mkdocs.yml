@@ -8,6 +8,7 @@ theme:
     - navigation.sections
 nav:
   - Home: index.md
+  - Repository layout: STRUCTURE.md
   - Install: ecosystem/install.md
   - Independence plan: ecosystem/standalone-independence.md
   - Domain-aware agents: agents/domain-aware-execution.md
