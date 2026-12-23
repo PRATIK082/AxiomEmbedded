@@ -88,7 +88,7 @@ def test_engage_unknown_activity_warns_missing_context():
 
 def test_all_catalog_entries_have_valid_activity():
     import yaml as _yaml
-    acts = (_yaml.safe_load((ROOT / "taxonomies" / "activities.yaml").read_text(encoding="utf-8")))
+    acts = (_yaml.safe_load((ROOT / "registries" / "taxonomies" / "activities.yaml").read_text(encoding="utf-8")))
     valid = set(acts.get("activities", acts))
     cat = _catalog()
     for e in cat["skills"]:
@@ -116,7 +116,7 @@ def test_activity_routing_refs_known_groups_and_activities():
     # group exists in skills/groups.yaml.
     import yaml as _yaml
     routing = _yaml.safe_load((ROOT / "configs" / "domain-routing.yaml").read_text(encoding="utf-8"))
-    acts = _yaml.safe_load((ROOT / "taxonomies" / "activities.yaml").read_text(encoding="utf-8"))
+    acts = _yaml.safe_load((ROOT / "registries" / "taxonomies" / "activities.yaml").read_text(encoding="utf-8"))
     groups = load_groups()
     group_ids = set(groups.get("groups", groups).keys())
     ar = routing.get("activity_routing", {})

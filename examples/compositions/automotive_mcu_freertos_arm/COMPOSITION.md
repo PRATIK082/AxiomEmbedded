@@ -7,8 +7,8 @@ computed live, not snapshotted.
 | Dimension | Choice | Canonical source |
 |-----------|--------|------------------|
 | Domain | automotive | `domains/automotive/` |
-| Technology | MCU | `technologies/mcu/LAYER.md` -> `skills/mcu/` |
-| OS | FreeRTOS | `os/freertos/LAYER.md` -> `skills/rtos/` |
+| Technology | MCU | `platforms/technologies/mcu/LAYER.md` -> `skills/mcu/` |
+| OS | FreeRTOS | `platforms/os/freertos/LAYER.md` -> `skills/rtos/` |
 | Platform | ARM Cortex-M | `platforms/arm-cortex-m/` |
 
 ## Engage

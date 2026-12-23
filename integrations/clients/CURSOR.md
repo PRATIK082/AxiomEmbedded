@@ -4,7 +4,7 @@ All five clients consume the same three surfaces -- pick one:
 
 | Surface | Setup | Best for |
 |---------|-------|----------|
-| MCP stdio | point the client at `clients/mcp.json` (`python -m axiom_cli mcp`) | Claude, Cursor, VS Code MCP, OpenCode |
+| MCP stdio | point the client at `integrations/clients/mcp.json` (`python -m axiom_cli mcp`) | Claude, Cursor, VS Code MCP, OpenCode |
 | CLI | `python -m axiom_cli engage/run` in terminal or hooks | Codex, custom agents, CI |
 | REST/A2A | `python -m axiom_cli serve --port 8931` | web apps, services, remote agents |
 

@@ -7,8 +7,8 @@ computed live, not snapshotted.
 | Dimension | Choice | Canonical source |
 |-----------|--------|------------------|
 | Domain | aerospace | `domains/aerospace/` |
-| Technology | MPU | `technologies/mpu/LAYER.md` -> `skills/mpu/` |
-| OS | Zephyr | `os/zephyr/LAYER.md` -> `skills/rtos/` |
+| Technology | MPU | `platforms/technologies/mpu/LAYER.md` -> `skills/mpu/` |
+| OS | Zephyr | `platforms/os/zephyr/LAYER.md` -> `skills/rtos/` |
 | Platform | RISC-V | `platforms/risc-v/` |
 
 ## Engage

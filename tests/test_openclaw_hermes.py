@@ -7,7 +7,7 @@ import sys
 import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-DOC = ROOT / "clients" / "OPENCLAW_HERMES.md"
+DOC = ROOT / "integrations" / "clients" / "OPENCLAW_HERMES.md"
 
 
 def test_audit_script_passes():

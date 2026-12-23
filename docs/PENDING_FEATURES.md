@@ -141,7 +141,7 @@ Channels to reach them: GitHub stars, PyPI downloads, MCP registry, embedded for
 2. Add release.yml + ci.yml workflows
 3. Add README badges
 4. Update docs/current-state-assessment.md and docs/AUDIT.md (mark superseded)
-5. Reconcile ROADMAP.md
+5. Reconcile docs/ROADMAP.md
 6. Run twine check + npm pack verification
 7. Submit MCP registry PR (user-handled, prep the .mcp.json)
 

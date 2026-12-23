@@ -41,7 +41,7 @@
 #### P2 — Agent & architecture enhancement
 23. **Three-zone autonomy**: Core/evidence (AI no access), gray (AI assistant + HITL), non-critical (AI unrestricted) — encode in AGENTS.md
 24. **Deviation management**: Rule ID, reason, file, approver, date (Straion pattern)
-25. **Knowledge-base layering**: rules/ (enforceable), knowledge-base/ (reference), skills/ (procedures), agents/ (personas), commands/ (slash), workflows/ (end-to-end), hooks/ (safety gates), tools/ (adapters)
+25. **Knowledge-base layering**: rules/ (enforceable), docs/knowledge-base/ (reference), skills/ (procedures), agents/ (personas), commands/ (slash), workflows/ (end-to-end), scripts/hooks/ (safety gates), tools/ (adapters)
 26. **Builder + reviewer pairs**: Every artifact-producing skill paired with confirmation reviewer
 27. **Cross-tool portability**: AGENTS.md as canonical, thin wrappers for CLAUDE.md, .cursor/rules, etc.
 28. **Self-updating meta-rule**: Rules updated on bug fixes, separate ADRs from lessons
@@ -91,8 +91,8 @@ Use parallel subagents by skill category. Each subagent:
 - **P1 V&V items 6-22**: adopted in the nominated V&V skills.
 - **P2.23 Three-zone autonomy**: adopted in `AGENTS.md`.
 - **P2.24 Deviation management**: adopted.
-- **P2.25 Knowledge-base layering**: adopted. `rules/`, `knowledge-base/`,
-  `skills/`, `agents/`, `commands/`, `workflows/`, `hooks/` and `tools/` exist
+- **P2.25 Knowledge-base layering**: adopted. `rules/`, `docs/knowledge-base/`,
+  `skills/`, `agents/`, `commands/`, `workflows/`, `scripts/hooks/` and `tools/` exist
   with documented owners.
 - **P2.27 Cross-tool portability**: partial. `AGENTS.md` is canonical and
   client mirrors are generated; extra root instruction files are an owner

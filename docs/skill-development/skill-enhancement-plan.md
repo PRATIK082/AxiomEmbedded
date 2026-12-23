@@ -127,7 +127,7 @@ Connect new/enhanced skills to existing agents:
 
 ## 10. Documentation changes
 
-- `REPOSITORY_INVENTORY.md` counts update.
+- `docs/REPOSITORY_INVENTORY.md` counts update.
 - `README.md` skill counts update.
 - `docs/skills/*` authoring guide references.
 - `docs/skill-development/*` (these files).
@@ -172,7 +172,7 @@ CI changes:
 - validate_skills extensions, EV-embedded-* tasks, duplicate/broken-link checks.
 
 Documentation changes:
-- REPOSITORY_INVENTORY, README, docs/skill-development, docs/skills.
+- docs/REPOSITORY_INVENTORY.md, README, docs/skill-development, docs/skills.
 
 Estimated implementation scope:
 - ~25-35 skill packages across 7 batches; multi-PR.

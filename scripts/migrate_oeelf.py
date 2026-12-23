@@ -4,7 +4,7 @@ from pathlib import Path
 
 MAP = {
     "framework/schemas": "schemas",
-    "framework/taxonomy": "taxonomies",
+    "framework/taxonomy": "registries/taxonomies",
     "domains": "domains",
     "skills": "skills",
     "rulesets": "rules",

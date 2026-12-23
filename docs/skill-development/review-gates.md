@@ -18,8 +18,8 @@ before merge. Gates are enforced by CI (`skill_pipeline.py --check` +
 - Present in `registries/skill-index.json` (unindexed skills fail validation).
 
 ### G3 — DESA facets
-- `activity` is a known key in `taxonomies/activities.yaml`.
-- `capability_kind` is a known key in `taxonomies/skill-types.yaml`.
+- `activity` is a known key in `registries/taxonomies/activities.yaml`.
+- `capability_kind` is a known key in `registries/taxonomies/skill-types.yaml`.
 - `standard_ids` resolve against `standards/registry.yaml`; draft/pre-release
   standards must not replace a published edition (warning, reviewer confirms).
 

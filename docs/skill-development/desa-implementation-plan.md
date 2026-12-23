@@ -18,9 +18,9 @@ repository review.
 
 ### Deliverables completed
 
-- `taxonomies/activities.yaml` — 30 engineering activities across 12 families
-- `taxonomies/skill-types.yaml` — 7 capability kinds
-- `taxonomies/relationship-semantics.yaml` — 16 relationship types with semantics
+- `registries/taxonomies/activities.yaml` — 30 engineering activities across 12 families
+- `registries/taxonomies/skill-types.yaml` — 7 capability kinds
+- `registries/taxonomies/relationship-semantics.yaml` — 16 relationship types with semantics
 - `schemas/skill.schema.json` — expanded with DESA facets
 - `standards/registry.yaml` — 24 standards with lifecycle state
 - `domains/{automotive,aerospace,industrial,robotics}/domain-profile.yaml` — domain profiles
@@ -32,16 +32,16 @@ repository review.
 ## Phase 1 — Taxonomy (In Progress)
 
 ### Domains
-16 domains defined in `taxonomies/domains.yaml` (existing).
+16 domains defined in `registries/taxonomies/domains.yaml` (existing).
 
 ### Activities
-30 activities defined in `taxonomies/activities.yaml` across 12 families.
+30 activities defined in `registries/taxonomies/activities.yaml` across 12 families.
 
 ### Capability kinds
-7 kinds defined in `taxonomies/skill-types.yaml`.
+7 kinds defined in `registries/taxonomies/skill-types.yaml`.
 
 ### Relationship semantics
-16 relationship types defined in `taxonomies/relationship-semantics.yaml`.
+16 relationship types defined in `registries/taxonomies/relationship-semantics.yaml`.
 
 ## Phase 2 — Metadata and validation (In Progress)
 

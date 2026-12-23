@@ -2,7 +2,7 @@
 
 ## MCP (coding agent / chat with MCP support)
 
-Add `clients/mcp.json` to your MCP configuration. Tools available:
+Add `integrations/clients/mcp.json` to your MCP configuration. Tools available:
 
 - `engage(domain, platform)` -- skill slice for the project
 - `run_plan(request, domain, platform)` -- plan-then-execute plan

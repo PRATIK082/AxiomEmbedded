@@ -5,7 +5,7 @@ AxiomEmbedded is a domain-neutral engineering platform. Treat this file as the r
 ## First-read order
 
 1. `README.md`
-2. `REPOSITORY_INVENTORY.md`
+2. `docs/REPOSITORY_INVENTORY.md`
 3. `docs/agents/working-agreement.md`
 4. `configs/project.yaml`
 5. The profile/workflow relevant to the current task
@@ -62,12 +62,12 @@ Autonomy is zoned by risk. The V&V boundary is the automation boundary.
 Keep repository knowledge in distinct layers so each has one owner and one update path:
 
 - `rules/` - enforceable rules and constraints.
-- `knowledge-base/` - reference material and domain facts.
+- `docs/knowledge-base/` - reference material and domain facts.
 - `skills/` - procedures and how-to guidance.
 - `agents/` - personas and role definitions.
 - `commands/` - slash-command entry points.
 - `workflows/` - end-to-end process definitions.
-- `hooks/` - safety gates and automation hooks.
+- `scripts/hooks/` - safety gates and automation hooks.
 - `tools/` - adapters and integrations.
 
 ## Deviation management

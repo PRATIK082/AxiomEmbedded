@@ -1,6 +1,6 @@
 """Apply P0 universal patterns to all skills that lack them.
 
-Patterns from deep research (ADOPTION_PLAN.md P0):
+Patterns from deep research (docs/ADOPTION_PLAN.md P0):
 - Impact tiers (CRITICAL/HIGH/MEDIUM/LOW) for rules
 - Copyright-safe standards references
 - Deviation management section

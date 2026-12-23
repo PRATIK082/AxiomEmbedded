@@ -21,7 +21,7 @@ launcher work in this phase confirms them against a pinned OpenCode.
   `/v2/docs` tree, `opencode pair` instead of `opencode web`-style
   flows). The v1 and v2 config/command surfaces must be assumed
   divergent until someone surveys `/v2/docs` the way this document
-  surveys v1. Record v2 support as future work in ROADMAP, not as
+  surveys v1. Record v2 support as future work in docs/ROADMAP.md, not as
   a Phase 2 deliverable.
 
 ## v2 support update (2026-10-25)

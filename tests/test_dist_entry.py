@@ -61,7 +61,7 @@ def test_mcp_client_config_has_no_absolute_cwd():
     import pathlib
 
     ROOT = pathlib.Path(__file__).resolve().parents[1]
-    data = json.loads((ROOT / "clients" / "mcp.json").read_text(encoding="utf-8"))
+    data = json.loads((ROOT / "integrations" / "clients" / "mcp.json").read_text(encoding="utf-8"))
     entry = data["mcpServers"]["axiom-embedded"]
     assert entry["args"] == ["-m", "axiom_cli", "mcp"]
     assert "cwd" not in entry, "absolute cwd breaks portability; set cwd at install time"
@@ -80,6 +80,6 @@ def test_wheel_builds_and_manifest_lists_content(tmp_path):
     assert list(tmp_path.glob("axiom_embedded-*.whl")), "wheel not built"
     manifest = (root / "MANIFEST.in").read_text(encoding="utf-8")
     for tree in ("skills", "agents", "registries", "schemas", "profiles",
-                 "workflows", "domains", "platforms", "configs", "clients"):
+                 "workflows", "domains", "platforms", "configs", "integrations/clients"):
         assert f"graft {tree}" in manifest, tree
         assert (root / tree).is_dir(), tree

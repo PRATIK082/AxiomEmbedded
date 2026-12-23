@@ -66,7 +66,7 @@ def detect_repo_signals(repo_root: str | pathlib.Path, routing: dict | None = No
         corpus_parts.append(" ".join(names[:200]))
     except Exception:
         pass
-    for readme in ("README.md", "AGENTS.md", "REPOSITORY_INVENTORY.md"):
+    for readme in ("README.md", "AGENTS.md", "docs/REPOSITORY_INVENTORY.md"):
         try:
             text = (root / readme).read_text(encoding="utf-8", errors="ignore")[:4000].lower()
             corpus_parts.append(text)

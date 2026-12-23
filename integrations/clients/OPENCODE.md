@@ -7,7 +7,7 @@ it enables inside OpenCode, and every command/tool with usage and use cases.
 Section 10 is the full taxonomy reference (domains, platforms, standards,
 OS/languages/technologies, agents, skills) with cross-links.
 
-> Cross-client matrix: `clients/MCP_CLIENTS.md`.
+> Cross-client matrix: `integrations/clients/MCP_CLIENTS.md`.
 > Contributor view of the skill system: `docs/SKILL_FRAMEWORK.md`,
 > `docs/skills/AUTHORING_GUIDE.md`, `docs/skills/GROUPS.md`.
 
@@ -363,9 +363,9 @@ Counts match the `0.2.0` tree (93 skills, 29 agents, 16 groups).
 
 ### 10.1 Domains
 
-Two levels: repo-wide domain overlays in [`../domains/`](../domains/) (policies,
+Two levels: repo-wide domain overlays in [`../../domains/`](../../domains/) (policies,
 profiles, reference content) and the per-skill `domain` facet in
-[`../skills/catalog.yaml`](../skills/catalog.yaml) that drives discovery.
+[`../../skills/catalog.yaml`](../../skills/catalog.yaml) that drives discovery.
 
 Repo domain overlays (15):
 
@@ -400,7 +400,7 @@ axiom install --client opencode --domains automotive,robotics
 
 ### 10.2 Platforms
 
-Platform overlays in [`../platforms/`](../platforms/) (27): compute
+Platform overlays in [`../../platforms/`](../../platforms/) (27): compute
 `arm-cortex-m/a/r`, `risc-v`, `tricore`, `rh850`, `powerpc`, `x86`, `xtensa`,
 `dsp`, `gpu`, `npu`, `fpga`, `mcu`, `mpu`, `soc`, `mpsoc`; OS/RTOS
 `bare-metal`, `freertos`, `zephyr`, `nuttx`, `embedded-linux`, `rtos`,
@@ -450,8 +450,8 @@ axiom compose "Design UDS diagnostics for a gateway ECU" --domain automotive --s
 
 ### 10.4 OS, languages, hardware, technologies
 
-`os` and `languages` are **profile-driven enums** (see [`../profiles/`](../profiles/),
-e.g. [`../profiles/automotive-mcu.yaml`](../profiles/automotive-mcu.yaml)):
+`os` and `languages` are **profile-driven enums** (see [`../../profiles/`](../../profiles/),
+e.g. [`../../profiles/automotive-mcu.yaml`](../../profiles/automotive-mcu.yaml)):
 
 | Axis | Values | Where it binds |
 |---|---|---|
@@ -463,7 +463,7 @@ e.g. [`../profiles/automotive-mcu.yaml`](../profiles/automotive-mcu.yaml)):
 
 ### 10.5 Agents (29)
 
-Contracts live in [`../agents/`](../agents/) (`AGENT.md` + `manifest.json`
+Contracts live in [`../../agents/`](../../agents/) (`AGENT.md` + `manifest.json`
 per agent); OpenCode copies go to `.opencode/agents/*.md`. Purpose quotes
 are verbatim from each manifest.
 
@@ -503,117 +503,117 @@ in its `manifest.json` (`git_push: false`, approval gates, ...).
 
 ### 10.6 Skills by group (93, 16 rule-based views)
 
-Groups are defined in [`../skills/groups.yaml`](../skills/groups.yaml) as
+Groups are defined in [`../../skills/groups.yaml`](../../skills/groups.yaml) as
 OR-of-AND match rules over id/domain/subdomain/tags/maturity -- **views, not
 folders** (a skill may appear in two groups). Full metadata per skill:
-[`../skills/catalog.yaml`](../skills/catalog.yaml); full text:
-[`../skills/`](../skills/). Maturity:  production .  beta .  experimental.
+[`../../skills/catalog.yaml`](../../skills/catalog.yaml); full text:
+[`../../skills/`](../../skills/). Maturity:  production .  beta .  experimental.
 `axiom engage --group <id>` / `axiom install --client opencode --groups <ids>`.
 
-**autosar-classic** (6): [autosar](../skills/autosar/SKILL.md)  .
-[axiom-autosar-classic-architecture](../skills/axiom-autosar-classic-architecture/SKILL.md)  .
-[axiom-autosar-classic-bsw-integration](../skills/axiom-autosar-classic-bsw-integration/SKILL.md)  .
-[axiom-autosar-com-stack](../skills/axiom-autosar-com-stack/SKILL.md)  .
-[axiom-autosar-os-config](../skills/axiom-autosar-os-config/SKILL.md)  .
-[axiom-autosar-rte-design](../skills/axiom-autosar-rte-design/SKILL.md) 
+**autosar-classic** (6): [autosar](../../skills/autosar/SKILL.md)  .
+[axiom-autosar-classic-architecture](../../skills/axiom-autosar-classic-architecture/SKILL.md)  .
+[axiom-autosar-classic-bsw-integration](../../skills/axiom-autosar-classic-bsw-integration/SKILL.md)  .
+[axiom-autosar-com-stack](../../skills/axiom-autosar-com-stack/SKILL.md)  .
+[axiom-autosar-os-config](../../skills/axiom-autosar-os-config/SKILL.md)  .
+[axiom-autosar-rte-design](../../skills/axiom-autosar-rte-design/SKILL.md) 
 
-**autosar-adaptive** (2): [automotive-middleware](../skills/automotive-middleware/SKILL.md)  .
-[axiom-autosar-adaptive-deployment](../skills/axiom-autosar-adaptive-deployment/SKILL.md) 
+**autosar-adaptive** (2): [automotive-middleware](../../skills/automotive-middleware/SKILL.md)  .
+[axiom-autosar-adaptive-deployment](../../skills/axiom-autosar-adaptive-deployment/SKILL.md) 
 
-**vehicle-networks** (4): [automotive-networks](../skills/automotive-networks/SKILL.md)  .
-[axiom-automotive-ethernet-someip](../skills/axiom-automotive-ethernet-someip/SKILL.md)  .
-[axiom-can-network-design](../skills/axiom-can-network-design/SKILL.md)  .
-[axiom-can-stack-integration](../skills/axiom-can-stack-integration/SKILL.md) 
+**vehicle-networks** (4): [automotive-networks](../../skills/automotive-networks/SKILL.md)  .
+[axiom-automotive-ethernet-someip](../../skills/axiom-automotive-ethernet-someip/SKILL.md)  .
+[axiom-can-network-design](../../skills/axiom-can-network-design/SKILL.md)  .
+[axiom-can-stack-integration](../../skills/axiom-can-stack-integration/SKILL.md) 
 
-**diagnostics** (3): [automotive-diagnostics](../skills/automotive-diagnostics/SKILL.md)  .
-[axiom-diagnostics-doip](../skills/axiom-diagnostics-doip/SKILL.md)  .
-[axiom-diagnostics-uds](../skills/axiom-diagnostics-uds/SKILL.md) 
+**diagnostics** (3): [automotive-diagnostics](../../skills/automotive-diagnostics/SKILL.md)  .
+[axiom-diagnostics-doip](../../skills/axiom-diagnostics-doip/SKILL.md)  .
+[axiom-diagnostics-uds](../../skills/axiom-diagnostics-uds/SKILL.md) 
 
-**safety-security** (6): [automotive-cybersecurity](../skills/automotive-cybersecurity/SKILL.md)  .
-[axiom-aerospace-defense-safety-review](../skills/axiom-aerospace-defense-safety-review/SKILL.md)  .
-[axiom-functional-safety](../skills/axiom-functional-safety/SKILL.md)  .
-[axiom-vehicle-cybersecurity](../skills/axiom-vehicle-cybersecurity/SKILL.md)  .
-[safety](../skills/safety/SKILL.md)  . [security](../skills/security/SKILL.md) 
+**safety-security** (6): [automotive-cybersecurity](../../skills/automotive-cybersecurity/SKILL.md)  .
+[axiom-aerospace-defense-safety-review](../../skills/axiom-aerospace-defense-safety-review/SKILL.md)  .
+[axiom-functional-safety](../../skills/axiom-functional-safety/SKILL.md)  .
+[axiom-vehicle-cybersecurity](../../skills/axiom-vehicle-cybersecurity/SKILL.md)  .
+[safety](../../skills/safety/SKILL.md)  . [security](../../skills/security/SKILL.md) 
 
-**adas** (3): [adas](../skills/adas/SKILL.md)  .
-[axiom-adas-perception-pipeline](../skills/axiom-adas-perception-pipeline/SKILL.md)  .
-[axiom-adas-validation](../skills/axiom-adas-validation/SKILL.md) 
+**adas** (3): [adas](../../skills/adas/SKILL.md)  .
+[axiom-adas-perception-pipeline](../../skills/axiom-adas-perception-pipeline/SKILL.md)  .
+[axiom-adas-validation](../../skills/axiom-adas-validation/SKILL.md) 
 
-**energy** (2): [axiom-bms-design](../skills/axiom-bms-design/SKILL.md)  .
-[axiom-bms-diagnostics](../skills/axiom-bms-diagnostics/SKILL.md) 
+**energy** (2): [axiom-bms-design](../../skills/axiom-bms-design/SKILL.md)  .
+[axiom-bms-diagnostics](../../skills/axiom-bms-diagnostics/SKILL.md) 
 
-**software-defined-vehicle** (5): [automotive-body](../skills/automotive-body/SKILL.md)  .
-[automotive-cockpit](../skills/automotive-cockpit/SKILL.md)  .
-[automotive-ota](../skills/automotive-ota/SKILL.md)  .
-[axiom-v2x-communication](../skills/axiom-v2x-communication/SKILL.md)  .
-[axiom-zonal-architecture](../skills/axiom-zonal-architecture/SKILL.md) 
+**software-defined-vehicle** (5): [automotive-body](../../skills/automotive-body/SKILL.md)  .
+[automotive-cockpit](../../skills/automotive-cockpit/SKILL.md)  .
+[automotive-ota](../../skills/automotive-ota/SKILL.md)  .
+[axiom-v2x-communication](../../skills/axiom-v2x-communication/SKILL.md)  .
+[axiom-zonal-architecture](../../skills/axiom-zonal-architecture/SKILL.md) 
 
-**release-process** (15): [automotive-coding](../skills/automotive-coding/SKILL.md)  .
-[automotive-spice](../skills/automotive-spice/SKILL.md)  .
-[automotive-vcycle](../skills/automotive-vcycle/SKILL.md)  .
-[axiom-automotive-release-readiness](../skills/axiom-automotive-release-readiness/SKILL.md)  .
-[change-impact](../skills/change-impact/SKILL.md)  .
-[configuration-management](../skills/configuration-management/SKILL.md)  .
-[documentation](../skills/documentation/SKILL.md)  . [evidence](../skills/evidence/SKILL.md)  .
-[legacy-recovery](../skills/legacy-recovery/SKILL.md)  .
-[project-audit](../skills/project-audit/SKILL.md)  . [release](../skills/release/SKILL.md)  .
-[requirements](../skills/requirements/SKILL.md)  .
-[requirements-traceability](../skills/requirements-traceability/SKILL.md)  .
-[traceability](../skills/traceability/SKILL.md)  . [validation](../skills/validation/SKILL.md) 
+**release-process** (15): [automotive-coding](../../skills/automotive-coding/SKILL.md)  .
+[automotive-spice](../../skills/automotive-spice/SKILL.md)  .
+[automotive-vcycle](../../skills/automotive-vcycle/SKILL.md)  .
+[axiom-automotive-release-readiness](../../skills/axiom-automotive-release-readiness/SKILL.md)  .
+[change-impact](../../skills/change-impact/SKILL.md)  .
+[configuration-management](../../skills/configuration-management/SKILL.md)  .
+[documentation](../../skills/documentation/SKILL.md)  . [evidence](../../skills/evidence/SKILL.md)  .
+[legacy-recovery](../../skills/legacy-recovery/SKILL.md)  .
+[project-audit](../../skills/project-audit/SKILL.md)  . [release](../../skills/release/SKILL.md)  .
+[requirements](../../skills/requirements/SKILL.md)  .
+[requirements-traceability](../../skills/requirements-traceability/SKILL.md)  .
+[traceability](../../skills/traceability/SKILL.md)  . [validation](../../skills/validation/SKILL.md) 
 
-**embedded-core** (25): [ai-validation](../skills/ai-validation/SKILL.md)  .
-[axiom-embedded-firmware-bringup](../skills/axiom-embedded-firmware-bringup/SKILL.md)  .
-[axiom-hil-test-planning](../skills/axiom-hil-test-planning/SKILL.md)  .
-[axiom-memory-and-performance-analysis](../skills/axiom-memory-and-performance-analysis/SKILL.md)  .
-[axiom-rtos-architecture](../skills/axiom-rtos-architecture/SKILL.md)  .
-[axiom-test-automation](../skills/axiom-test-automation/SKILL.md)  .
-[axiom-trace-analysis](../skills/axiom-trace-analysis/SKILL.md)  .
-[bare-metal](../skills/bare-metal/SKILL.md)  . [bootloader](../skills/bootloader/SKILL.md)  .
-[debugging](../skills/debugging/SKILL.md)  . [drivers](../skills/drivers/SKILL.md)  .
-[edge-ai](../skills/edge-ai/SKILL.md)  . [embedded-c](../skills/embedded-c/SKILL.md)  .
-[embedded-cpp](../skills/embedded-cpp/SKILL.md)  .
-[embedded-linux](../skills/embedded-linux/SKILL.md)  .
-[fault-injection](../skills/fault-injection/SKILL.md)  .
-[hardware-architecture](../skills/hardware-architecture/SKILL.md)  .
-[hardware-bringup](../skills/hardware-bringup/SKILL.md)  . [mcu](../skills/mcu/SKILL.md)  .
-[mpsoc](../skills/mpsoc/SKILL.md)  . [mpu](../skills/mpu/SKILL.md)  .
-[performance](../skills/performance/SKILL.md)  . [rtos](../skills/rtos/SKILL.md)  .
-[rust-embedded](../skills/rust-embedded/SKILL.md)  . [soc](../skills/soc/SKILL.md) 
+**embedded-core** (25): [ai-validation](../../skills/ai-validation/SKILL.md)  .
+[axiom-embedded-firmware-bringup](../../skills/axiom-embedded-firmware-bringup/SKILL.md)  .
+[axiom-hil-test-planning](../../skills/axiom-hil-test-planning/SKILL.md)  .
+[axiom-memory-and-performance-analysis](../../skills/axiom-memory-and-performance-analysis/SKILL.md)  .
+[axiom-rtos-architecture](../../skills/axiom-rtos-architecture/SKILL.md)  .
+[axiom-test-automation](../../skills/axiom-test-automation/SKILL.md)  .
+[axiom-trace-analysis](../../skills/axiom-trace-analysis/SKILL.md)  .
+[bare-metal](../../skills/bare-metal/SKILL.md)  . [bootloader](../../skills/bootloader/SKILL.md)  .
+[debugging](../../skills/debugging/SKILL.md)  . [drivers](../../skills/drivers/SKILL.md)  .
+[edge-ai](../../skills/edge-ai/SKILL.md)  . [embedded-c](../../skills/embedded-c/SKILL.md)  .
+[embedded-cpp](../../skills/embedded-cpp/SKILL.md)  .
+[embedded-linux](../../skills/embedded-linux/SKILL.md)  .
+[fault-injection](../../skills/fault-injection/SKILL.md)  .
+[hardware-architecture](../../skills/hardware-architecture/SKILL.md)  .
+[hardware-bringup](../../skills/hardware-bringup/SKILL.md)  . [mcu](../../skills/mcu/SKILL.md)  .
+[mpsoc](../../skills/mpsoc/SKILL.md)  . [mpu](../../skills/mpu/SKILL.md)  .
+[performance](../../skills/performance/SKILL.md)  . [rtos](../../skills/rtos/SKILL.md)  .
+[rust-embedded](../../skills/rust-embedded/SKILL.md)  . [soc](../../skills/soc/SKILL.md) 
 
-**testing-verification** (9): [axiom-hil-test-planning](../skills/axiom-hil-test-planning/SKILL.md)  .
-[axiom-static-analysis-triage](../skills/axiom-static-analysis-triage/SKILL.md)  .
-[axiom-test-automation](../skills/axiom-test-automation/SKILL.md)  .
-[coverage](../skills/coverage/SKILL.md)  .
-[integration-test](../skills/integration-test/SKILL.md)  .
-[simulation](../skills/simulation/SKILL.md)  . [system-test](../skills/system-test/SKILL.md)  .
-[test-automation](../skills/test-automation/SKILL.md)  . [unit-test](../skills/unit-test/SKILL.md) 
+**testing-verification** (9): [axiom-hil-test-planning](../../skills/axiom-hil-test-planning/SKILL.md)  .
+[axiom-static-analysis-triage](../../skills/axiom-static-analysis-triage/SKILL.md)  .
+[axiom-test-automation](../../skills/axiom-test-automation/SKILL.md)  .
+[coverage](../../skills/coverage/SKILL.md)  .
+[integration-test](../../skills/integration-test/SKILL.md)  .
+[simulation](../../skills/simulation/SKILL.md)  . [system-test](../../skills/system-test/SKILL.md)  .
+[test-automation](../../skills/test-automation/SKILL.md)  . [unit-test](../../skills/unit-test/SKILL.md) 
 
-**robotics** (2): [axiom-robotics-system-integration](../skills/axiom-robotics-system-integration/SKILL.md)  .
-[robotics](../skills/robotics/SKILL.md) 
+**robotics** (2): [axiom-robotics-system-integration](../../skills/axiom-robotics-system-integration/SKILL.md)  .
+[robotics](../../skills/robotics/SKILL.md) 
 
-**industrial** (1): [axiom-industrial-control-review](../skills/axiom-industrial-control-review/SKILL.md) 
+**industrial** (1): [axiom-industrial-control-review](../../skills/axiom-industrial-control-review/SKILL.md) 
 
-**aerospace-defense** (1): [axiom-aerospace-defense-safety-review](../skills/axiom-aerospace-defense-safety-review/SKILL.md) 
+**aerospace-defense** (1): [axiom-aerospace-defense-safety-review](../../skills/axiom-aerospace-defense-safety-review/SKILL.md) 
 
-**architecture** (5): [architecture](../skills/architecture/SKILL.md)  .
-[axiom-architecture-decision-records](../skills/axiom-architecture-decision-records/SKILL.md)  .
-[axiom-interface-contract-design](../skills/axiom-interface-contract-design/SKILL.md)  .
-[axiom-platform-architecture-review](../skills/axiom-platform-architecture-review/SKILL.md)  .
-[software-architecture](../skills/software-architecture/SKILL.md) 
+**architecture** (5): [architecture](../../skills/architecture/SKILL.md)  .
+[axiom-architecture-decision-records](../../skills/axiom-architecture-decision-records/SKILL.md)  .
+[axiom-interface-contract-design](../../skills/axiom-interface-contract-design/SKILL.md)  .
+[axiom-platform-architecture-review](../../skills/axiom-platform-architecture-review/SKILL.md)  .
+[software-architecture](../../skills/software-architecture/SKILL.md) 
 
-**ways-of-working** (7): [axiom-embedded-cicd](../skills/axiom-embedded-cicd/SKILL.md)  .
-[axiom-technical-debt-assessment](../skills/axiom-technical-debt-assessment/SKILL.md)  .
-[build-system](../skills/build-system/SKILL.md)  . [code-review](../skills/code-review/SKILL.md)  .
-[feature-development](../skills/feature-development/SKILL.md)  .
-[implementation](../skills/implementation/SKILL.md)  .
-[static-analysis](../skills/static-analysis/SKILL.md) 
+**ways-of-working** (7): [axiom-embedded-cicd](../../skills/axiom-embedded-cicd/SKILL.md)  .
+[axiom-technical-debt-assessment](../../skills/axiom-technical-debt-assessment/SKILL.md)  .
+[build-system](../../skills/build-system/SKILL.md)  . [code-review](../../skills/code-review/SKILL.md)  .
+[feature-development](../../skills/feature-development/SKILL.md)  .
+[implementation](../../skills/implementation/SKILL.md)  .
+[static-analysis](../../skills/static-analysis/SKILL.md) 
 
 Skill-to-skill links (`related_skills` / `extends` / `sub_skills` /
 domain & platform overlays) live in the same
-[`catalog.yaml`](../skills/catalog.yaml) -- single source, edited via
+[`catalog.yaml`](../../skills/catalog.yaml) -- single source, edited via
 `axiom skills link --set`, enforced by `axiom skills validate`. Adding a
-group = one rule block in [`groups.yaml`](../skills/groups.yaml), no folder
-moves. Rule semantics: [`../docs/skills/GROUPS.md`](../docs/skills/GROUPS.md).
+group = one rule block in [`groups.yaml`](../../skills/groups.yaml), no folder
+moves. Rule semantics: [`../../docs/skills/GROUPS.md`](../../docs/skills/GROUPS.md).
 
 ### 10.7 How the facets connect (cross-link map)
 
@@ -629,17 +629,17 @@ request --engage(domain, platform, group, limit)--> skills + profiles + context_
 ```
 
 Entry points per role: OpenCode user -> S4-S6 of this doc; skill author ->
-[`../docs/skills/AUTHORING_GUIDE.md`](../docs/skills/AUTHORING_GUIDE.md);
+[`../../docs/skills/AUTHORING_GUIDE.md`](../../docs/skills/AUTHORING_GUIDE.md);
 parallel-agent teams ->
-[`../docs/skills/MULTI_AGENT_WORKFLOW.md`](../docs/skills/MULTI_AGENT_WORKFLOW.md);
-framework standard -> [`../docs/SKILL_FRAMEWORK.md`](../docs/SKILL_FRAMEWORK.md).
+[`../../docs/skills/MULTI_AGENT_WORKFLOW.md`](../../docs/skills/MULTI_AGENT_WORKFLOW.md);
+framework standard -> [`../../docs/SKILL_FRAMEWORK.md`](../../docs/SKILL_FRAMEWORK.md).
 
 ## 11. Troubleshooting
 
 | Symptom | Fix |
 |---|---|
 | `opencode mcp list` lacks `axiom-embedded` | Re-run `axiom install --client opencode [--global]`; check `opencode.json` has `mcp.axiom-embedded` |
-| `axiom: command not found` | `pipx install axiom-embedded`, or use `python -m axiom_cli ...` everywhere (incl. MCP fallback in `clients/mcp.json`) |
+| `axiom: command not found` | `pipx install axiom-embedded`, or use `python -m axiom_cli ...` everywhere (incl. MCP fallback in `integrations/clients/mcp.json`) |
 | `/axiom-*` doesn't autocomplete | `.opencode/commands/` missing -> re-install (project scope); global installs don't provide per-project commands |
 | Agent sees all 93 skills (noisy) | Re-install with `--domains`/`--groups`, or start sessions with `engage --limit` |
 | `skills apply` reports STALE/FAIL | Read the named step/file, fix the source (never hand-edit `registries/` or mirrors), re-run |

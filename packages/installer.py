@@ -273,7 +273,7 @@ def install_client(client: str, dest: pathlib.Path, home: pathlib.Path,
 
     elif client == "copilot":
         if is_global:
-            notes.append("Copilot has no global instruction file: configure the MCP server in your editor (.vscode/mcp.json, entry in clients/mcp.json) and keep instructions per repository")
+            notes.append("Copilot has no global instruction file: configure the MCP server in your editor (.vscode/mcp.json, entry in integrations/clients/mcp.json) and keep instructions per repository")
         else:
             if source is not None:
                 target = dest / ".github" / "copilot-instructions.md"
@@ -283,7 +283,7 @@ def install_client(client: str, dest: pathlib.Path, home: pathlib.Path,
                     written.append(".github/copilot-instructions.md")
                 else:
                     skipped.append(".github/copilot-instructions.md")
-            notes.append("for MCP in VS Code, copy clients/mcp.json to .vscode/mcp.json (see clients/COPILOT.md)")
+            notes.append("for MCP in VS Code, copy integrations/clients/mcp.json to .vscode/mcp.json (see integrations/clients/COPILOT.md)")
             notes.append("same files serve GitHub Copilot Coding Agent / Agent Mode (repo-scoped instructions + MCP)")
 
     elif client == "cursor":
@@ -310,7 +310,7 @@ def install_client(client: str, dest: pathlib.Path, home: pathlib.Path,
         cfg = (home if is_global else dest) / ".aider.conf.yml"
         if cfg.exists():
             skipped.append(".aider.conf.yml")
-            notes.append("existing .aider.conf.yml kept: add an mcp-servers entry pointing at `axiom mcp` (see clients/MCP_CLIENTS.md)")
+            notes.append("existing .aider.conf.yml kept: add an mcp-servers entry pointing at `axiom mcp` (see integrations/clients/MCP_CLIENTS.md)")
         else:
             cfg.write_text(_yaml.safe_dump({"mcp-servers": {
                 "axiom-embedded": {"command": server["command"], "args": server["args"]}}},
@@ -322,7 +322,7 @@ def install_client(client: str, dest: pathlib.Path, home: pathlib.Path,
         cfg = home / ".config" / "kilo" / "kilo.jsonc" if is_global else dest / ".kilo" / "kilo.jsonc"
         if cfg.exists():
             skipped.append(".kilo/kilo.jsonc")
-            notes.append("existing .kilo/kilo.jsonc kept (JSONC comments are not machine-mergeable): add an mcp entry pointing at `axiom mcp` (see clients/MCP_CLIENTS.md)")
+            notes.append("existing .kilo/kilo.jsonc kept (JSONC comments are not machine-mergeable): add an mcp entry pointing at `axiom mcp` (see integrations/clients/MCP_CLIENTS.md)")
         else:
             cfg.parent.mkdir(parents=True, exist_ok=True)
             cfg.write_text(json.dumps({"mcp": {"axiom-embedded": {
@@ -489,7 +489,7 @@ def uninstall_client(client: str, dest: pathlib.Path, home: pathlib.Path,
             _expected_kilo_jsonc(), kept, removed, notes,
             "add an mcp entry pointing at `axiom mcp` to re-install")
     elif client == "copilot":
-        notes.append("remove .vscode/mcp.json entry manually if you added one (see clients/COPILOT.md)")
+        notes.append("remove .vscode/mcp.json entry manually if you added one (see integrations/clients/COPILOT.md)")
     return {"client": client, "scope": "global" if is_global else "project",
             "action": "uninstall", "removed": removed, "kept": kept, "notes": notes}
 
@@ -517,7 +517,7 @@ def _uninstall_hand_managed(path: pathlib.Path, expected: str, kept: list[str],
         removed.append(f"{path}#removed")
     else:
         kept.append(f"{path}#kept-divergent")
-        notes.append(f"{path} was hand-edited; kept. {reinstall_hint} (see clients/MCP_CLIENTS.md)")
+        notes.append(f"{path} was hand-edited; kept. {reinstall_hint} (see integrations/clients/MCP_CLIENTS.md)")
     return kept, removed
 
 

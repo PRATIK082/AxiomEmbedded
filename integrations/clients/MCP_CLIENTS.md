@@ -20,7 +20,7 @@ Fallback: `{"command": "python", "args": ["-m", "axiom_cli", "mcp"]}`.
 | claude (Claude Code) | `.mcp.json` + `.claude/` | `~/.claude.json` + `~/.claude/` | yes (agents/skills) |
 | codex | `.codex/config.toml` | `~/.codex/config.toml` | no (reads AGENTS.md) |
 | gemini (Gemini CLI) | `.gemini/settings.json` + `GEMINI.md` | `~/.gemini/` | instruction file only |
-| copilot (VS Code / Coding Agent / Agent Mode) | `.github/copilot-instructions.md` (+`.vscode/mcp.json`, see `clients/COPILOT.md`) | n/a (per-repo) | instruction file only |
+| copilot (VS Code / Coding Agent / Agent Mode) | `.github/copilot-instructions.md` (+`.vscode/mcp.json`, see `integrations/clients/COPILOT.md`) | n/a (per-repo) | instruction file only |
 | cursor | `.cursor/mcp.json` | `~/.cursor/mcp.json` | no (runtime via MCP) |
 | cline | `.cline/mcp.json` | `~/.cline/mcp.json` | no (runtime via MCP) |
 | aider | `.aider.conf.yml` | `~/.aider.conf.yml` | no (runtime via MCP) |
@@ -32,7 +32,7 @@ Clients that copy no skill files still get full skill access: `search_skills`,
 
 Two more tools work the same manual way (runtime discovery, no installer
 branch yet -- config paths unverified, see doc): OpenClaw and Hermes,
-documented in `clients/OPENCLAW_HERMES.md`.
+documented in `integrations/clients/OPENCLAW_HERMES.md`.
 
 ## Manual fallback -- Aider
 

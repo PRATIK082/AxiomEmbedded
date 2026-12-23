@@ -19,8 +19,8 @@ def _desa_taxonomies() -> dict:
     if _DESA_CACHE.get("ok"):
         return _DESA_CACHE
     try:
-        acts = yaml.safe_load((ROOT / "taxonomies" / "activities.yaml").read_text(encoding="utf-8")) or {}
-        kinds = yaml.safe_load((ROOT / "taxonomies" / "skill-types.yaml").read_text(encoding="utf-8")) or {}
+        acts = yaml.safe_load((ROOT / "registries" / "taxonomies" / "activities.yaml").read_text(encoding="utf-8")) or {}
+        kinds = yaml.safe_load((ROOT / "registries" / "taxonomies" / "skill-types.yaml").read_text(encoding="utf-8")) or {}
         regs = yaml.safe_load((ROOT / "standards" / "registry.yaml").read_text(encoding="utf-8")) or {}
     except Exception:
         _DESA_CACHE["ok"] = True
@@ -122,7 +122,7 @@ def validate_all(catalog_path: pathlib.Path | None = None) -> dict:
         pg_warnings = []
         # Version compatibility: catalog version should match SKILL.md version.
         # Catalog versions are known registry debt across the repo
-        # (PENDING_FEATURES.md: "No version compatibility check (catalog vs
+        # (docs/PENDING_FEATURES.md: "No version compatibility check (catalog vs
         # SKILL.md)"), so a mismatch is reported as a warning until the catalog
         # is regenerated. It must still run: before this fix pg_errors was used
         # before assignment, the NameError was swallowed, and the check never ran.

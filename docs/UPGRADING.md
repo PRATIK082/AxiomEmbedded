@@ -21,7 +21,7 @@ Existing AxiomEmbedded  profiles, rules, skills and workflows can be treated as 
 | AxiomEmbedded  | AxiomEmbedded |
 |---|---|
 | `framework/schemas` | `schemas/` |
-| `framework/taxonomy` | `taxonomies/` |
+| `framework/taxonomy` | `registries/taxonomies/` |
 | `domains/*` | `domains/*` + `profiles/*` |
 | `skills/*` | `skills/*` |
 | `rulesets/*` | `rules/` |

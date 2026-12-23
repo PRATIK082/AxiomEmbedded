@@ -29,4 +29,4 @@ Expose exactly five interfaces, all backed by one implementation
   MCP/REST/A2A agreement on the automotive/mcu slice.
 - Approval gates travel inside every plan payload; clients cannot bypass them
   through a thinner interface.
-- Client quirks live in `clients/` docs, never in platform code.
+- Client quirks live in `integrations/clients/` docs, never in platform code.

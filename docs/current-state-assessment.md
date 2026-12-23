@@ -10,6 +10,6 @@ Snapshot: 2026-12-05.
   standards, artifact types, MCP tools, risk level and review requirement.
 - Framework code: `packages/skills` (registry/loader/validator/runner),
   `axiom_cli`, `axiom_mcp`.
-- Open gaps and future work are tracked in `PENDING_FEATURES.md` and
-  `ROADMAP.md`. Machine-readable counts should be refreshed from
+- Open gaps and future work are tracked in `docs/PENDING_FEATURES.md` and
+  `docs/ROADMAP.md`. Machine-readable counts should be refreshed from
   `skills/catalog.yaml`.

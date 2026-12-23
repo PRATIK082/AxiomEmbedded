@@ -41,7 +41,7 @@ def test_cli_version_matches_version_file():
 def test_manifest_grafts_content_trees():
     manifest = (ROOT / "MANIFEST.in").read_text(encoding="utf-8")
     for tree in ("skills", "agents", "registries", "schemas", "profiles",
-                 "workflows", "domains", "platforms", "configs", "clients"):
+                 "workflows", "domains", "platforms", "configs", "integrations/clients"):
         assert f"graft {tree}" in manifest, tree
         assert (ROOT / tree).is_dir(), tree
 

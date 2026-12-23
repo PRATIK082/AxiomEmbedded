@@ -34,9 +34,9 @@ consumer, marine, medical, rail, semiconductor, space, telecom
 
 ## Taxonomies
 
-- `taxonomies/activities.yaml` — 30 engineering activities across 12 families
-- `taxonomies/skill-types.yaml` — 7 capability kinds
-- `taxonomies/relationship-semantics.yaml` — 16 relationship types
+- `registries/taxonomies/activities.yaml` — 30 engineering activities across 12 families
+- `registries/taxonomies/skill-types.yaml` — 7 capability kinds
+- `registries/taxonomies/relationship-semantics.yaml` — 16 relationship types
 
 ## Standards registry
 

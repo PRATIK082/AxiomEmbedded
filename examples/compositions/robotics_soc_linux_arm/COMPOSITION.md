@@ -7,8 +7,8 @@ computed live, not snapshotted.
 | Dimension | Choice | Canonical source |
 |-----------|--------|------------------|
 | Domain | robotics | `domains/robotics/` |
-| Technology | SoC | `technologies/soc/LAYER.md` -> `skills/soc/` |
-| OS | embedded Linux + ROS 2 | `os/embedded-linux/LAYER.md`, `os/ros2/LAYER.md` |
+| Technology | SoC | `platforms/technologies/soc/LAYER.md` -> `skills/soc/` |
+| OS | embedded Linux + ROS 2 | `platforms/os/embedded-linux/LAYER.md`, `platforms/os/ros2/LAYER.md` |
 | Platform | ARM Cortex-A | `platforms/arm-cortex-a/` |
 
 ## Engage
