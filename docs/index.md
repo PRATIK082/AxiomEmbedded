@@ -34,6 +34,8 @@ AxiomEmbedded supports work from early requirements through architecture, implem
 
 The skill catalogue currently contains 230 `axiom-*` entries and 62 legacy-compatible entries. Each skill has its own maturity status; experimental and beta skills should be reviewed for suitability before being used in a production engineering workflow.
 
+For a guided map of the repository folders, see [Repository structure](STRUCTURE.md).
+
 ## Architecture at a glance
 
 ```mermaid
@@ -70,7 +72,7 @@ axiom install --client copilot
 axiom install --client claude
 ```
 
-AxiomEmbedded also supports Codex, Gemini CLI, Cursor, Cline, Aider, Kilo Code and OpenHands. See the [client compatibility guide](https://github.com/PRATIK082/AxiomEmbedded/blob/main/clients/MCP_CLIENTS.md).
+AxiomEmbedded also supports Codex, Gemini CLI, Cursor, Cline, Aider, Kilo Code and OpenHands. See the [client compatibility guide](https://github.com/PRATIK082/AxiomEmbedded/blob/main/integrations/clients/MCP_CLIENTS.md).
 
 ### Explore skills
 
@@ -103,7 +105,7 @@ python scripts/skill_pipeline.py --check
 python -m pytest -q
 ```
 
-Contributions are welcome across skills, agents, domains, platforms, workflows and integrations. Start with the [Contributing Guide](https://github.com/PRATIK082/AxiomEmbedded/blob/main/CONTRIBUTING.md), review the [Roadmap](https://github.com/PRATIK082/AxiomEmbedded/blob/main/ROADMAP.md), or [open an issue](https://github.com/PRATIK082/AxiomEmbedded/issues/new/choose).
+Contributions are welcome across skills, agents, domains, platforms, workflows and integrations. Start with the [Contributing Guide](https://github.com/PRATIK082/AxiomEmbedded/blob/main/CONTRIBUTING.md), review the [Roadmap](https://github.com/PRATIK082/AxiomEmbedded/blob/main/docs/ROADMAP.md), or [open an issue](https://github.com/PRATIK082/AxiomEmbedded/issues/new/choose).
 
 !!! warning "Engineering assurance boundary"
     AxiomEmbedded provides engineering guidance and automation. Passing a check is not proof of safety, security, airworthiness, regulatory compliance or certification. Applicable standards, editions, independence and evidence must be established by the adopting project with qualified personnel.

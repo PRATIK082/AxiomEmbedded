@@ -23,7 +23,7 @@ One implementation, five interfaces, zero new dependencies (stdlib + PyYAML):
   `/v1/skills/{id}`, `/v1/profiles`, `/.well-known/agent.json` card;
   `POST /v1/engage`, `/v1/run`, `/v1/a2a/tasks` (task envelope).
 - CLI: `axiom mcp` (stdio server), `axiom serve --port` (default 8931).
-- Clients: `clients/mcp.json`, `clients/COPILOT.md`, `clients/CURSOR.md`
+- Clients: `integrations/clients/mcp.json`, `integrations/clients/COPILOT.md`, `integrations/clients/CURSOR.md`
   (also covers VS Code/Claude/OpenCode/Codex), `docs/client-matrix.md`.
 
 ## Consequences

@@ -1,0 +1,57 @@
+# IoT domain profile
+# SPDX-License-Identifier: Apache-2.0
+
+domain: iot
+version: '1.0.0'
+title: Internet of Things engineering domain
+
+description: >
+  Connected-device engineering covering constrained sensors, gateways,
+  edge intelligence and cloud-managed fleets. Applicable standards include
+  IEC 62443, CERT C and MISRA C, with radio and ecosystem specifications
+  (Matter, Thread, Zigbee, LoRaWAN) treated as metadata-only references.
+
+applicable_standards:
+  - iec-62443
+  - sei-cert-c
+  - misra-c
+  - iec-61508
+
+skill_families:
+  coding:
+    - axiom-edge-ml-inference-integration
+    - axiom-ml-data-operations
+    - axiom-iot-connectivity-stack
+  architecture:
+    - axiom-cloud-device-management
+  assurance:
+    - axiom-ota-fleet-management
+  security:
+    - security
+
+engineering_process_map:
+  phases:
+    - requirements-analysis
+    - requirements-allocation
+    - architecture
+    - detailed-design
+    - implementation
+    - unit-verification
+    - integration-verification
+    - system-verification
+    - validation
+  gates:
+    - requirements-review
+    - architecture-review
+    - design-review
+    - implementation-review
+    - verification-review
+    - validation-review
+    - release-review
+
+risk_classes: [low, medium, high, critical]
+safety_critical: false
+security_critical: true
+
+platforms: [mcu, mpu, embedded-linux, rtos, bare-metal]
+languages: [c, cpp, python]

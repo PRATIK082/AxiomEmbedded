@@ -18,8 +18,15 @@ platforms: [mcu, mpu, soc]
 axiom:
   dotted_name: axiom.platform.evidence_loop_production_gate
   domain: all
+  subdomain: all
+  category: assessment
   maturity: experimental
+  owner: axiom-embedded
+  tags: [skill]
   related_skills: []
+  checklists: [checklists/review.yaml]
+  templates: [templates/evidence-loop-record.template.md]
+  scripts: [scripts/validate.py]
   lifecycle: [verify, evidence, release]
   standards: []
   artifact_types: [loop state, experiment log, claim audit report, production gate record, evidence package]

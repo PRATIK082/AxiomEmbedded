@@ -12,5 +12,6 @@ load only when the file being changed matches one of their globs:
     rules.matching_groups("skills/demo/SKILL.md")
 
 `packages/rules.py` loads and validates the groups; a group without
-`applies_to` is rejected.
+`applies_to` is rejected. `registries/rules.json` lists the group ids; keep it
+in sync when adding a rule group.
 

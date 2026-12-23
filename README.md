@@ -129,7 +129,7 @@ axiom install --client opencode --domains automotive,robotics
 axiom install --client opencode --groups diagnostics,safety-security
 ```
 
-See [AI client compatibility](clients/MCP_CLIENTS.md) and the [OpenCode guide](clients/OPENCODE.md).
+See [AI client compatibility](integrations/clients/MCP_CLIENTS.md) and the [OpenCode guide](integrations/clients/OPENCODE.md).
 
 ## Explore the skill framework
 
@@ -189,9 +189,9 @@ New skills and capabilities should include machine-readable metadata, clear inpu
 - [Skill framework](docs/SKILL_FRAMEWORK.md)
 - [Skill authoring](docs/skills/AUTHORING_GUIDE.md)
 - [Skill groups](docs/skills/GROUPS.md)
-- [OpenCode integration](clients/OPENCODE.md)
-- [Roadmap](ROADMAP.md)
-- [Pending features and launch checklist](PENDING_FEATURES.md)
+- [OpenCode integration](integrations/clients/OPENCODE.md)
+- [Roadmap](docs/ROADMAP.md)
+- [Pending features and launch checklist](docs/PENDING_FEATURES.md)
 - [Security policy](SECURITY.md)
 - [Contributing](CONTRIBUTING.md)
 

@@ -11,7 +11,7 @@ Extensible, agent-neutral skill framework for AxiomEmbedded. Skills are authored
 - `skills/<id>/manifest.yaml` -- packaging and machine-readable facets.
 - `skills/_templates/` -- skill, checklist, test-plan, traceability and script templates.
 - `packages/skills/{registry,loader,validator,runner}.py` -- framework core.
-- `scripts/{validate_skills,create_skill,scaffold_axiom_skills,extend_catalog,sync_skill_index}.py` -- authoring and index tooling.
+- `scripts/{validate_skills,create_skill,scaffold_axiom_skills,sync_skill_index}.py` -- authoring and index tooling.
 
 The current registry records 69 production, 4 beta and 219 experimental skills. These labels describe package maturity only; they do not indicate product certification or compliance. Check the individual skill manifest and evaluation material before relying on a skill for a project.
 

@@ -46,6 +46,32 @@ def test_empty_prompt_gives_full_chain_over_all_axes():
     assert mind["axes"]["hardware"] == "arm-cortex-m"
 
 
+PHASE_H_SKILLS = [
+    "axiom-board-profiles-pin-planning", "axiom-bom-mechanical-enclosure",
+    "axiom-cloud-device-management", "axiom-edge-ml-inference-integration",
+    "axiom-evidence-loop-production-gate", "axiom-framework-micropython",
+    "axiom-framework-pico-sdk", "axiom-framework-stm32cube",
+    "axiom-handoff-bundle-verifier", "axiom-ml-data-operations",
+    "axiom-modbus-register-map-lifecycle", "axiom-ota-fleet-management",
+    "axiom-power-budget-rail-design", "axiom-renode-model-fidelity",
+    "axiom-rpc-ipc-protocol-design",
+]
+
+
+def test_phase_h_skills_are_stage_candidates():
+    from packages.compose.mindmap import STAGES
+
+    candidates = {skill for _, skills in STAGES for skill in skills}
+    assert set(PHASE_H_SKILLS) <= candidates
+
+
+def test_phase_h_framework_placed_in_implementation():
+    mind = axiom_sdk.compose_mindmap("implement STM32Cube firmware and test it",
+                                     platform="mcu")
+    impl = next(link for link in mind["chain"] if link["stage"] == "implementation")
+    assert "axiom-framework-stm32cube" in impl["skills"]
+
+
 def test_cli_mcp_agree_with_sdk():
     expected = axiom_sdk.compose_mindmap(PROMPT, domain="automotive",
                                          platform="autosar-classic")

@@ -165,5 +165,9 @@ def test_toolchain_analysis_and_hardware_tools():
     assert serial["status"] == "dry-run" and serial["port"] == "COM1"
     flash = _call("flash", {"firmware": "fw.bin", "dry_run": True})["result"]
     assert flash["status"] == "dry-run" and flash["firmware"] == "fw.bin"
+    assert flash["command"][0] == "openocd"
+    uf2 = _call("flash", {"tool": "picotool-uf2", "firmware": "fw.uf2",
+                          "dry_run": True})["result"]
+    assert uf2["tool"] == "picotool-uf2" and "load" in uf2["command"]
     assert _call("coverage", {"tool": "nope"})["result"]["status"] == "error"
     assert _call("static", {"tool": "nope"})["result"]["status"] == "error"

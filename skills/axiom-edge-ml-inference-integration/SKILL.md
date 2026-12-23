@@ -19,8 +19,15 @@ platforms: [mcu, mpu, soc]
 axiom:
   dotted_name: axiom.platform.ml.edge_inference_integration
   domain: all
+  subdomain: all
+  category: implementation
   maturity: experimental
+  owner: axiom-embedded
+  tags: [skill]
   related_skills: []
+  checklists: [checklists/review.yaml]
+  templates: [templates/integration-record.template.md]
+  scripts: [scripts/validate.py]
   lifecycle: [plan, implement, verify, evidence]
   standards: []
   artifact_types:

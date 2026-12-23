@@ -1,9 +1,9 @@
 # AxiomEmbedded Audit -- installability + standalone use (SUPERSEDED)
 
-> **Status: superseded by `PENDING_FEATURES.md` (2026-11-19).** This audit was written against the 0.1.0 tree (47 skills, 24 agents). The repository has since grown to 275 skills, 30 agents, 38 MCP tools, 0.2.0. Many items flagged here as missing are now implemented (pipx entry, typed MCP server, sync_clients.py, axiom install --client, OpenCode launcher, deep research). Keep this file for historical context only.
+> **Status: superseded by `docs/PENDING_FEATURES.md` (2026-11-19).** This audit was written against the 0.1.0 tree (47 skills, 24 agents). The repository has since grown to 292 skills, 35 agents, 43 MCP tools, 0.2.0. Many items flagged here as missing are now implemented (pipx entry, typed MCP server, sync_clients.py, axiom install --client, OpenCode launcher, deep research). Keep this file for historical context only.
 
-Date: 2026-10-09. Scope: README, AGENTS.md, PROJECT_SPEC.md, ROADMAP.md,
-pyproject.toml, axiom_cli/, agents/, skills/, tools/, integrations/, clients/.
+Date: 2026-10-09. Scope: README, AGENTS.md, PROJECT_SPEC.md, docs/ROADMAP.md,
+pyproject.toml, axiom_cli/, agents/, skills/, tools/, integrations/ (including integrations/clients/).
 Method: direct file reads (no code executed). No code changed in this step.
 
 ## 1. What exists (verified by reading source)
@@ -32,7 +32,7 @@ Method: direct file reads (no code executed). No code changed in this step.
 - **Working MCP server (`packages/axiom_mcp/server.py`, 77 lines):**
   newline-delimited JSON-RPC 2.0 over stdio with 5 tools:
   `engage`, `run_plan`, `read_skill`, `list_skills`, `list_profiles`.
-  Wired via `axiom mcp` and referenced by `clients/mcp.json`.
+  Wired via `axiom mcp` and referenced by `integrations/clients/mcp.json`.
 - **REST + A2A server (`packages/axiom_server/`):** `/v1/engage`, `/v1/run`,
   `/v1/a2a/tasks`, `/.well-known/agent.json` (agent card also checked into
   `integrations/a2a/agent-card.json`). Covered by the same interface test.
@@ -56,8 +56,8 @@ Method: direct file reads (no code executed). No code changed in this step.
 - **Client onboarding pointers (real, minimal):** root `AGENTS.md` (portable
   contract), `CLAUDE.md` + `GEMINI.md` (3-line pointers to `AGENTS.md`),
   `opencode.json` (instructions list + `permission` baseline with
-  plan/reviewer agents), `clients/README.md` + `clients/COPILOT.md` +
-  `clients/CURSOR.md` (wiring tables for MCP/CLI/REST/SDK), `clients/mcp.json`
+  plan/reviewer agents), `integrations/clients/README.md` + `integrations/clients/COPILOT.md` +
+  `integrations/clients/CURSOR.md` (wiring tables for MCP/CLI/REST/SDK), `integrations/clients/mcp.json`
   (stdio entry `python -m axiom_cli mcp`).
 - **Contract/governance docs:** `PROJECT_SPEC.md` (artifact/relationship/profile/
   skill/agent/workflow/evidence definitions + non-goals), `AGENTS.md` working
@@ -81,12 +81,12 @@ Method: direct file reads (no code executed). No code changed in this step.
 - `integrations/llm/provider.py` is a `Protocol` + `UnconfiguredProvider` that
   raises on use -- no OpenAI/Anthropic/Gemini client, no streaming, retries, or
   token accounting.
-- `REPOSITORY_INVENTORY.md` claims `.github/copilot-instructions.md`,
+- `docs/REPOSITORY_INVENTORY.md` claims `.github/copilot-instructions.md`,
   `.github/instructions/`, `.github/prompts/`, `.github/agents/` exist; glob for
   `.github/**/*` returned nothing -- either absent or not visible to the tool.
   Likewise `.opencode/**/*` glob returned nothing (no generated
   `.opencode/{agents,skills}` present). Treat both as missing until proven otherwise.
-- ROADMAP 0.3-1.0 items (persistent index, C/C++ adapters, workflow state machine,
+- docs/ROADMAP.md 0.3-1.0 items (persistent index, C/C++ adapters, workflow state machine,
   schema-driven CLI/API, MCP skill packaging, A2A exchange, eval harness) and
   `docs/client-matrix.md` "agreement guarantee" beyond the 42-skill test are
   roadmap/spec text, not enforced behavior.
@@ -98,7 +98,7 @@ Method: direct file reads (no code executed). No code changed in this step.
 ### Phase 1 -- Distribution (all missing unless noted)
 1. `pipx install .` + `axiom` entry: declared in pyproject but never tested here;
    no install test, no `--version`, doctor has no install-health checks.
-   `clients/mcp.json` hardcodes `"cwd": "C:/D/Project/GitHub/AxiomEmbedded"`,
+   `integrations/clients/mcp.json` hardcodes `"cwd": "C:/D/Project/GitHub/AxiomEmbedded"`,
    which breaks on any other machine.
 2. Top-level `axiom_mcp/` stdio server exposing **every** CLI command
    (`analyze`, `graph build`, `context select`, `impact`, `profile validate`,
@@ -146,12 +146,12 @@ Method: direct file reads (no code executed). No code changed in this step.
 - README quick start still documents `python -m axiom_cli ...` only (no
   `pipx install axiom-embedded` -> `axiom doctor` -> `axiom` flow, no per-client
   install, no launcher->OpenCode->MCP->artifact-graph diagram, no Compatibility
-  table). CHANGELOG (single `0.1.0` line), ROADMAP (no "custom runtime deferred"
+  table). CHANGELOG (single `0.1.0` line), docs/ROADMAP.md (no "custom runtime deferred"
   note), PROJECT_SPEC, VERSION bump, PyPI publish, and release tag are all pending.
 
 ## 4. Audit verdict / recommended order
 1. Phase 1a: verify `pipx install .`, add `--version`, fix/portabilize
-   `clients/mcp.json`, harden `doctor`. 2. Phase 1b: build `axiom_mcp/` with full
+   `integrations/clients/mcp.json`, harden `doctor`. 2. Phase 1b: build `axiom_mcp/` with full
    tool coverage + JSON schemas. 3. Phase 1c: `scripts/sync_clients.py` + all
    generated targets + CI freshness check. 4. Phase 1d: `axiom install --client`
    + temp-project tests. Then amended Phase 2 (compat doc first), Phase 3

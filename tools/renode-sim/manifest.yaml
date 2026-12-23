@@ -1,0 +1,14 @@
+id: renode-sim
+version: 1.0.0
+purpose: Renode simulation runner for firmware boot and peripheral-fidelity checks
+deterministic: true
+evidence: true
+dependencies: []
+facets:
+  domains:
+  - all
+  platforms:
+  - mcu
+  - mpu
+  - soc
+  standards: []

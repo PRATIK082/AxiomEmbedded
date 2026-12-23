@@ -249,7 +249,7 @@ your MCP client (Claude Code, opencode, Cursor, ...) spawns it. Exposed tools:
 | `read_skill` | Full `SKILL.md` body for one skill id |
 | `list_skills` / `list_profiles` | Inventory discovery |
 
-Minimal client config (`clients/mcp.json` exists in-repo as a portable template --
+Minimal client config (`integrations/clients/mcp.json` exists in-repo as a portable template --
 no hardcoded paths; run from the project root or install the `axiom` entry point):
 
 ```json
@@ -451,7 +451,7 @@ Missing body fields get HTTP 400 with an `{"error": ...}` message
 
 ### 6.2 MCP (needs an MCP client; no server process to manage)
 
-Point the client at `axiom mcp` via `clients/mcp.json` (see S3.6). Tools:
+Point the client at `axiom mcp` via `integrations/clients/mcp.json` (see S3.6). Tools:
 `engage`, `run_plan`, `get_status`, `plan_fix`, `plan_feature`,
 `read_skill`, `list_skills`, `list_profiles`. Example tool call the client
 sends over stdio:
@@ -500,9 +500,9 @@ repo) -- there is no published PyPI package yet.
 | Client | How to connect | Config / doc |
 |--------|---------------|--------------|
 | Claude Code / Claude Agent Skills | Copy skills (`install_skills.py --harness claude`) or MCP | `docs/using-skills.md` |
-| opencode | Copy skills (`--harness opencode`) or MCP server entry | `clients/mcp.json` |
-| Muse | Skills folder or MCP (MCP irregular on some plans -- skills folder is the safe path) | `clients/COPILOT.md` |
-| Cursor | Skills folder or MCP server entry | `clients/CURSOR.md` |
+| opencode | Copy skills (`--harness opencode`) or MCP server entry | `integrations/clients/mcp.json` |
+| Muse | Skills folder or MCP (MCP irregular on some plans -- skills folder is the safe path) | `integrations/clients/COPILOT.md` |
+| Cursor | Skills folder or MCP server entry | `integrations/clients/CURSOR.md` |
 | VS Code (any extension host) | MCP server entry, or REST while `serve` runs | `docs/client-matrix.md` |
 | Codex | Copy skills (`--harness codex`) | `docs/using-skills.md` |
 | Antigravity | Copy skills (`--harness antigravity`) | `docs/using-skills.md` |
@@ -511,8 +511,8 @@ repo) -- there is no published PyPI package yet.
 | Terminal / scripts | CLI directly | S3 |
 
 Detailed per-client notes live in `docs/using-skills.md` (skills install),
-`docs/client-matrix.md` (11 clients x 5 interfaces), `clients/COPILOT.md`,
-and `clients/CURSOR.md`.
+`docs/client-matrix.md` (11 clients x 5 interfaces), `integrations/clients/COPILOT.md`,
+and `integrations/clients/CURSOR.md`.
 
 ---
 

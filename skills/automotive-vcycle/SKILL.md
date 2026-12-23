@@ -56,7 +56,7 @@ with MIL/SIL/HIL/PIL gates, ASPICE + ISO 26262 alignment, and agile-hybrid execu
 
 ## Prerequisites
 
-- AxiomEmbedded repo conventions loaded: `README.md`, `REPOSITORY_INVENTORY.md`,
+- AxiomEmbedded repo conventions loaded: `README.md`, `docs/REPOSITORY_INVENTORY.md`,
   `docs/agents/working-agreement.md`, `configs/project.yaml`.
 - Companion skills as needed: `safety`, `autosar`, `mcu`/`rtos`, `validation`.
 - Pinned baselines: ASPICE PAM version, ISO 26262:2018 edition.

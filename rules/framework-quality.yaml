@@ -1,0 +1,17 @@
+group: framework-quality
+version: 1.0.0
+rules:
+  - id: toolchain-version-pinned
+    severity: blocking
+    automated: true
+    description: Framework SDK and toolchain versions are pinned exactly (no latest or floating tags), and the pinned version is recorded next to every generated artifact
+  - id: exact-target-identity
+    severity: blocking
+    automated: true
+    description: Framework workflows name the exact part, board revision and module suffix; a family prefix is never a target
+  - id: regeneration-diff-reviewed
+    severity: blocking
+    automated: true
+    description: Generated framework artifacts are regenerated from their source, never hand-edited, and the regeneration diff is reviewed before commit
+applies_to:
+- "skills/axiom-framework-*/**"

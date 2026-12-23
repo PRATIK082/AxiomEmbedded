@@ -1,0 +1,23 @@
+# project.resc - Renode script template.
+# Paths resolve relative to this script's location; use one path syntax.
+# Pin this script and every included file in run_manifest.yaml.
+
+$platform?=@../boards/board.repl
+$image?=@../build/firmware.elf
+
+mach create "target"
+machine LoadPlatformDescription $platform
+
+# Load the image exactly once, before starting the machine.
+sysbus LoadELF $image
+
+# Analyzers and terminals produce the evidence artifacts.
+# showAnalyzer sysbus.uart0
+# logFile "console.log"
+
+# Start the machine exactly once.
+start
+
+# Prefer robot assertions over fixed sleeps; when a stimulus must wait,
+# keep the wait bounded and record why.
+# sleep 1

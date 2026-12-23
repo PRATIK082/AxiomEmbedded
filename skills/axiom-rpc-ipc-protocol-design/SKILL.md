@@ -19,8 +19,15 @@ platforms: [mcu, mpu, soc]
 axiom:
   dotted_name: axiom.platform.rpc_ipc_protocol_design
   domain: platform
+  subdomain: platform
+  category: architecture
   maturity: experimental
+  owner: axiom-embedded
+  tags: [skill]
   related_skills: []
+  checklists: [checklists/review.yaml]
+  templates: [templates/protocol-spec.template.md]
+  scripts: [scripts/validate.py]
   lifecycle: [requirements, architecture, design, implementation, verify]
   standards: []
   artifact_types: [protocol specification, frame schema, error registry, bridge contract, conformance vectors, traffic capture]

@@ -20,8 +20,15 @@ axiom:
   activity: architecture
   dotted_name: axiom.generic-embedded.board.profiles.pin.planning
   domain: generic-embedded
+  subdomain: generic-embedded
+  category: design
   maturity: experimental
+  owner: axiom-embedded
+  tags: [skill]
   related_skills: [axiom-hw-interface-control, axiom-embedded-firmware-bringup, axiom-peripheral-timers, axiom-hardware-aware-checks]
+  checklists: [checklists/review.yaml]
+  templates: [templates/pin-plan.template.md]
+  scripts: [scripts/validate.py]
   lifecycle: [plan, design, implement, verify]
   standards: []
   artifact_types: [board profile registry, resolution envelope, pin-ownership plan]

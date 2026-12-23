@@ -19,8 +19,15 @@ platforms: [mcu, mpu]
 axiom:
   dotted_name: axiom.industrial.modbus.register.map.lifecycle
   domain: industrial
+  subdomain: industrial
+  category: design
   maturity: experimental
+  owner: axiom-embedded
+  tags: [skill]
   related_skills: [axiom-bus-protocol-validation, axiom-iot-connectivity-stack, axiom-firmware-lifecycle, axiom-industrial-control-review]
+  checklists: [checklists/review.yaml]
+  templates: [templates/register-map-release.template.md]
+  scripts: [scripts/validate.py]
   lifecycle: [plan, design, implement, verify, release]
   standards: []
   artifact_types: [register map allocation sheet, lint report, protocol validation report, versioned register map]

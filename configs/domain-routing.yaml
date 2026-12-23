@@ -217,6 +217,7 @@ domains:
     - safety
     - security
     - code-review
+    - axiom-modbus-register-map-lifecycle
     detect_keywords:
     - industrial
     - plc
@@ -289,6 +290,7 @@ domains:
     - axiom-bms-diagnostics
     - safety
     - code-review
+    - axiom-power-budget-rail-design
     detect_keywords:
     - bms
     - soh
@@ -324,6 +326,16 @@ domains:
     - implementation
     - mcu
     - rtos
+    - axiom-board-profiles-pin-planning
+    - axiom-bom-mechanical-enclosure
+    - axiom-evidence-loop-production-gate
+    - axiom-handoff-bundle-verifier
+    - axiom-framework-micropython
+    - axiom-framework-pico-sdk
+    - axiom-framework-stm32cube
+    - axiom-power-budget-rail-design
+    - axiom-renode-model-fidelity
+    - axiom-rpc-ipc-protocol-design
     detect_keywords:
     - firmware
     - microcontroller
@@ -334,6 +346,15 @@ domains:
     - bsp
     - hal
     - cmsis
+    - stm32
+    - stm32cube
+    - pico
+    - rp2040
+    - rp2350
+    - micropython
+    - renode
+    - ipc
+    - rpc
     repo_signals:
     - cmsis
     - hal
@@ -356,6 +377,10 @@ domains:
     - embedded-linux
     - code-review
     - edge-ai
+    - axiom-cloud-device-management
+    - axiom-edge-ml-inference-integration
+    - axiom-ml-data-operations
+    - axiom-ota-fleet-management
     detect_keywords:
     - iot
     - matter
@@ -366,6 +391,10 @@ domains:
     - coap
     - mqtt-sn
     - openthread
+    - ota update
+    - ota fleet
+    - over-the-air
+    - device management
     repo_signals:
     - matter
     - openthread

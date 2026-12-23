@@ -2,6 +2,7 @@ id: edge-ai
 version: 1.0.0
 domains:
   - generic-embedded
+  - iot
 platforms:
   - mcu
   - mpu
@@ -24,11 +25,14 @@ ai:
 capabilities:
   - requirements
   - architecture
+  - design
   - implementation
   - review
   - test
   - verification
   - validation
+  - deployment
+  - release
   - traceability
   - evidence
   - maintenance
