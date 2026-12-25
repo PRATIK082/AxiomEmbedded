@@ -15,11 +15,14 @@ entry: brownfield
 capabilities:
   - requirements
   - architecture
+  - design
   - implementation
   - review
   - test
   - verification
   - validation
+  - deployment
+  - release
   - traceability
   - evidence
   - maintenance

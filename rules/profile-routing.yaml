@@ -1,0 +1,15 @@
+group: profile-routing
+version: 1.0.0
+rules:
+  - id: profile-default-reachable
+    severity: blocking
+    automated: true
+    description: Every default_profile in configs/domain-routing.yaml must be returned by engage for that domain; an unreachable default is a routing defect
+  - id: profile-id-registered
+    severity: blocking
+    automated: true
+    description: Every profiles/*.yaml id is listed in registries/profiles.json and vice versa
+applies_to:
+- "profiles/**"
+- "configs/domain-routing.yaml"
+- "registries/profiles.json"

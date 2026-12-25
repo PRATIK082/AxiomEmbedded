@@ -19,8 +19,15 @@ platforms: [mcu, mpu]
 axiom:
   dotted_name: axiom.generic-embedded.bom.mechanical.enclosure
   domain: generic-embedded
+  subdomain: generic-embedded
+  category: design
   maturity: experimental
+  owner: axiom-embedded
+  tags: [skill]
   related_skills: [axiom-board-profiles-pin-planning, axiom-power-budget-rail-design, axiom-hw-interface-control, axiom-hardware-aware-checks]
+  checklists: [checklists/review.yaml]
+  templates: [templates/build-package.template.md]
+  scripts: [scripts/validate.py]
   lifecycle: [plan, design, implement, verify]
   standards: []
   artifact_types: [bill of materials, mechanical envelope, parametric enclosure model, fit-test evidence]

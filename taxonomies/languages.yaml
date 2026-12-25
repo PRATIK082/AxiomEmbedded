@@ -4,6 +4,7 @@
     "cpp",
     "rust",
     "python",
+    "micropython",
     "assembly"
   ]
 }

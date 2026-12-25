@@ -33,12 +33,15 @@ profile:
     - disambiguators
     - pin_disclaimers
     - voltage_domains
+    - power
+    - mechanical
     - processor
     - memory
     - peripherals
     - interfaces
     - debug
     - deployment
+    - physical_check
 
   profile_id:
     type: string
@@ -110,6 +113,40 @@ profile:
     type: mapping
     description: Domain name to nominal voltage and tolerance; referenced by pin current budgets.
 
+  power:
+    description: Rail topology and current budgets for this exact board identity.
+    fields:
+      rails:
+        type: list
+        item_fields: [rail, source, nominal_mv, min_mv, max_mv, rated_ma, derated_limit_ma, allocated_ma]
+      ports:
+        type: list
+        item_fields: [port, domain, sum_limit_ma, allocated_ma]
+      sleep_budget_ma: {type: number, unit: mA}
+      derating:
+        description: Temperature and tolerance basis for derated_limit_ma; recorded, never adjusted to make a budget pass.
+    rules:
+      - allocated_rail = sum(port allocated) + sum(device quiescent).
+      - margin = derated_limit_ma - allocated_ma; pass only when margin >= 0.
+      - A pin is never driven above its own domain maximum, whatever another rail tolerates.
+      - Keep at least 20 percent headroom at maximum load; keep the sleep budget separate.
+      - A budget failure is fixed by reducing load or changing hardware, never by editing the limit.
+
+  mechanical:
+    description: Envelope, mounting and thermal constraints, with BOM references.
+    fields:
+      envelope_mm: {length: number, width: number, height: number}
+      mounting:
+        description: Holes, standoffs and keep-out regions, with positions and tolerances.
+      thermal:
+        fields: {ambient_max_c: number, junction_max_c: number, notes: string}
+      bom_refs:
+        type: list
+        description: BOM line identifiers or repository paths for enclosure, connectors and major mechanical parts.
+    rules:
+      - Dimensions carry a unit and a tolerance; a nominal value is not a fit guarantee.
+      - Thermal limits are evidence-backed; an assumed ambient is recorded as an open question.
+
   processor:
     description: Part, architecture, cores, clock limits and on-chip memory.
   memory:
@@ -122,3 +159,27 @@ profile:
     description: Debug access (SWD, JTAG, serial console) and connector.
   deployment:
     description: Power input, enclosure, temperature and other deployment constraints.
+
+bench_profile:
+  artifact: board_config.yaml
+  description: >-
+    Bench and instrument mapping owned by axiom-hw-interface-control. It is one
+    profile of this same hardware model, not a second hardware vocabulary:
+    identity resolves through the board registry, and pin/rail ownership stays
+    in the board profile.
+  required_fields: [board_profile, dut, instruments, safe_state]
+  fields:
+    board_profile:
+      type: string
+      description: profile_id resolved in the board registry; the bench setup is only valid for that identity.
+    dut:
+      description: DUT reset, serial console and power channel references.
+    instruments:
+      description: Power supplies, relays, scopes and analyzers with physical addresses (SCPI/VISA, port, relay channel).
+    safe_state:
+      description: Ordered fail-safe teardown state for every channel.
+  rules:
+    - Physical instrument addresses live only in board_config.yaml; tests use logical names.
+    - Voltage-domain and current-limit values are read from the board profile; the bench never redefines a rail limit.
+    - Pin ownership is never declared here; the board profile owns it.
+    - A bench moved without editing board_config.yaml fails the pre-check by logical name, not by address.

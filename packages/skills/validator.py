@@ -118,7 +118,14 @@ def validate_all(catalog_path: pathlib.Path | None = None) -> dict:
         axiom = fm.get("axiom", {}) if isinstance(fm.get("axiom"), dict) else {}
         maturity = axiom.get("maturity", "experimental")
         strict = maturity in ("beta", "production")
-        # Version compatibility: catalog version must match SKILL.md version.
+        pg_errors = []
+        pg_warnings = []
+        # Version compatibility: catalog version should match SKILL.md version.
+        # Catalog versions are known registry debt across the repo
+        # (PENDING_FEATURES.md: "No version compatibility check (catalog vs
+        # SKILL.md)"), so a mismatch is reported as a warning until the catalog
+        # is regenerated. It must still run: before this fix pg_errors was used
+        # before assignment, the NameError was swallowed, and the check never ran.
         # Catalog is loaded once per validate_all call (cached) to avoid O(n^2).
         try:
             _cat = _CATALOG_CACHE.get("cat")
@@ -129,7 +136,7 @@ def validate_all(catalog_path: pathlib.Path | None = None) -> dict:
             _entry = next((e for e in _cat.get("skills", []) if e.get("id") == sid), None)
             if _entry is not None and _entry.get("version") and fm.get("version"):
                 if str(_entry.get("version")) != str(fm.get("version")):
-                    pg_errors.append(
+                    pg_warnings.append(
                         f"catalog version {_entry.get('version')!r} != SKILL.md {fm.get('version')!r}")
         except Exception:
             pass
@@ -137,8 +144,6 @@ def validate_all(catalog_path: pathlib.Path | None = None) -> dict:
         def _has(sub):
             p = sdir / sub
             return p.is_dir() and any(p.iterdir())
-        pg_errors = []
-        pg_warnings = []
         # Safety gating: safety_critical skills MUST have review_required=true.
         if axiom.get("safety_critical") is True and axiom.get("review_required") is not True:
             pg_errors.append("safety_critical requires review_required=true")

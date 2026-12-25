@@ -20,8 +20,15 @@ axiom:
   activity: verification
   dotted_name: axiom.platform.renode.model.fidelity
   domain: platform
+  subdomain: platform
+  category: verification
   maturity: experimental
+  owner: axiom-embedded
+  tags: [skill]
   related_skills: [axiom-sil-hil-bridge, axiom-mil-sil-hil-testing, axiom-validation-levels, axiom-embedded-cicd]
+  checklists: [checklists/review.yaml]
+  templates: [templates/fidelity-matrix.template.md]
+  scripts: [scripts/validate.py]
   lifecycle: [plan, implement, verify, evidence]
   standards: []
   artifact_types: [emulator project, fidelity matrix, CI evidence package, model-bug record]

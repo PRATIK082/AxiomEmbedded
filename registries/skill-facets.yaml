@@ -7,6 +7,9 @@ domain_vocabulary:
 - industrial
 - iot
 - robotics
+- platform
+- cross-domain
+- all
 platform_vocabulary:
 - mcu
 - mpu
@@ -607,3 +610,203 @@ skills:
     platforms:
     - mcu
     - mpu
+  axiom-board-profiles-pin-planning:
+    description: Resolves an exact board identity (part, board revision, module suffix, memory
+      population) against a board profile registry before any pin is assigned, disambiguates
+      variants with recorded evidence, and emits a machine-readable resolution envelope plus
+      a pin-ownership plan with voltage-domain and current budgets per pin, port and regulator.
+      Use when starting firmware bring-up, porting a driver to a new board variant, reviewing
+      a pin map, or when two boards share a part number but differ in revision, module suffix
+      or fitted memory. Not for schematic capture or PCB layout sign-off.
+    domains:
+    - generic-embedded
+    platforms:
+    - mcu
+    - mpu
+  axiom-bom-mechanical-enclosure:
+    description: Produces a sourced bill of materials with per-line verification fields and
+      explicit verify gaps, derives the mechanical envelope from the PCB and component heights,
+      sizes connector cutouts and standoffs from measured parts, generates a parametric enclosure
+      (for example OpenSCAD), and keeps fit-test evidence strictly separate from design evidence.
+      Use when preparing a prototype build, reviewing a BOM, designing or revising an enclosure,
+      moving from bench hardware to a packaged unit, or diagnosing a connector, standoff or
+      lid fit problem. Not for industrial design, IP certification, or purchasing automation.
+    domains:
+    - generic-embedded
+    platforms:
+    - mcu
+    - mpu
+  axiom-cloud-device-management:
+    description: 'Designs vendor-neutral device-cloud services for connected products: provisioning
+      and credential lifecycle, telemetry streaming with buffering and dedupe, desired/reported
+      state reconciliation, layered settings, request/response RPC, and remote logging. Use
+      when building or reviewing a device management backend, an IoT fleet service, or the
+      firmware side of a device-cloud contract. Near-miss triggers: "devices show offline",
+      "settings do not stick", "telemetry gaps", "how does the device get its certificate",
+      "the command never arrived".'
+    domains:
+    - platform
+    platforms:
+    - mcu
+    - mpu
+    - soc
+  axiom-edge-ml-inference-integration:
+    description: 'Integrates a generated embedded model into a real-time firmware sample path:
+      discovering the generated model header by command instead of guessing, honoring the
+      signal callback contract, keeping classifier calls outside ISRs, using generated constants
+      instead of literals, maintaining the export matrix, keeping exactly one porting layer,
+      proving golden-window parity, and enforcing memory and concurrency rules for the sample
+      path. Use when wiring an exported model into acquisition, DSP, or classification firmware.
+      Not for model training or dataset curation, and not for pure DSP filter design (near-miss:
+      no model artifact involved).'
+    domains:
+    - all
+    platforms:
+    - mcu
+    - mpu
+    - soc
+  axiom-evidence-loop-production-gate:
+    description: 'Runs a long engineering loop that survives context loss and refuses to promote
+      unproven claims: durable loop state (goal, next todo, evidence folders, resume token),
+      an append-only experiment log, a physical gate protocol that asks one evidence-bearing
+      question at a time, claim-audit tooling, and a production release gate. Use when a bring-up,
+      debug campaign, calibration or release qualification spans sessions and every claim
+      must map to evidence. Near-miss triggers: "pick up where we left off", "what did we
+      already try", "can we ship this", "prove that it works".'
+    domains:
+    - all
+    platforms:
+    - mcu
+    - mpu
+    - soc
+  axiom-framework-micropython:
+    description: 'Engineering procedure for MicroPython firmware and applications: exact port
+      and board identity, mpremote workflows, REPL behavior, frozen modules, .mpy compatibility,
+      heap fragmentation, a locked host environment, and an explicit serial device. Use when
+      flashing, deploying to, or debugging a MicroPython board, or when a device fails after
+      a firmware or module update. Not for CircuitPython, and not for pure host-side Python
+      that never touches a board (near-miss: those are different runtimes and toolchains).'
+    domains:
+    - all
+    platforms:
+    - mcu
+    - mpu
+  axiom-framework-pico-sdk:
+    description: 'Engineering procedure for native RP2040 and RP2350 firmware built with the
+      Pico SDK. Covers PICO_BOARD and PICO_PLATFORM identity, out-of-source CMake builds,
+      ELF verification before UF2 packaging, PIO program review, multicore ownership, and
+      BOOTSEL/picotool flashing and recovery. Use when a project targets a Pico-class board
+      or a custom RP2040/RP2350 design with the native SDK. Not for Arduino-core projects,
+      and not for MicroPython or CircuitPython firmware (near-miss: those are language/runtime
+      ports, not SDK builds).'
+    domains:
+    - all
+    platforms:
+    - mcu
+  axiom-framework-stm32cube:
+    description: 'Engineering procedure for STM32 projects generated with STM32CubeMX or STM32CubeIDE
+      and built on the HAL or LL drivers. Covers .ioc ownership and regeneration discipline,
+      USER CODE section hygiene, clock-tree verification, implemented NVIC priority bits,
+      DMA and cache coherency, startup and linker file control, and exact-part verification.
+      Use when a project ships a .ioc, regenerates Cube code, or debugs Cube-generated firmware.
+      Not for non-ST targets, and not for STM32 projects that bypass the code generator entirely
+      (near-miss: register-level or RTOS-based builds with no .ioc file).'
+    domains:
+    - all
+    platforms:
+    - mcu
+  axiom-handoff-bundle-verifier:
+    description: 'Verifies a handoff bundle before it is trusted: validates the manifest schema,
+      enforces a role allowlist, requires lowercase sha256 digests, rejects unsafe paths,
+      hardens verification against time-of-check to time-of-use races, and hashes the retrieved
+      copy instead of trusting the producer workspace. Use when artifacts move between teams,
+      agents, or machines and the receiver must prove that what arrived is what was sent.
+      Near-miss triggers: "verify this bundle", "did the files transfer intact", "checksum
+      mismatch", "is this path safe to extract".'
+    domains:
+    - all
+    platforms:
+    - mcu
+    - mpu
+    - soc
+  axiom-ml-data-operations:
+    description: 'Operates the data side of an embedded ML pipeline: dataset labeling with
+      preview/apply staging, synthetic-data provenance, the DSP feature-server contract, training-container
+      packaging, and dataset-layout reality checks. Use when curating, labeling, generating,
+      validating, or packaging data that feeds an embedded model, or when a training run cannot
+      reproduce its dataset. Not for firmware inference integration, and not for generic analytics
+      on already-clean tabular data (near-miss: no device pipeline or dataset release involved).'
+    domains:
+    - all
+    platforms:
+    - mcu
+    - mpu
+    - soc
+  axiom-modbus-register-map-lifecycle:
+    description: Allocates a Modbus register map across coils, discrete inputs, input registers
+      and holding registers, lints it for duplicates, overlaps, range overflows, type mismatches
+      and bitfield collisions, validates the same semantics over RTU and TCP, defines watchdog
+      fail-safe behavior for every writable output, and releases a versioned map with a change
+      log. Use when designing or extending a Modbus slave, integrating a third-party master,
+      reviewing a map before release, or debugging address, exception or transport differences.
+      Not for CAN, UDS or DoIP diagnostics, and not for PLC control logic.
+    domains:
+    - industrial
+    platforms:
+    - mcu
+    - mpu
+  axiom-ota-fleet-management:
+    description: 'Runs a general over-the-air update lifecycle for device fleets outside the
+      automotive stack: a signed manifest and component model, bootloader and slot strategy,
+      image signing and key hierarchy, staged rollout waves with halt criteria, fleet reconciliation
+      of desired versus reported versions, and a tested rollback path. Use when planning an
+      OTA system, shipping a release to a fleet, or recovering devices from a bad update.
+      Near-miss triggers: "bricked after update", "how do we roll this out", "only some devices
+      updated", "can we roll back", "the update keeps retrying".'
+    domains:
+    - all
+    platforms:
+    - mcu
+    - mpu
+    - soc
+  axiom-power-budget-rail-design:
+    description: Builds a battery-runtime power budget measured at the battery, chooses a
+      cell chemistry from the actual load shape, selects regulator topology (LDO, buck, boost,
+      power mux), and verifies headroom at peak current, thermal dissipation, inrush, and
+      fault behavior before bench closure. Use when sizing a battery, claiming runtime, designing
+      or reviewing a power tree, chasing brownout or sleep-current problems, adding a load
+      to an existing rail, or choosing between regulator topologies. Not for charger driver
+      code, BMS design, or mains-supply certification.
+    domains:
+    - generic-embedded
+    platforms:
+    - mcu
+    - mpu
+  axiom-renode-model-fidelity:
+    description: Owns the four project files of an emulated target (.repl platform, .resc
+      script, .robot test, .elf image), pins each one by hash and revision, classifies every
+      test claim as SUPPORTED, APPROXIMATE, MISSING or UNVERIFIED, defines a CI evidence recipe,
+      and handles model bugs without silently patching the simulator. Use when bringing up
+      firmware on an emulated target, writing or reviewing emulator tests, promoting a claim
+      from virtual to bench evidence, upgrading the simulator, or investigating a test that
+      passes only in the emulator. Not for hardware bench setup or for host-only unit tests.
+    domains:
+    - platform
+    platforms:
+    - mcu
+    - mpu
+  axiom-rpc-ipc-protocol-design:
+    description: 'Designs and reviews inter-processor and inter-process communication: framed
+      messages with explicit versioning, request/response/notify semantics, router topology
+      and addressing, credit-based backpressure, timeout and retry budgets, a canonical error
+      space, traffic sniffing and decoding for debug, and an MPU-to-MCU bridge contract covering
+      shared memory rings, doorbells, memory barriers and reset domains. Use when defining
+      a new message protocol, integrating two processors, or debugging an unreliable IPC link.
+      Near-miss triggers: "messages get lost", "the MCU stops responding", "design the wire
+      format", "why is the link slow".'
+    domains:
+    - platform
+    platforms:
+    - mcu
+    - mpu
+    - soc

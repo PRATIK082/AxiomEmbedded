@@ -9,7 +9,7 @@
 - Domains: automotive 32, robotics 52, industrial 37, all 47, generic-embedded 16, platform 14, aerospace 1, cross-domain 1.
 - Structure: SKILL.md + manifest.yaml (all); checklists 195/200; references 161/200; scripts 28/200; templates 108/200.
 - 35 agents, 13 workflows, 9 profiles, 13 rules, 15 domains, 27 platforms, 43 standards, 9 technologies.
-- Registries drift: agents.json omits 5 skill-* agents; profiles.json omits skill-update-profile; workflows.json omits embedded-skills-deep-update; platforms.json 26 vs 27 dirs.
+- Registries drift: agents.json omits 5 skill-* agents; profiles.json omits skill-update-profile; workflows.json omits embedded-skills-deep-update.
 
 ## 2. Framework gaps (from inspection)
 1. manifest.yaml not validated by `validate_all` (version drift possible).
@@ -75,7 +75,6 @@ Conversion/provenance:
 - agents.json omits 5 skill-* agents.
 - profiles.json omits skill-update-profile.
 - workflows.json omits embedded-skills-deep-update.
-- platforms.json count mismatch (26 vs 27).
 - No agent for: skill evaluation, skill adoption, documentation generation, cloud/infra, data/ML.
 - No workflow for: skill adoption/import, evaluation runs, release of skill catalog.
 

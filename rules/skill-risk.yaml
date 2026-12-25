@@ -1,0 +1,16 @@
+group: skill-risk
+version: 1.0.0
+rules:
+  - id: high-risk-skill-has-validator
+    severity: blocking
+    automated: true
+    description: A skill with risk_level high or safety_critical true ships scripts/validate.py and at least three eval scenarios under tests/evals.json
+  - id: high-risk-skill-requires-review
+    severity: blocking
+    automated: true
+    description: A skill with risk_level high or safety_critical true declares review_required true and a reviewer checklist with recorded gates
+applies_to:
+- "skills/**/SKILL.md"
+- "skills/**/scripts/**"
+- "skills/**/tests/**"
+- "skills/**/checklists/**"

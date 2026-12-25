@@ -86,8 +86,14 @@ groups:
                embedded-c, embedded-cpp, embedded-linux, rust-embedded,
                hardware-bringup, hardware-architecture, debugging,
                performance, edge-ai, ai-validation, fault-injection,
-               ros1, robot-bringup, axiom-misra-c-cpp-review, axiom-mil-sil-hil-testing, codebase-analysis, axiom-board-profiles-pin-planning, axiom-power-budget-rail-design, axiom-bom-mechanical-enclosure, axiom-modbus-register-map-lifecycle, axiom-renode-model-fidelity, axiom-framework-stm32cube, axiom-framework-pico-sdk, axiom-framework-micropython, axiom-edge-ml-inference-integration, axiom-ml-data-operations, axiom-evidence-loop-production-gate, axiom-rpc-ipc-protocol-design, axiom-ota-fleet-management, axiom-cloud-device-management, axiom-handoff-bundle-verifier]}
-      - {id_prefix: [axiom-iot-, axiom-semiconductor-, axiom-telecom-, axiom-aerospace-, axiom-space-, axiom-medical-, axiom-rail-, axiom-energy-, axiom-cross-domain-]}
+               ros1, robot-bringup, axiom-misra-c-cpp-review, axiom-mil-sil-hil-testing,
+               codebase-analysis, axiom-framework-micropython, axiom-framework-pico-sdk,
+               axiom-framework-stm32cube]}
+      - {id_prefix: [axiom-iot-, axiom-semiconductor-, axiom-telecom-, axiom-aerospace-,
+                      axiom-space-, axiom-medical-, axiom-rail-, axiom-energy-,
+                      axiom-cross-domain-]}
+      - {id_prefix: [axiom-board-, axiom-power-, axiom-bom-, axiom-edge-ml-, axiom-ml-,
+                      axiom-evidence-loop-, axiom-ota-, axiom-handoff-, axiom-modbus-]}
   testing-verification:
     title: Test strategy and verification
     description: Test automation, static-analysis triage, SIL/HIL planning.

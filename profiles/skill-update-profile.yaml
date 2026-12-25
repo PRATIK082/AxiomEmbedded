@@ -26,11 +26,14 @@ entry: embedded-skills-deep-update
 capabilities:
   - requirements
   - architecture
+  - design
   - implementation
   - review
   - test
   - verification
   - validation
+  - deployment
+  - release
   - traceability
   - evidence
   - maintenance

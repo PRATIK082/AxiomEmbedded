@@ -42,6 +42,8 @@ TOOLCHAINS: dict[str, dict] = {
         "install_hint": "pip install esptool"},
     "STM32_Programmer_CLI": {"kind": "flasher", "version_arg": "--version",
         "install_hint": "STM32CubeProgrammer (ST)"},
+    "dfu-util": {"kind": "flasher", "version_arg": "--version",
+        "install_hint": "apt install dfu-util / winget install dfu-util"},
     "qemu-system-arm": {"kind": "simulator", "version_arg": "--version",
         "install_hint": "apt install qemu-system-arm"},
     "renode": {"kind": "simulator", "version_arg": "--version",

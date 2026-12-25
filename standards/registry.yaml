@@ -5,6 +5,12 @@
 # Each standard has: id, title, edition, publication_date, status, authority,
 # source_url, last_verified, normative_text_included, applicability.
 #
+# Companion metadata stores:
+# - registries/standards.json: thin catalog summary (id, family, description).
+# - standards/<family>/<id>.yaml: per-standard metadata sheets.
+# This file is the store packages/skills/validator.py resolves skill standard
+# ids against. None of the stores contains normative standards text.
+#
 # Status values: published, draft, pre-release, proposed, withdrawn, superseded.
 # A draft/pre-release/proposed standard must NOT silently replace a published
 # edition in a project baseline.
@@ -91,6 +97,19 @@ standards:
     applicability:
       domains: [automotive]
       activities: [configuration-management, release-readiness]
+  - id: iso-24089-ota
+    title: "Road vehicles - Software update engineering"
+    family: automotive
+    edition: '2023'
+    publication_date: '2023'
+    status: published
+    authority: ISO
+    source_url: https://www.iso.org/
+    last_verified: '2026-12-20'
+    normative_text_included: false
+    applicability:
+      domains: [automotive]
+      activities: [configuration-management, release-readiness, verification]
 
   # Coding standards
   - id: misra-c
@@ -269,6 +288,47 @@ standards:
     applicability:
       domains: [industrial, robotics, energy, rail, marine]
       activities: [cybersecurity, requirements-analysis, architecture, verification, standards-applicability]
+  - id: modbus
+    title: "Modbus application protocol (serial line and TCP/IP)"
+    family: industrial
+    edition: current
+    publication_date: '2012'
+    status: published
+    authority: Modbus Organization
+    source_url: https://modbus.org/specs.php
+    last_verified: '2026-12-20'
+    normative_text_included: false
+    applicability:
+      domains: [industrial]
+      activities: [architecture, verification]
+    notes: "Metadata only; the Modbus Organization publishes the application protocol, serial-line and TCP/IP specifications."
+  - id: iso-iec-23894
+    title: "Information technology - Artificial intelligence - Guidance on risk management"
+    family: industrial
+    edition: '2023'
+    publication_date: '2023'
+    status: published
+    authority: ISO/IEC
+    source_url: https://www.iso.org/
+    last_verified: '2026-12-20'
+    normative_text_included: false
+    applicability:
+      domains: [generic-embedded, industrial, automotive, robotics]
+      activities: [requirements-analysis, architecture, verification]
+  - id: eu-2023-1230
+    title: "Machinery Regulation (EU) 2023/1230"
+    family: industrial
+    edition: '2023'
+    publication_date: '2023'
+    status: published
+    authority: European Union
+    source_url: https://eur-lex.europa.eu/eli/reg/2023/1230/oj
+    last_verified: '2026-12-20'
+    normative_text_included: false
+    applicability:
+      domains: [industrial, robotics]
+      activities: [functional-safety, requirements-analysis, standards-applicability]
+    notes: "Applies from 20 January 2027; replaces Machinery Directive 2006/42/EC."
 
   # Robotics
   - id: iso-10218-1

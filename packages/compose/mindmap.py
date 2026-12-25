@@ -20,14 +20,21 @@ from __future__ import annotations
 # A stage enters the chain only if at least one of its skills is engaged.
 STAGES: list[tuple[str, list[str]]] = [
     ("requirements", ["requirements"]),
-    ("architecture", ["software-architecture", "architecture", "hardware-architecture"]),
+    ("architecture", ["software-architecture", "architecture", "hardware-architecture",
+                      "axiom-rpc-ipc-protocol-design", "axiom-cloud-device-management"]),
     ("implementation", ["implementation", "embedded-c", "embedded-cpp", "rust-embedded",
-                        "autosar", "automotive-diagnostics", "mcu", "drivers", "bootloader"]),
+                        "autosar", "automotive-diagnostics", "mcu", "drivers", "bootloader",
+                        "axiom-framework-stm32cube", "axiom-framework-pico-sdk",
+                        "axiom-framework-micropython", "axiom-board-profiles-pin-planning",
+                        "axiom-bom-mechanical-enclosure", "axiom-power-budget-rail-design"]),
     ("tests", ["unit-test", "integration-test", "system-test", "validation",
-               "test-automation", "automotive-diagnostics", "coverage", "fault-injection"]),
+               "test-automation", "automotive-diagnostics", "coverage", "fault-injection",
+               "axiom-renode-model-fidelity", "axiom-edge-ml-inference-integration",
+               "axiom-ml-data-operations", "axiom-modbus-register-map-lifecycle"]),
     ("review", ["code-review", "static-analysis"]),
     ("traceability", ["requirements-traceability", "traceability"]),
-    ("evidence", ["evidence"]),
+    ("evidence", ["evidence", "axiom-handoff-bundle-verifier",
+                  "axiom-evidence-loop-production-gate", "axiom-ota-fleet-management"]),
 ]
 
 # Intent keywords (lowercase substrings) selecting stages from the prompt.

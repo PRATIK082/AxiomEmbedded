@@ -19,8 +19,15 @@ axiom:
   activity: architecture
   dotted_name: axiom.platform.cloud_device_management
   domain: platform
+  subdomain: platform
+  category: implementation
   maturity: experimental
+  owner: axiom-embedded
+  tags: [skill]
   related_skills: []
+  checklists: [checklists/review.yaml]
+  templates: [templates/device-cloud-contract.template.md]
+  scripts: [scripts/validate.py]
   lifecycle: [requirements, architecture, design, implementation, verify]
   standards: []
   artifact_types: [service contract, device twin schema, telemetry schema, provisioning flow, RPC catalog, logging policy]

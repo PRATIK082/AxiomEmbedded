@@ -1,0 +1,14 @@
+id: ml-model-parity
+version: 1.0.0
+purpose: Compare exported ML models against golden vectors for numerical parity
+deterministic: true
+evidence: true
+dependencies: []
+facets:
+  domains:
+  - all
+  platforms:
+  - mcu
+  - mpu
+  - soc
+  standards: []
