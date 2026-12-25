@@ -16,7 +16,7 @@ platforms:
 os:
   - bare-metal
   - rtos
-  - linux
+  - embedded-linux
 languages:
   - c
   - cpp
@@ -26,11 +26,14 @@ entry: embedded-skills-deep-update
 capabilities:
   - requirements
   - architecture
+  - design
   - implementation
   - review
   - test
   - verification
   - validation
+  - deployment
+  - release
   - traceability
   - evidence
   - maintenance

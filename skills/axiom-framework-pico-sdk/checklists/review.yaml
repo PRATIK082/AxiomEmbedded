@@ -1,0 +1,23 @@
+gates:
+  - id: identity
+    text: Chip, revision, board, SDK version, and toolchain recorded; board header verified
+  - id: build
+    text: Build directory outside the source tree; PICO_BOARD and PICO_PLATFORM explicit; cache inspected
+  - id: pins
+    text: Every pin has one owner and a schematic reference; PIO pins initialized
+  - id: clocks
+    text: Crystal, system, peripheral, USB, ADC, and watchdog clocks verified; overclock documented
+  - id: pio
+    text: Program, block, SM, GPIO range, divider, wrap, side-set, FIFO, shift settings recorded with timing
+  - id: dma
+    text: Channels claimed and released; pacing, width, alignment, buffer lifetime, and conflicts checked
+  - id: multicore
+    text: Ownership table complete; core 1 stack reserved; shared state guarded; startup barrier defined
+  - id: boot
+    text: Boot stage, flash size, partition map correct; flash writes from RAM with lockout; recovery path
+  - id: elf
+    text: ELF verified (size, map, sections, vector table) before UF2 packaging; provenance recorded
+  - id: recovery
+    text: BOOTSEL recovery verified on the physical board
+  - id: review
+    text: Human review done for overclock or resource conflicts

@@ -6,5 +6,6 @@
     "explicit ownership",
     "exception policy defined",
     "avoid uncontrolled dynamic allocation where constrained"
-  ]
+  ],
+  "applies_to": ["**/*.cpp", "**/*.cc", "**/*.cxx", "**/*.hpp", "**/*.hh", "**/*.hxx"]
 }

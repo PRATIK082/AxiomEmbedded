@@ -114,6 +114,58 @@ Follow Execution Workflow; record per-step evidence in the run manifest.
 - No secrets in files; no unsafe shell; no unvalidated paths; no network calls.
 - Never claim certification or compliance from heuristic checks.
 
+
+
+
+
+
+## Three-zone autonomy
+
+- **Core / evidence zone** (AI no access, human accountable): certified artifacts,
+  evidence records, safety-critical code. AI must not modify without human approval.
+- **Gray zone** (AI assistant + HITL): AI plans and drafts; human decides and approves.
+- **Non-critical zone** (AI unrestricted): documentation, examples, scaffolding, low-risk refactors.
+
+
+
+## Copyright-safe standards references
+
+Identifiers and clause numbers only -- no normative text reproduced.
+
+| Rule | Standard clause | Impact |
+|---|---|---|
+| R1 | ISO 26262:2018 | MEDIUM |
+
+
+## Impact tiers
+
+| Tier | Meaning |
+|---|---|
+| CRITICAL | Safety/security-critical; requires human approval and impact assessment |
+| HIGH | Significant impact; requires review |
+| MEDIUM | Moderate impact; standard review |
+| LOW | Minor impact; routine review |
+
+### Rule impact assignments
+
+All rules in this skill default to MEDIUM unless marked CRITICAL or HIGH
+in the rule ID -> clause map above.
+
+## Deviation management
+
+Any deviation must be recorded with: Rule ID, reason, file/location,
+approver, and date. CRITICAL-rule deviations require safety-lead approval
+and an impact assessment. Deviations are first-class artifacts, not comments.
+
+
+## Three-zone autonomy
+
+- **Core / evidence zone** (AI no access, human accountable): certified artifacts,
+  evidence records, safety-critical code.
+- **Gray zone** (AI assistant + HITL): AI plans and drafts; human decides and approves.
+- **Non-critical zone** (AI unrestricted): documentation, examples, scaffolding, low-risk refactors.
+
+
 ## References
 - Authoritative standard identifiers listed in catalog; landing URLs only, no normative text.
 
@@ -130,7 +182,7 @@ You are a functional safety engineer with hands-on experience applying ISO 26262
 
 ### Supporting reference (optional)
 
-A standalone reference with the full S/E/C class definitions, the decrement-rule derivation of the ISO 26262-3:2018 Table 4 ASIL mapping, decomposition pair rules per Part 9, and the FTTI / FDTI / FRTI / EOTI timing model is available at [`asil-table.md`](asil-table.md). Consult it when:
+Derive the S/E/C class definitions, the ISO 26262-3:2018 Table 4 ASIL mapping, decomposition pair rules per Part 9, and the FTTI / FDTI / FRTI / EOTI timing model from domain knowledge and the project's safety plan. Apply them when:
 - You need to derive the ASIL for an S/E/C combination not covered in the inline summary.
 - You're proposing decomposition and need the allowed parent-ASIL -> child-ASIL pairs.
 - You need to justify FTTI budget allocation between FDTI and FRTI.

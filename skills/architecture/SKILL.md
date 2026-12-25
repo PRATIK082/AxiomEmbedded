@@ -4,7 +4,7 @@ description: >
   System/software architecture views, interface contracts, allocation, and
   evaluation. Use when structuring a system, defining ICDs/APIs, or reviewing
   layering.
-version: 1.3.0
+version: 1.3.1
 domains: [all]
 platforms: [all]
 
@@ -98,7 +98,162 @@ fewer than these four for anything above QM:
    path) are retired by spike prototypes with measured results before detailed
    design -- the prototype report is architecture evidence.
 
-## 5. Baselining gates (blocking)
+## 5. Review depth selection
+
+Choose the depth before reading code, and record the choice and its reason in
+the plan header. Depth depends on how much architecture is in play, not on how
+large the diff is.
+
+| Depth | Choose when | What runs |
+|---|---|---|
+| Full two-phase | New product or subsystem, cross-processor interface, uncertain OS/compute choice, or an explicitly requested architecture review | Every step of Section 6, ending in an explicit approval gate |
+| Architecture delta | An existing architecture with a bounded interface, resource, concurrency, or lifecycle change | Only the affected boundaries and their neighbours: re-run the interfaces, budgets, and evaluation axes the change can move; no full re-plan |
+| Fast path | An isolated fix with no architecture impact -- no interface, budget, or allocation change | No gate. State `no architecture gate: <reason>` and hand the change to implementation |
+
+When in doubt between delta and fast path, choose delta: an unbudgeted
+interface change is how architecture erodes. A fast-path task that discovers a
+boundary change stops and re-enters at delta or full depth.
+
+## 6. Architecture workflow
+
+### 6.1 Phase 1 -- plan and decision
+
+1. **Context.** Exact target and revision (part, board, SoC variant), OS/SDK
+   versions, existing modules, operating states, users, interfaces, hard
+   constraints, resource and timing budgets, power, cost, reliability, and
+   unknowns. Tag every statement as fact (with source), assumption, or
+   measurement.
+2. **Topology.** Draw the actual system: processors and boundaries, hardware
+   ownership, ISR/task/process placement, major data and control flows,
+   persistent state, boot and update path, reset and recovery. Do not draw a
+   topology the silicon does not have.
+3. **Interface-first.** Before proposing files, define each module's
+   responsibility, inputs and outputs, failure semantics, schema or signature,
+   timing expectation, concurrency model, and compatibility rule. An interface
+   without an error model is incomplete.
+4. **Options and evaluation.** List viable options, including keeping what
+   exists. Decline an option only with a stated reason. Rate each option on the
+   matrix in Section 7.1.
+5. **Decision gate.** State Proceed, Revise, or Reject, name every blocker, and
+   list modules in dependency order with the evidence each one needs.
+6. **Approval.** Present the plan and ask for explicit approval of that plan
+   revision. Silence, time pressure, or a generic "implement it" is not
+   approval. A recorded approval for the same revision counts; a material
+   change in requirements, hardware, or risk reopens the gate.
+
+### 6.2 Phase 2 -- module oversight
+
+Enter only after approval. Order modules from low to high dependency and run
+one loop per module:
+
+**interface -> implementation -> evidence -> checkpoint -> next module**
+
+- **Interface.** Publish the module contract first -- header, schema, endpoint
+  -- with lifetime, ownership, error behavior, timing, and versioning.
+- **Implementation.** Confined to the approved module and its shared
+  contracts.
+- **Evidence.** The cheapest credible check the risk requires: build, unit,
+  integration, simulation, or on-target. Never report a check as passed unless
+  it ran.
+- **Checkpoint.** Report with the template in Section 7.4 and stop for
+  approval by default.
+- **Next module.** Continue only under an explicit batch authorization that is
+  bounded in scope and duration.
+
+A material deviation -- an interface assumption broken, a timing budget
+exceeded, a partitioning change -- stops the loop and reopens Phase 1. Do not
+redesign silently inside implementation.
+
+## 7. Evaluation, decision policy, and templates
+
+### 7.1 Five-axis evaluation matrix
+
+Gate hard constraints first: deadline, safety function, power ceiling, cost
+cap, mandated platform, legal limits. An option that violates a non-negotiable
+constraint is excluded before any preference rating -- no average or total
+score may hide that violation.
+
+| Axis | What a defensible rating answers | Typical evidence |
+|---|---|---|
+| Hardware efficiency | CPU and DMA load, RAM and flash, bus bandwidth, idle and wake cost | Datasheet limits, measured traces, resource estimates |
+| Complexity | Count of stateful parts, coupling, boot order, communication paths, error paths | Component diagram, dependency count |
+| Maintainability | Test seams, observability, replaceability, fit with conventions | Interface contracts, test plan, repository structure |
+| Real-time behavior | Worst-case blocking, ISR budget, deadline and jitter, priority inversion | Timing budget, scheduling analysis, on-target measurement plan |
+| Safety/robustness | Failsafe behavior, timeouts, watchdog, brownout and reboot recovery | Failure-mode table, fault-injection plan, recovery invariants |
+
+Rate every option on every axis as **Good**, **Trade-off**, **Problem**, or
+**Unknown**, each with one sentence that names the evidence or the missing
+evidence. Add an axis (power, cost, security, upgradeability) only when a
+product constraint makes it decisive. Unknown is never renamed Good and never
+averaged away.
+
+### 7.2 Decision policy
+
+- **Proceed** -- every known hard constraint is satisfied and each remaining
+  Unknown has a bounded validation plan: what will be checked, how, and by
+  when.
+- **Revise** -- a material concern is correctable, or the evidence needed to
+  authorize implementation is missing.
+- **Reject** -- no option satisfies a hard constraint, or the risks cannot be
+  made acceptable inside the scope.
+
+The matrix is a reasoning aid, not proof. Measurable acceptance criteria still
+govern.
+
+### 7.3 Plan template
+
+```text
+Architecture plan: <feature> | revision: <id> | depth: full | delta | fast
+Context: <requirements, hard constraints, exact target and revision, facts vs assumptions>
+Topology: <processors, boundaries, flows, ownership, boot/update, recovery>
+Interfaces: <inputs, outputs, owners, error and timing contracts, versions>
+Options: <viable options; declined options with reason>
+Evaluation: <Good | Trade-off | Problem | Unknown per axis, with justification>
+Decision: <Proceed | Revise | Reject>; blockers: <named>
+Module order: M1 -> M2 -> M3 (dependency order)
+Evidence: <checks required; what is unavailable>
+Approval: requested | approved (<source>, revision) | superseded
+```
+
+### 7.4 Checkpoint template
+
+```text
+Module: <name> [index/total] | approved plan: <revision>
+Interface: <published contracts and owners>
+Changed files: <paths>
+Dependency status: <blocking / non-blocking>
+Observed evidence: <command, pass/fail, scope>
+Known gaps: <unverified timing, hardware, risks>
+Next module: <name> | approval: needed | batch-authorized (<bounds>)
+```
+
+### 7.5 Proposed architecture versus demonstrated evidence
+
+Keep two columns in every report: what the design proposes, and what has been
+measured. A pin map, timing diagram, or wiring plan is design evidence; only a
+measurement or a target log is hardware evidence. State explicitly what has not
+been implemented, built, or tested, and never let a proposed interface read as
+a verified one.
+
+### 7.6 Architecture decision records
+
+A long-lived decision -- partitioning, OS choice, bus, versioning policy,
+safety mechanism -- gets a short ADR: status, context, options, decision,
+consequences (good and bad), and the trigger that would reopen it. One decision
+per record; supersede instead of rewriting. Store ADRs with the architecture,
+not in chat history. Use the dedicated ADR skill for the full format.
+
+### 7.7 Failure modes this workflow catches
+
+- Undocumented interface between two modules -> integration defect after the fact.
+- Hardware topology assumed rather than confirmed -> design against silicon that does not exist.
+- Proposed design reported as measured -> false confidence before bring-up.
+- Aggregate score hides a violated deadline or safety constraint.
+- Approval inferred from silence -> implementation proceeds on an unapproved plan.
+- Scope grows during implementation without reopening Phase 1.
+- Variant or board revision assumed from a similar target -> wrong pins, wrong limits.
+
+## 8. Baselining gates (blocking)
 
 1. All four views present and mutually consistent (correspondence per 42010).
 2. Every interface specified with error model and versioning.
@@ -106,28 +261,28 @@ fewer than these four for anything above QM:
 4. Safety/security allocations trace to `safety`/`security` requirements.
 5. ADRs recorded for all significant decisions; top risks retired by prototype.
 
-## 6. Verification of this skill (Phase 4 gate)
+## 9. Verification of this skill (Phase 4 gate)
 
 - Architecture claims trace to requirements via the traceability matrix.
-- No implementation starts on an unevaluated architecture (S5).
+- No implementation starts on an unevaluated architecture (S8).
 
 
 
-## 7. Firmware project structure and dependency rules
+## 10. Firmware project structure and dependency rules
 
-### 7.1 Mandatory project layout
+### 10.1 Mandatory project layout
 Firmware projects must use:
 ```
 project/
-"oe"EUR"EUR app/
-"oe"EUR"EUR module/
-"oe"EUR"EUR interface/
-"oe"EUR"EUR bsp/
-"oe"EUR"EUR platform/
-"oe"EUR"EUR middleware/
-"oe"EUR"EUR docs/
-"oe"EUR"EUR tools/
-"""EUR"EUR tests/
+|-- app/
+|-- module/
+|-- interface/
+|-- bsp/
+|-- platform/
+|-- middleware/
+|-- docs/
+|-- tools/
+`-- tests/
 ```
 - `app/` -- state machines, orchestration, startup, task creation. Must not contain register access, HAL calls, or peripheral drivers.
 - `module/` -- business logic (motor, imu, control, telemetry, navigation, power). May depend only on `interface/`. Must not access HAL, CMSIS, GPIO/UART/SPI registers.
@@ -136,22 +291,22 @@ project/
 - `platform/` -- vendor-specific code (platform/<target>/core, hal, cmsis, startup, linker). Contains CubeMX/HAL/CMSIS/startup/linker. Must never contain business logic.
 - `middleware/` -- third-party (freertos, lwip, fatfs, usb). Isolated from application logic.
 
-### 7.2 Dependency rules
+### 10.2 Dependency rules
 Allowed direction (top-down only): `APP -> MODULE -> INTERFACE -> BSP -> PLATFORM`. Forbidden: `APP -> HAL`, `APP -> STM32_GPIO/UART`, `MODULE -> HAL`, `MODULE -> Register Access`, `MODULE -> CMSIS`, `MODULE -> FreeRTOS internals`, `PLATFORM -> MODULE`, `PLATFORM -> APP`, `BSP -> APP`. No circular dependencies.
 
-### 7.3 Platform isolation rules
+### 10.3 Platform isolation rules
 All MCU vendor files must reside inside `platform/<target>/` (e.g. `platform/stm32f407/`, `platform/esp32s3/`). Never place generated vendor code in project root. Forbidden at repo root: `/Core`, `/Drivers` -- move into platform directory.
 
-### 7.4 Interface rules
+### 10.4 Interface rules
 Every hardware service must expose an interface (e.g. `uart_if_t` with function pointers). Modules interact only with interfaces; must not know UART instance, GPIO port, DMA channel, MCU family.
 
-### 7.5 Module rules
+### 10.5 Module rules
 Each module owns one responsibility. Good: motor, imu, control, telemetry, storage. Bad: system_manager, all_in_one, utility, misc. Avoid god-modules.
 
-### 7.6 RTOS separation
+### 10.6 RTOS separation
 RTOS task creation belongs to `app/`; business logic belongs to `module/`. Pattern: `TASK -> MODULE API -> INTERFACE -> DRIVER`.
 
-### 7.7 Architecture validation checklist
+### 10.7 Architecture validation checklist
 - [ ] Project follows required directory layout
 - [ ] No HAL usage in `app/`
 - [ ] No HAL usage in `module/`
@@ -166,4 +321,56 @@ RTOS task creation belongs to `app/`; business logic belongs to `module/`. Patte
 - [ ] Dependency direction is correct
 
 If violations found: report, explain harm, suggest corrected architecture, refactor.
+
+
+
+
+
+
+
+## Three-zone autonomy
+
+- **Core / evidence zone** (AI no access, human accountable): certified artifacts,
+  evidence records, safety-critical code. AI must not modify without human approval.
+- **Gray zone** (AI assistant + HITL): AI plans and drafts; human decides and approves.
+- **Non-critical zone** (AI unrestricted): documentation, examples, scaffolding, low-risk refactors.
+
+
+
+## Copyright-safe standards references
+
+Identifiers and clause numbers only -- no normative text reproduced.
+
+| Rule | Standard clause | Impact |
+|---|---|---|
+| R1 | (none declared) | LOW |
+
+
+## Impact tiers
+
+| Tier | Meaning |
+|---|---|
+| CRITICAL | Safety/security-critical; requires human approval and impact assessment |
+| HIGH | Significant impact; requires review |
+| MEDIUM | Moderate impact; standard review |
+| LOW | Minor impact; routine review |
+
+### Rule impact assignments
+
+All rules in this skill default to MEDIUM unless marked CRITICAL or HIGH
+in the rule ID -> clause map above.
+
+## Deviation management
+
+Any deviation must be recorded with: Rule ID, reason, file/location,
+approver, and date. CRITICAL-rule deviations require safety-lead approval
+and an impact assessment. Deviations are first-class artifacts, not comments.
+
+
+## Three-zone autonomy
+
+- **Core / evidence zone** (AI no access, human accountable): certified artifacts,
+  evidence records, safety-critical code.
+- **Gray zone** (AI assistant + HITL): AI plans and drafts; human decides and approves.
+- **Non-critical zone** (AI unrestricted): documentation, examples, scaffolding, low-risk refactors.
 

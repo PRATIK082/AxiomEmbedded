@@ -1,0 +1,21 @@
+gates:
+  - id: provenance
+    text: Model hash, training revision, dataset hash, export tool version, and command recorded
+  - id: matrix
+    text: Export matrix row appended and linked to the artifact hash
+  - id: header
+    text: Generated header discovered from build output, hash-checked, API audited
+  - id: porting
+    text: Exactly one porting layer; domain header only; no generated code edited
+  - id: callback
+    text: Callback contract written; no allocation, blocking, logging, or inference in callback
+  - id: concurrency
+    text: Worker owns inference; queue bounded; drop policy explicit; priorities and locks documented
+  - id: memory
+    text: Arena static and sized from generated constant; no heap on the sample path; stack high-water measured
+  - id: parity
+    text: Golden vectors committed; tolerance explicit per dtype; multiple operating points compared
+  - id: latency
+    text: p50/p99 latency, memory headroom, and drop counts within budget
+  - id: review
+    text: Human review done for quantization mismatch or missing operator deviations

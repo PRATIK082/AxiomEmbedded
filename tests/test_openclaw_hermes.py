@@ -7,7 +7,7 @@ import sys
 import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-DOC = ROOT / "clients" / "OPENCLAW_HERMES.md"
+DOC = ROOT / "integrations" / "clients" / "OPENCLAW_HERMES.md"
 
 
 def test_audit_script_passes():
@@ -30,4 +30,4 @@ def test_doc_pins_real_server_command():
 def test_doc_declares_installer_pending():
     text = DOC.read_text(encoding="utf-8")
     assert "not yet cover" in text or "pending" in text.lower()
-    assert "270/270" in text
+    assert "292/292" in text

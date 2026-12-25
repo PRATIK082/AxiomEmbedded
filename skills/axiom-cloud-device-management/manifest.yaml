@@ -1,0 +1,19 @@
+id: axiom-cloud-device-management
+version: 1.0.0
+contract_version: 1
+type: reusable-skill
+source_of_truth:
+  instructions: SKILL.md
+  contract: manifest.yaml
+facets:
+  domains:
+  - platform
+  platforms:
+  - mcu
+  - mpu
+  - soc
+standards: []
+axiom:
+  dotted_name: axiom.platform.cloud_device_management
+  maturity: experimental
+  category: design

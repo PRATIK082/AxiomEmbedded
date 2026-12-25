@@ -30,6 +30,9 @@ skill_families:
     - axiom-robotics-requirements-traceability
   coding:
     - axiom-robotics-realtime-coding-guidelines
+    - axiom-ml-data-operations
+  testing:
+    - axiom-renode-model-fidelity
   code_review:
     - axiom-robotics-software-review
   safety:

@@ -1,0 +1,65 @@
+# Generic embedded domain profile
+# SPDX-License-Identifier: Apache-2.0
+
+domain: generic-embedded
+version: '1.0.0'
+title: Generic embedded engineering domain
+
+description: >
+  Cross-industry embedded software and systems engineering covering
+  bare-metal, RTOS and embedded Linux on MCU, MPU and SoC targets. This is
+  the fallback domain: it carries the shared embedded capability set and
+  inherits regulated-industry overlays when a project declares one.
+  Applicable standards include MISRA C/C++, CERT C/C++ and IEC 61508 when
+  the project inherits a safety context.
+
+applicable_standards:
+  - misra-c
+  - misra-cpp
+  - sei-cert-c
+  - sei-cert-cpp
+  - iec-61508
+
+skill_families:
+  coding:
+    - axiom-framework-micropython
+    - axiom-framework-pico-sdk
+    - axiom-framework-stm32cube
+  architecture:
+    - axiom-board-profiles-pin-planning
+    - axiom-bom-mechanical-enclosure
+    - axiom-power-budget-rail-design
+    - axiom-rpc-ipc-protocol-design
+  testing:
+    - axiom-renode-model-fidelity
+  vnv:
+    - axiom-handoff-bundle-verifier
+  assurance:
+    - axiom-evidence-loop-production-gate
+
+engineering_process_map:
+  phases:
+    - requirements-analysis
+    - requirements-allocation
+    - architecture
+    - detailed-design
+    - implementation
+    - unit-verification
+    - integration-verification
+    - system-verification
+    - validation
+  gates:
+    - requirements-review
+    - architecture-review
+    - design-review
+    - implementation-review
+    - verification-review
+    - validation-review
+    - release-review
+
+risk_classes: [low, medium, high, critical]
+safety_critical: false
+security_critical: false
+
+platforms: [mcu, mpu, soc, bare-metal, rtos, embedded-linux]
+languages: [c, cpp, rust, python]

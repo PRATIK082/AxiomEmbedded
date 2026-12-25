@@ -8,7 +8,7 @@ description: >
   HIL status, and tolerance deltas so no SIL pass is ever reported as hardware
   proof. Use when a campaign must graduate simulation cases to the bench
   without rewriting assertions.
-version: 1.2.0
+version: 1.2.1
 author: AxiomEmbedded
 license: Apache-2.0
 domains: [all]
@@ -174,6 +174,39 @@ unmodeled latency, idealized fault shape) and recorded in the fidelity log,
 never dismissed. Update-path faults from `axiom-firmware-lifecycle` join
 the parity set where the virtual target models storage.
 
+## Virtual target artifacts and ownership
+
+| Artifact | Owns | Must be pinned | Common mistake |
+|---|---|---|---|
+| .repl | Emulated CPU, memories, peripherals, registers, IRQ topology, board wiring | Model revision and hash | Treating it as the production device tree or an electrical schematic |
+| .resc | Machine setup, model load, firmware image, terminals, virtual device connections, execution controls | Script hash plus every included file | Copying an unrelated board script instead of extending a verified one |
+| .robot | Executable checks, stimulus, assertions, setup/teardown | Suite hash and keyword library version | Asserting an initialization message instead of the outcome |
+| .elf | Exact target-architecture firmware built from the project revision and toolchain | SHA-256 plus source revision and toolchain | Loading a stale or locally patched image |
+
+- Prefer a small script that extends a verified board over a copied, unrelated one; check whether the script already loads the image or starts the machine to avoid a double load/start.
+- Resolve paths relative to the script location and do not mix path syntaxes.
+- Take exact keyword signatures and object names from the installed simulator version and the loaded platform description, not from snippets.
+
+## Baseline pinning
+
+A SIL verdict is valid only for the exact tuple that produced it: platform description hash, script hash, firmware ELF sha256, toolchain and test suite hash. Any change to one member invalidates the verdicts that depended on it; re-run before promotion and keep the old baseline for comparison. The promotion report records the full tuple for both the SIL baseline and the HIL run, so a reader can tell exactly which firmware was promoted.
+
+## Promotion ceiling
+
+Promotable from SIL to HIL (the logic survives the change of world):
+- Functional logic, protocol sequences, state machines and error paths that the model represents.
+- Software fault handling: watchdog, timeout, recovery and bounded retry, where the fault can be injected in both worlds.
+- Deterministic data transformations, parsers and timing-independent assertions.
+
+Never promotable from SIL as hardware evidence (a SIL PASS cannot close these):
+- Electrical behavior: voltage, current, drive strength, signal integrity, bus loading.
+- Power: rails, sequencing, inrush, brownout, sleep current.
+- Timing jitter and oscillator tolerance: interrupt latency, watchdog clocks, deadline margins under real scheduling.
+- RF and wireless behavior, EMC, thermal behavior and analog fidelity.
+- Cache, DMA, peripheral errata and manufacturing variation not represented by the model.
+
+For these claims a SIL result is at best a precondition; run HIL with instruments or physical acceptance and report at that level.
+
 ## Model Fidelity Log
 
 Every promoted campaign maintains a fidelity log: simulator plus version,
@@ -181,6 +214,25 @@ plant model revision, modeled versus unmodeled peripherals, known timing
 idealizations, and prior SIL/HIL divergences with disposition. New
 divergences update the log; repeated unexplained divergence blocks further
 promotion until the model or the tolerance policy is corrected.
+
+### Fidelity classes per claim
+
+| Class | Meaning | Allowed claim |
+|---|---|---|
+| SUPPORTED | The model represents the mechanism and the assertion exercises it | Strong PASS for that behavior |
+| APPROXIMATE | The model represents the mechanism with known idealizations | PASS only with the idealization stated; never a hardware claim |
+| MISSING | No model for the mechanism | BLOCKED_BY_MODEL: do not run the claim here, escalate |
+| UNVERIFIED | A model exists but its fidelity for this mechanism is not established | Provisional at best; treat as not proven until classified |
+
+A tool running without errors is not proof that the device semantics are right. Classify each critical behavior before promotion and claim PASS only for SUPPORTED behaviors that an actual assertion exercised.
+
+### Model coverage is not test coverage
+
+Track them as two separate numbers:
+- Test coverage: which checks ran and passed, taken from the test report.
+- Model coverage: which mechanisms of the product the model represents, taken from the fidelity log.
+
+High test coverage over low model coverage means many tests inside a small world. A requirement that depends on an unmodeled mechanism stays uncovered even when every test passed.
 
 ## Boundary End-Caps
 
@@ -190,6 +242,87 @@ promotion until the model or the tolerance policy is corrected.
   delta, and fidelity notes side by side for every case.
 - Out of scope: plant-model development or calibration (models are inputs
   with versions; tuning them is a separate workstream recorded as such).
+
+## Advanced V&V patterns (P1)
+
+### Co-simulation `[MEDIUM]`
+Verilator/SystemC/FPGA co-simulation for early SIL; promote sampled cases to
+HIL. Record simulator and model versions in the fidelity log.
+
+### RESD sensor replay `[MEDIUM]`
+Deterministic replay of recorded sensor streams in both SIL and HIL; preserve
+timestamps and sampling cadence.
+
+### Cloud emulation `[MEDIUM]`
+Wokwi/esp-emu/QEMU for hardware-free SIL smoke; promotion to physical rig
+remains mandatory for release claims.
+
+### Panic/core-dump decoding `[HIGH]`
+Automated backtrace decode on failure in either world; attach decoded trace
+to the promotion report.
+
+### Multi-DUT promotion `[HIGH]`
+Promote multi-DUT scenarios with per-device tolerance maps; keep dual
+verdicts per DUT.
+
+## Standards rule map (copyright-safe: IDs + clauses only)
+
+| Rule ID | Standard clause | Intent (paraphrased) |
+|---|---|---|
+| SH-R1 | ISO 26262-6 S9/S10 | Unit and integration verification |
+| SH-R2 | ISO/IEC/IEEE 29119 | Test process and reporting |
+
+
+
+
+
+
+## Three-zone autonomy
+
+- **Core / evidence zone** (AI no access, human accountable): certified artifacts,
+  evidence records, safety-critical code. AI must not modify without human approval.
+- **Gray zone** (AI assistant + HITL): AI plans and drafts; human decides and approves.
+- **Non-critical zone** (AI unrestricted): documentation, examples, scaffolding, low-risk refactors.
+
+
+
+## Copyright-safe standards references
+
+Identifiers and clause numbers only -- no normative text reproduced.
+
+| Rule | Standard clause | Impact |
+|---|---|---|
+| R1 | (none declared) | LOW |
+
+
+## Impact tiers
+
+| Tier | Meaning |
+|---|---|
+| CRITICAL | Safety/security-critical; requires human approval and impact assessment |
+| HIGH | Significant impact; requires review |
+| MEDIUM | Moderate impact; standard review |
+| LOW | Minor impact; routine review |
+
+### Rule impact assignments
+
+All rules in this skill default to MEDIUM unless marked CRITICAL or HIGH
+in the rule ID -> clause map above.
+
+## Deviation management
+
+Any deviation must be recorded with: Rule ID, reason, file/location,
+approver, and date. CRITICAL-rule deviations require safety-lead approval
+and an impact assessment. Deviations are first-class artifacts, not comments.
+
+
+## Three-zone autonomy
+
+- **Core / evidence zone** (AI no access, human accountable): certified artifacts,
+  evidence records, safety-critical code.
+- **Gray zone** (AI assistant + HITL): AI plans and drafts; human decides and approves.
+- **Non-critical zone** (AI unrestricted): documentation, examples, scaffolding, low-risk refactors.
+
 
 ## References
 

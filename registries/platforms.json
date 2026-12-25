@@ -28,5 +28,8 @@
     "x86",
     "xtensa",
     "zephyr"
-  ]
+  ],
+  "aliases": {
+    "linux": "embedded-linux"
+  }
 }

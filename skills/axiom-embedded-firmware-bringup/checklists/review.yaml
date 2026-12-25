@@ -1,6 +1,14 @@
 gates:
   - id: scope
     text: Scope, inputs, prerequisites recorded
+  - id: identity
+    text: Exact target resolved (part, revision, module suffix, flash/RAM) with the resolution envelope; no limits borrowed from a similar board
+  - id: pin-contract
+    text: Pin-ownership table complete; reserved/strapping/flash/USB/ADC2/input-only pins treated as constraints; level and current budgets checked
+  - id: programming
+    text: Programming path writes, verifies and reads back the image hash; boot identity and reset reason read from firmware
+  - id: stages
+    text: Each bring-up stage carries MEASURED evidence or an approved deviation
   - id: method
     text: Workflow steps executed with evidence
   - id: validation

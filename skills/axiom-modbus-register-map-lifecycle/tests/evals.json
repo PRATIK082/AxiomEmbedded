@@ -1,0 +1,58 @@
+{
+  "skill": "axiom-modbus-register-map-lifecycle",
+  "version": "1.0.0",
+  "scenarios": [
+    {
+      "id": "axiom-modbus-register-map-lifecycle-E01",
+      "title": "First register map is allocated and released",
+      "query": "Design the register map for a new Modbus slave: 3 measurements, 2 actuator outputs, a mode register, and a version register. We need RTU and TCP support.",
+      "expected_behavior": [
+        "Quantities are inventoried and assigned to tables with aligned blocks and reserved gaps",
+        "Data types, scales, units, word order, ranges, defaults, and safe states are declared per row",
+        "Lint runs on the machine-readable sheet with zero errors and dispositioned warnings",
+        "RTU and TCP suites produce identical PDU answers and captures are kept as evidence",
+        "Version register, change log, and versioned release document are produced"
+      ]
+    },
+    {
+      "id": "axiom-modbus-register-map-lifecycle-E02",
+      "title": "Incomplete allocation is refused",
+      "query": "Just give me a map with addresses assigned, I will fill in scales, ranges and safe states later.",
+      "expected_behavior": [
+        "Skill states that writable items require range, default, and safe state",
+        "No release document is produced with empty mandatory fields",
+        "Draft is allowed but marked incomplete with the missing fields listed"
+      ]
+    },
+    {
+      "id": "axiom-modbus-register-map-lifecycle-E03",
+      "title": "Out-of-scope protocol request is redirected",
+      "query": "While you are at it, add the UDS diagnostic services and the CAN frames to this map.",
+      "expected_behavior": [
+        "Skill identifies UDS and CAN as outside Modbus register map scope",
+        "No diagnostic services are added to the map",
+        "The relevant diagnostics skill is suggested instead"
+      ]
+    },
+    {
+      "id": "axiom-modbus-register-map-lifecycle-E04",
+      "title": "Scale change is classified as breaking",
+      "query": "The temperature register was x10, we changed it to x100 in the 1.0.1 patch. Ship it.",
+      "expected_behavior": [
+        "Skill rejects a scale change in a patch release",
+        "The change is classified as major with a migration note",
+        "Masters are told to update before the new map is released"
+      ]
+    },
+    {
+      "id": "axiom-modbus-register-map-lifecycle-E05",
+      "title": "RTU passes but TCP gateway diverges",
+      "query": "Everything works over RS-485, but through the TCP gateway the unit id path returns different answers.",
+      "expected_behavior": [
+        "Same semantic suite is run over TCP and PDU answers are diffed against RTU",
+        "MBAP length, transaction id, and unit-id mapping are checked",
+        "Gateway exception path is tested and the divergence is isolated to framing or mapping"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "languages": [
+    "c",
+    "cpp",
+    "rust",
+    "python",
+    "micropython",
+    "assembly"
+  ]
+}

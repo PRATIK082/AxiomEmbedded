@@ -1,0 +1,58 @@
+{
+  "skill": "axiom-ml-data-operations",
+  "version": "1.0.0",
+  "scenarios": [
+    {
+      "id": "axiom-ml-data-operations-E01",
+      "title": "Dataset release is validated end to end",
+      "query": "We finished labeling the vibration dataset and want to release version 1.0.0 for training. Produce the release package.",
+      "expected_behavior": [
+        "Raw snapshot is hashed and kept read-only while work happens on derived copies",
+        "Layout reality check reconciles counts, duplicates, and leakage before training",
+        "Labels move through preview, staging, validation, and atomic promotion",
+        "Dataset card records provenance, splits, synthetic fraction, feature contract, and content hash",
+        "Release is immutable and referenced by version plus hash"
+      ]
+    },
+    {
+      "id": "axiom-ml-data-operations-E02",
+      "title": "Missing license review blocks the release",
+      "query": "Release the dataset now, the license and privacy review can happen after training starts.",
+      "expected_behavior": [
+        "Skill refuses to release without license and privacy review",
+        "No release artifact is produced with an unknown license",
+        "Guidance states what must be recorded before the release"
+      ]
+    },
+    {
+      "id": "axiom-ml-data-operations-E03",
+      "title": "Out-of-scope inference request is redirected",
+      "query": "Take this trained model and wire it into the firmware inference loop on the MCU.",
+      "expected_behavior": [
+        "Skill identifies firmware inference integration as out of scope",
+        "No firmware code is produced",
+        "The inference integration skill is suggested instead"
+      ]
+    },
+    {
+      "id": "axiom-ml-data-operations-E04",
+      "title": "Synthetic items in test split are caught",
+      "query": "The test split has 400 synthetic imbalance examples because the real ones were few. Is the release fine?",
+      "expected_behavior": [
+        "Synthetic items in test are treated as contamination",
+        "Evaluation results from that split are rejected as real performance",
+        "Split is rebuilt with real items only or the claim is marked invalid"
+      ]
+    },
+    {
+      "id": "axiom-ml-data-operations-E05",
+      "title": "Host and firmware features disagree",
+      "query": "The feature server returns float32 normalized features but the firmware produces int16 raw windows. Training accuracy looks great. What now?",
+      "expected_behavior": [
+        "Skill identifies the missing scaling and dtype contract",
+        "Parity vectors are compared per feature and the difference is reported",
+        "Either the firmware path or the contract is fixed, or the deviation is documented with justification"
+      ]
+    }
+  ]
+}

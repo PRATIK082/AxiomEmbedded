@@ -1,8 +1,11 @@
 # Skill Catalog (summary)
 
-Machine source: `skills/catalog.yaml` (259 skills). Facet index: `skills/registry.yaml`.
+Machine source: `skills/catalog.yaml` (292 skills). Facet index: `skills/registry.yaml`.
 
-## axiom-* workflow skills (30; beta: 2, experimental: 28)
+## axiom-* workflow skills (230 total; production: 7, beta: 4, experimental: 219)
+
+The table below lists the original 30-skill scaffold set; the authoritative
+list of all 230 `axiom-*` skills is `skills/catalog.yaml`.
 
 | Skill | Maturity |
 |---|---|
@@ -39,7 +42,7 @@ Machine source: `skills/catalog.yaml` (259 skills). Facet index: `skills/registr
 
 *beta-leaning scaffolds with richer metadata; formally beta only after script+test+example acceptance (currently the 2 exemplars).
 
-## Legacy skills (58, production)
+## Legacy skills (62, production)
 Pre-existing flat skills (`autosar`, `automotive-diagnostics`, `adas`, ...),
 preserved unchanged and listed in catalog.yaml as production/legacy.
 Mapping vs axiom-*: `docs/migration/EXISTING_CAPABILITY_MAPPING.md`.

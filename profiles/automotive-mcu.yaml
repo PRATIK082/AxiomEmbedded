@@ -7,7 +7,7 @@ platforms:
   - arm-cortex-m
   - autosar-classic
 os:
-  - autosar-classic
+  - autosar-os
 languages:
   - c
 lifecycle: v-model
@@ -19,11 +19,14 @@ standards:
 capabilities:
   - requirements
   - architecture
+  - design
   - implementation
   - review
   - test
   - verification
   - validation
+  - deployment
+  - release
   - traceability
   - evidence
   - maintenance

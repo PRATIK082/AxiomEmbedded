@@ -26,6 +26,22 @@
       "path": "tools/documentation-generator"
     },
     {
+      "id": "ml-model-parity",
+      "path": "tools/ml-model-parity"
+    },
+    {
+      "id": "modbus-map-lint",
+      "path": "tools/modbus-map-lint"
+    },
+    {
+      "id": "ota-artifact-sign",
+      "path": "tools/ota-artifact-sign"
+    },
+    {
+      "id": "renode-sim",
+      "path": "tools/renode-sim"
+    },
+    {
       "id": "report-generator",
       "path": "tools/report-generator"
     },

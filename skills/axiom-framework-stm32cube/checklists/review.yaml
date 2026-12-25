@@ -1,0 +1,21 @@
+gates:
+  - id: identity
+    text: .ioc device family, name, and package match the physical part; versions recorded
+  - id: ownership
+    text: .ioc committed; tree clean before regeneration; .ioc is the single source of truth
+  - id: diff
+    text: Generated diff reviewed; only intended changes; USER CODE preserved
+  - id: user-code
+    text: No generated file edited outside markers; durable logic lives in owned modules
+  - id: clock
+    text: HSE_VALUE matches crystal; PLL and bus limits checked; flash latency; kernel clocks; budget record
+  - id: nvic
+    text: __NVIC_PRIO_BITS confirmed; grouping decided; every IRQ assigned; RTOS max-syscall respected
+  - id: dma
+    text: Stream conflicts checked; width and alignment; buffer lifetime; cache maintenance or non-cacheable mapping
+  - id: linker
+    text: Vector table and VTOR; bootloader offset; stack and heap sized; sections placed; map reviewed
+  - id: part
+    text: Device ID and revision read back and logged; option bytes recorded; errata reviewed
+  - id: review
+    text: Human review done for any deviation the generator cannot express

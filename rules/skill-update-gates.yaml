@@ -26,3 +26,7 @@ rules:
   - id: evidence-required
     severity: blocking
     automated: true
+applies_to:
+- "skills/**/SKILL.md"
+- "skills/**/*.yaml"
+- "skills/**/*.json"

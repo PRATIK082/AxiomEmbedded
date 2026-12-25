@@ -157,3 +157,17 @@ def test_install_tool_matches_cli(tmp_path):
     res = _call("install", {"client": "codex", "path": str(target)})["result"]
     assert res["client"] == "codex" and res["scope"] == "project"
     assert "[mcp_servers.axiom-embedded]" in (target / ".codex" / "config.toml").read_text(encoding="utf-8")
+
+
+def test_toolchain_analysis_and_hardware_tools():
+    # Dry-run / unknown-tool paths only: no probe, no hardware, no subprocess.
+    serial = _call("serial", {"port": "COM1", "dry_run": True})["result"]
+    assert serial["status"] == "dry-run" and serial["port"] == "COM1"
+    flash = _call("flash", {"firmware": "fw.bin", "dry_run": True})["result"]
+    assert flash["status"] == "dry-run" and flash["firmware"] == "fw.bin"
+    assert flash["command"][0] == "openocd"
+    uf2 = _call("flash", {"tool": "picotool-uf2", "firmware": "fw.uf2",
+                          "dry_run": True})["result"]
+    assert uf2["tool"] == "picotool-uf2" and "load" in uf2["command"]
+    assert _call("coverage", {"tool": "nope"})["result"]["status"] == "error"
+    assert _call("static", {"tool": "nope"})["result"]["status"] == "error"

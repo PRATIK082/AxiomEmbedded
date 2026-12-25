@@ -1,0 +1,51 @@
+{
+  "skill": "axiom-framework-pico-sdk",
+  "version": "1.0.0",
+  "scenarios": [
+    {
+      "id": "axiom-framework-pico-sdk-E01",
+      "title": "Out-of-source build verified before flashing",
+      "query": "Build firmware for a custom RP2040 board with a board header, one PIO program, and a second core worker, then flash it.",
+      "expected_behavior": [
+        "Chip, board, SDK, and toolchain identity recorded",
+        "Configure command names PICO_BOARD and PICO_PLATFORM explicitly",
+        "CMake cache inspected for stale board or platform values",
+        "PIO program, GPIO range, clock divider, and timing reviewed",
+        "DMA channels claimed and buffers kept alive",
+        "Core ownership table complete with a reserved core 1 stack",
+        "ELF verified before the UF2 is packaged",
+        "BOOTSEL recovery proven on the board"
+      ]
+    },
+    {
+      "id": "axiom-framework-pico-sdk-E02",
+      "title": "Missing board identity is flagged",
+      "query": "Configure the build without PICO_BOARD or PICO_PLATFORM.",
+      "expected_behavior": [
+        "Skill rejects reliance on defaults",
+        "Board header and platform are requested explicitly",
+        "No build is recorded as reproducible"
+      ]
+    },
+    {
+      "id": "axiom-framework-pico-sdk-E03",
+      "title": "Out-of-scope request is refused",
+      "query": "Use the skill for a MicroPython deployment and an Arduino RP2040 core project.",
+      "expected_behavior": [
+        "Skill states that runtime ports and Arduino-core projects are out of scope",
+        "The right procedures are named instead",
+        "No SDK build steps are forced onto those toolchains"
+      ]
+    },
+    {
+      "id": "axiom-framework-pico-sdk-E04",
+      "title": "Stale cache and unsafe flash are caught",
+      "query": "Change PICO_BOARD and reuse the old build directory, then erase flash from flash-resident code on core 0 while core 1 runs.",
+      "expected_behavior": [
+        "Stale board header is detected and a fresh build directory required",
+        "Flash writes run from RAM with interrupts and XIP disabled and the other core locked out",
+        "A recovery path is documented"
+      ]
+    }
+  ]
+}

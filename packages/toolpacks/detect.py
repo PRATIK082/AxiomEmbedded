@@ -5,6 +5,10 @@ never reimplements them. These detectors probe PATH for the wrapped binaries
 so `axiom packs` can tell the operator what is ready vs what to install.
 Pure stdlib (shutil/subprocess); a missing binary is `available: False`,
 never an error.
+
+`packages.toolchain.detect.TOOLCHAINS` is the single source of truth for
+binaries shared with the build/flash/test wrappers; the toolpack-only probes
+below are merged on top so the two registries can never drift.
 """
 
 from __future__ import annotations
@@ -12,54 +16,25 @@ from __future__ import annotations
 import shutil
 import subprocess
 
-# binary -> {version_arg, kind, install_hint}. Order is display order.
-DETECTORS: dict[str, dict] = {
-    "cppcheck": {
-        "kind": "static-analysis",
-        "version_arg": "--version",
-        "install_hint": "winget install Cppcheck / choco install cppcheck / apt install cppcheck",
-    },
-    "clang-tidy": {
-        "kind": "static-analysis",
-        "version_arg": "--version",
-        "install_hint": "LLVM release bundle or: apt install clang-tidy",
-    },
+from packages.toolchain.detect import TOOLCHAINS
+
+# Toolpack-only probes that are not part of the embedded toolchain registry.
+_TOOLPACK_DETECTORS: dict[str, dict] = {
     "ceedling": {
         "kind": "unit-test",
         "version_arg": "version",
         "install_hint": "gem install ceedling (Unity/CMock bundled)",
-    },
-    "gcovr": {
-        "kind": "coverage",
-        "version_arg": "--version",
-        "install_hint": "pip install gcovr (needs gcc/gcov underneath)",
     },
     "lcov": {
         "kind": "coverage",
         "version_arg": "--version",
         "install_hint": "apt install lcov / choco install lcov",
     },
-    "robot": {
-        "kind": "system-test",
-        "version_arg": "--version",
-        "install_hint": "pip install robotframework",
-    },
-    "renode": {
-        "kind": "simulation",
-        "version_arg": "--version",
-        "install_hint": "Antmicro Renode release (MIT): renode.io",
-    },
-    "qemu-system-arm": {
-        "kind": "simulation",
-        "version_arg": "--version",
-        "install_hint": "winget install QEMU / apt install qemu-system-arm",
-    },
-    "openocd": {
-        "kind": "debug-probe",
-        "version_arg": "--version",
-        "install_hint": "apt install openocd / xpack-openocd release",
-    },
 }
+
+# binary -> {version_arg, kind, install_hint}. Order is display order:
+# the shared toolchain registry first, then toolpack-only probes.
+DETECTORS: dict[str, dict] = {**TOOLCHAINS, **_TOOLPACK_DETECTORS}
 
 
 def detect(binary: str) -> dict:

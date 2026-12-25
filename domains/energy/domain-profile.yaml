@@ -1,0 +1,56 @@
+# Energy domain profile
+# SPDX-License-Identifier: Apache-2.0
+
+domain: energy
+version: '1.0.0'
+title: Energy systems engineering domain
+
+description: >
+  Energy generation, storage and grid-interface engineering covering battery
+  management systems, inverters, MPPT and power conversion. Applicable
+  standards include IEC 61508, IEC 62660, UL 1973 and MISRA C.
+
+applicable_standards:
+  - iec-61508
+  - iec-62660
+  - ul-1973
+  - misra-c
+
+skill_families:
+  safety:
+    - axiom-bms-design
+    - axiom-bms-diagnostics
+    - safety
+  coding:
+    - axiom-power-budget-rail-design
+  architecture:
+    - axiom-energy-grid-interface
+  code_review:
+    - code-review
+
+engineering_process_map:
+  phases:
+    - requirements-analysis
+    - requirements-allocation
+    - architecture
+    - detailed-design
+    - implementation
+    - unit-verification
+    - integration-verification
+    - system-verification
+    - validation
+  gates:
+    - requirements-review
+    - architecture-review
+    - design-review
+    - implementation-review
+    - verification-review
+    - validation-review
+    - release-review
+
+risk_classes: [SIL-1, SIL-2, SIL-3, SIL-4]
+safety_critical: true
+security_critical: true
+
+platforms: [mcu, mpu, soc]
+languages: [c, cpp, python]

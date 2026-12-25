@@ -1,0 +1,13 @@
+id: modbus-map-lint
+version: 1.0.0
+purpose: Lint Modbus register maps for overlap, alignment and lifecycle drift
+deterministic: true
+evidence: true
+dependencies: []
+facets:
+  domains:
+  - industrial
+  platforms:
+  - mcu
+  - mpu
+  standards: []

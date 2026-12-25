@@ -1,0 +1,57 @@
+{
+  "skill": "axiom-rpc-ipc-protocol-design",
+  "version": "1.0.0",
+  "scenarios": [
+    {
+      "id": "axiom-rpc-ipc-protocol-design-E01",
+      "title": "New MPU-to-MCU protocol is specified",
+      "query": "Design the control protocol between our MPU host and the MCU peer: shared memory rings, doorbell, requests and events. We need bounded memory and recoverable resets.",
+      "expected_behavior": [
+        "Requirement table lists message classes, sizes, rates, latency, and delivery guarantees",
+        "Frame layout has magic, version, lengths, sequence, correlation, and checksums with fixed-width fields",
+        "Semantics define response, retry, idempotency, and ordering per message type",
+        "Bridge contract states ring discipline, barriers, cache ownership, doorbell recovery, heartbeat, reset states, and version handshake"
+      ]
+    },
+    {
+      "id": "axiom-rpc-ipc-protocol-design-E02",
+      "title": "Missing transport guarantee stops the design",
+      "query": "The transport is a mailbox that may drop and reorder. Assume it is reliable and move on.",
+      "expected_behavior": [
+        "Skill refuses the assumption and records the actual guarantee",
+        "Either the weaker guarantee is stated to applications or sequence numbers and reassembly are added",
+        "Retry and dedupe are designed together, not separately"
+      ]
+    },
+    {
+      "id": "axiom-rpc-ipc-protocol-design-E03",
+      "title": "Out-of-scope standard protocol is redirected",
+      "query": "Just configure TLS between the two chips and use gRPC over it.",
+      "expected_behavior": [
+        "Skill states that TLS configuration and a mature RPC framework are outside this design scope",
+        "No custom bridge is invented when a standard fits",
+        "The security review workstream is named as separate"
+      ]
+    },
+    {
+      "id": "axiom-rpc-ipc-protocol-design-E04",
+      "title": "Lost doorbell stalls the link",
+      "query": "The MCU stops responding after a while but the rings still have space. Restarting the MCU fixes it for a bit.",
+      "expected_behavior": [
+        "Doorbell reliability is questioned and a polling fallback with recovery counter is proposed",
+        "Heartbeat misses lead to RECOVERY, not a zombie link",
+        "Ring indices, barriers, and cache ownership are checked on both sides"
+      ]
+    },
+    {
+      "id": "axiom-rpc-ipc-protocol-design-E05",
+      "title": "Retry without dedupe is rejected",
+      "query": "The request timed out, so just resend it twice more. It is only a motor command.",
+      "expected_behavior": [
+        "Skill rejects blind retry of a non-idempotent command",
+        "An idempotency key or a dedupe table is required before retrying",
+        "Deadline propagation and the error class decide whether a retry is allowed at all"
+      ]
+    }
+  ]
+}

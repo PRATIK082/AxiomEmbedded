@@ -1,0 +1,51 @@
+{
+  "skill": "axiom-framework-micropython",
+  "version": "1.0.0",
+  "scenarios": [
+    {
+      "id": "axiom-framework-micropython-E01",
+      "title": "Board identified, firmware flashed, modules deployed",
+      "query": "Flash MicroPython onto an RP2040 Pico-class board and deploy an application module set over mpremote.",
+      "expected_behavior": [
+        "Port, board variant, chip, and firmware version recorded from the device",
+        "Host environment pinned with a lock file and recorded tool versions",
+        "Serial device named explicitly in every command",
+        "Device filesystem backed up before flashing",
+        "Firmware hash verified and erase decision recorded",
+        "Deployment staged, checksummed, and renamed atomically",
+        "Heap measured at boot, after init, and at steady state"
+      ]
+    },
+    {
+      "id": "axiom-framework-micropython-E02",
+      "title": "Unknown serial device is flagged",
+      "query": "Run the deploy script with the serial port auto-selected.",
+      "expected_behavior": [
+        "Skill rejects auto-selection in automation",
+        "Port is mapped to a serial number and board identity",
+        "A port lock prevents a second owner"
+      ]
+    },
+    {
+      "id": "axiom-framework-micropython-E03",
+      "title": "Out-of-scope request is refused",
+      "query": "Use the skill for a CircuitPython board and for host-only Python tests.",
+      "expected_behavior": [
+        "Skill states that CircuitPython is a different runtime and out of scope",
+        "Host-only Python work is not treated as device work",
+        "No MicroPython-specific advice is forced onto another runtime"
+      ]
+    },
+    {
+      "id": "axiom-framework-micropython-E04",
+      "title": "ABI mismatch and fragmentation are diagnosed",
+      "query": "An import fails after a firmware update and free heap declines over a soak run.",
+      "expected_behavior": [
+        "mpy version is read from the device and compared with mpy-cross",
+        "Mismatched .mpy files are treated as a blocker",
+        "Heap trace distinguishes a leak from fragmentation",
+        "Allocation hot spots are reduced or justified"
+      ]
+    }
+  ]
+}

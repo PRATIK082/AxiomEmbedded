@@ -1,1 +1,1 @@
-{"oses": ["bare-metal", "freertos", "zephyr", "nuttx", "autosar-os", "embedded-linux", "ros2"], "schema_version": "1.0"}
+{"oses": ["bare-metal", "freertos", "zephyr", "nuttx", "autosar-os", "embedded-linux", "ros2", "rtos", "generic"], "schema_version": "1.0"}

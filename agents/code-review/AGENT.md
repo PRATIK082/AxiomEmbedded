@@ -27,3 +27,6 @@ Production output: end every run with verdict block [verdict, domain_used, skill
 - iot: security, embedded-linux, edge-ai
 - generic-embedded: static-analysis, implementation, mcu
 Full map: registries/agent-domain-matrix.json (agent=code-review). Guide: docs/agents/domain-aware-execution.md.
+
+### Skill links (owner / reviewer / consumer)
+- consumer: `axiom-modbus-register-map-lifecycle`

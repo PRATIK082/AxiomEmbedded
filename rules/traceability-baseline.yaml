@@ -6,5 +6,6 @@
     "requirements to design/code/test links",
     "change-to-test links",
     "evidence references"
-  ]
+  ],
+  "applies_to": ["requirements/**", "docs/**", "artifacts/**"]
 }

@@ -77,7 +77,7 @@ Scenario: you add a new subsystem, domain variant, or standard.
    clientsΓåÆvalidate) to rebuild `registries/skill-index.json`.
 3. **Link the cross-map (single sources only):**
    - Domain vocabulary/facets: `registries/skill-facets.yaml` (+
-     `taxonomies/domains.yaml` if a brand-new domain).
+     `registries/taxonomies/domains.yaml` if a brand-new domain).
    - Group view: `skills/groups.yaml` (rule-based, no file moves).
    - Domain routing: `configs/domain-routing.yaml` ΓÇö add keywords,
      `repo_signals`, `platforms`, `standards`, `skill_groups`,

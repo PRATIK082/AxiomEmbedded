@@ -7,7 +7,7 @@ description: >
   equipment, procedure, expected results, failure conditions, measurements,
   evidence format and limitations for each. Never reports compile success as
   hardware proof. Use when validation levels tasks arise in all projects.
-version: 1.2.0
+version: 1.2.1
 author: PRATIK PATIL
 license: Apache-2.0
 domains: [all]
@@ -163,10 +163,41 @@ Follow Execution Workflow; record per-step evidence in the run manifest.
 
 ## Cross-level rules
 - Never report build success as hardware proof.
+- Hardware acceptance is separate from software results: a software PASS at any simulated or HIL level does not close a physical acceptance criterion.
 - Each level's evidence must cite requirement IDs and level.
 - Failures at a lower level block higher-level claims.
 - Record environment, versions, and configuration for reproducibility.
 - Keep acceptance criteria measurable and unambiguous.
+
+## Claim-to-backend selection
+
+Choose the backend per claim, not per project. A level is admissible only when it exercises every mechanism the claim depends on.
+
+| Claim (what must be shown) | Minimum faithful level | Why | Not proven even then |
+|---|---|---|---|
+| The source implements the design and follows coding rules | Source-level validation + static analysis | Reading and rules act on the source | Runtime behavior |
+| The unit logic handles inputs, boundaries and errors | Host-based testing | Deterministic logic with faked hardware boundaries | Target timing, real peripherals |
+| The protocol or state machine behaves under modeled peripherals | Simulation (SIL) | The model supplies deterministic stimuli and observability | Electrical behavior, model omissions |
+| The software runs on the real target with the real toolchain and plant interaction | HIL | Real execution, real timing under the rig, modeled plant | Field conditions, power, EMC, RF |
+| The hardware meets its electrical, power, timing and environmental requirements | Physical board acceptance with calibrated instruments | Only measurement on the physical board can show these | Production variation across units |
+| Every unit of a build behaves like the accepted sample | Physical acceptance plus production test coverage | Acceptance of one board is not a production capability | Field reliability |
+
+### Cheapest faithful level
+- Start at the lowest level that can observe the claim, and check the model inventory first: if a needed peripheral, mechanism or fault is MISSING or UNVERIFIED, that level is not faithful for this claim.
+- Escalate one level at a time; record why the cheaper level was rejected (missing model, no observability, wrong timing domain).
+- Do not escalate "for safety": if a low level is faithful, run it there and keep the higher level for claims it alone can show.
+- Do not stay low "because it is cheap": a cheaper level that cannot exercise the mechanism produces an optimistic verdict, not evidence.
+
+### Escalation rules
+Escalate when any of the following holds:
+- The claim depends on a mechanism the current model does not represent.
+- A lower-level result disagrees with a higher-level result; the higher level wins for its own claims and the gap is analyzed, not averaged.
+- The requirement is safety- or security-critical and the lower level cannot inject the relevant fault.
+- The model, simulator, toolchain or bench configuration changed; the affected verdicts are re-baselined.
+- The environment (voltage, temperature, load, timing) is part of the requirement.
+
+### Record the model version and its omissions
+Every level result carries: backend name and version, model revision, firmware image hash, toolchain, configuration, environmental conditions, and an explicit omissions list (what the model or test does not represent). The omissions list is part of the verdict, not an appendix: a PASS report without it overstates what was shown.
 
 ## Deliverables
 - Validation plan mapping requirements to levels.
@@ -192,6 +223,65 @@ Follow Execution Workflow; record per-step evidence in the run manifest.
 - No secrets in files; no unsafe shell; no unvalidated paths; no network calls.
 - Never claim certification or compliance from heuristic checks.
 
+## Advanced V&V patterns (P1)
+
+### Co-simulation for SIL `[MEDIUM]`
+Use Verilator/SystemC/FPGA co-simulation as the simulation level for hardware-
+adjacent logic; promote sampled cases to HIL. Record simulator and model
+versions in the evidence package.
+
+### RESD sensor replay `[MEDIUM]`
+Deterministic replay of recorded sensor streams at the simulation/HIL
+boundary; preserve timestamps and sampling cadence; document fidelity limits.
+
+### Cloud emulation for hardware-free CI `[MEDIUM]`
+Wokwi/esp-emu/QEMU for early acceptance smoke; promotion to physical board
+remains mandatory for release claims.
+
+### Panic/core-dump decoding `[HIGH]`
+Automated backtrace decode on failure at any level; attach decoded trace to
+the evidence package.
+
+## Impact tiers (cross-level rules)
+
+- Never report build success as hardware proof. `[CRITICAL]`
+- Each level's evidence must cite requirement IDs and level. `[HIGH]`
+- Failures at a lower level block higher-level claims. `[CRITICAL]`
+- Record environment, versions, and configuration for reproducibility. `[HIGH]`
+- Keep acceptance criteria measurable and unambiguous. `[MEDIUM]`
+
+## Standards rule map (copyright-safe: IDs + clauses only)
+
+| Rule ID | Standard clause | Intent (paraphrased) |
+|---|---|---|
+| VL-R1 | ISO 26262-6 S9 | Software unit verification methods |
+| VL-R2 | ISO 26262-4 S7-S9 | System integration and testing |
+| VL-R3 | ISO/IEC/IEEE 29119 | Test planning and reporting processes |
+
+
+## Deviation management
+
+Any deviation from a rule or standard must be recorded with: Rule ID, reason,
+file/location, approver, and date. Deviations are tracked as first-class
+artifacts, not comments. (Straion pattern.)
+
+
+## Builder + reviewer
+
+This skill follows the builder + reviewer pattern: the builder produces the
+artifact, the reviewer independently verifies it before acceptance. No
+artifact is accepted without reviewer sign-off.
+
+
+## Three-zone autonomy
+
+- **Core / evidence zone** (AI no access, human accountable): certified artifacts,
+  evidence records, safety-critical code. AI must not modify without human approval.
+- **Gray zone** (AI assistant + HITL): AI plans and drafts; human decides and approves.
+- **Non-critical zone** (AI unrestricted): documentation, examples, scaffolding, low-risk refactors.
+
+
 ## References
 - Authoritative standard identifiers listed in catalog; landing URLs only, no normative text.
 - Cross-references: `validation`, `simulation`, `test-automation`, `integration-test`, `axiom-mil-sil-hil-testing`.
+- `references/vv-patterns.md`

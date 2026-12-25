@@ -1,0 +1,12 @@
+id: ota-artifact-sign
+version: 1.0.0
+purpose: Sign and verify OTA artifacts and rollout manifests
+deterministic: true
+evidence: true
+dependencies: []
+facets:
+  domains:
+  - all
+  platforms:
+  - all
+  standards: []

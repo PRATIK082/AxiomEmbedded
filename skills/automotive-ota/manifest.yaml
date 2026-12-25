@@ -1,5 +1,5 @@
 id: automotive-ota
-version: 1.2.0
+version: 1.2.1
 contract_version: 1
 type: reusable-skill
 source_of_truth:
@@ -22,6 +22,9 @@ standards_refs:
   clause: Update and Configuration Management behaviour scope
   source_url: https://www.autosar.org/standards/adaptive-platform
 changelog:
+- version: 1.2.1
+  date: '2026-12-14'
+  summary: Enrich OTA path architecture, version discipline, campaign telemetry and bench authority
 - version: 1.2.0
   date: '2026-10-03'
   summary: New OTA skill

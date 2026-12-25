@@ -1,0 +1,36 @@
+id: axiom-board-profiles-pin-planning
+version: 1.0.0
+contract_version: 1
+type: reusable-skill
+source_of_truth:
+  instructions: SKILL.md
+  contract: manifest.yaml
+facets:
+  domains:
+  - generic-embedded
+  platforms:
+  - mcu
+  - mpu
+standards: []
+axiom:
+  dotted_name: axiom.generic-embedded.board.profiles.pin.planning
+  domain: generic-embedded
+  maturity: experimental
+  related_skills:
+  - axiom-hw-interface-control
+  - axiom-embedded-firmware-bringup
+  - axiom-peripheral-timers
+  - axiom-hardware-aware-checks
+  lifecycle:
+  - plan
+  - design
+  - implement
+  - verify
+  standards: []
+  artifact_types:
+  - board profile registry
+  - resolution envelope
+  - pin-ownership plan
+  risk_level: medium
+  review_required: true
+  safety_critical: false

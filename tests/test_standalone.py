@@ -31,9 +31,14 @@ def test_mcp_check_green():
 
 
 def test_detector_table_covers_first_toolpack():
+    from packages.toolchain.detect import TOOLCHAINS
     from packages.toolpacks.detect import DETECTORS, detect, detect_all
 
-    assert set(DETECTORS) >= {"cppcheck", "ceedling", "gcovr", "robot", "renode"}
+    assert set(DETECTORS) >= {"cppcheck", "ceedling", "gcovr", "robot", "renode",
+                              "cmake", "ninja", "make", "arm-none-eabi-gcc",
+                              "picotool", "mpremote", "esptool",
+                              "STM32_Programmer_CLI"}
+    assert DETECTORS["cmake"] is TOOLCHAINS["cmake"]  # one registry, no drift
     all_hits = detect_all()
     assert set(all_hits) == set(DETECTORS)
     probe = detect("cppcheck")

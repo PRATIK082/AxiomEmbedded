@@ -1,0 +1,48 @@
+id: axiom-framework-micropython
+version: 1.0.0
+contract_version: 1
+type: reusable-skill
+source_of_truth:
+  instructions: SKILL.md
+  contract: manifest.yaml
+facets:
+  domains:
+  - all
+  platforms:
+  - mcu
+  - mpu
+standards: []
+axiom:
+  dotted_name: axiom.platform.framework.micropython
+  domain: all
+  maturity: experimental
+  related_skills: []
+  lifecycle:
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - firmware image
+  - frozen module manifest
+  - deployment manifest
+  - memory report
+  - test log
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
+  safety_critical: false
+  inputs:
+  - exact port and board variant
+  - MicroPython firmware version
+  - serial device identity
+  - application module set
+  - heap and feature requirements
+  outputs:
+  - reproducible host environment record
+  - deployment manifest
+  - heap and fragmentation report
+  - test log
+  required_tools: []
+  optional_tools: []

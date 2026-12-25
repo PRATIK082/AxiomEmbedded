@@ -6,7 +6,7 @@ description: >
   driver with register encapsulation, context structs, identification, typed
   errors and mockable bus seams. Use when sensor driver integration tasks arise
   in generic-embedded projects.
-version: 1.2.0
+version: 1.2.1
 author: PRATIK PATIL
 license: Apache-2.0
 domains: [generic-embedded, iot, industrial, automotive, robotics]
@@ -66,9 +66,11 @@ skill is original AxiomEmbedded content.
 
 ## Required Inputs
 - Repository path and target file list.
-- Sensor datasheet and register map.
+- Sensor datasheet and register map, with the document revision.
 - Bus type and speed; MCU family and HAL.
 - Required features (sampling rate, ranges, interrupts).
+- Exact sensor part number and silicon revision, supply voltage and reference,
+  interface address or chip-select, and the accuracy the application needs.
 
 ## Optional Inputs
 - Existing driver code, errata, logic analyzer captures.
@@ -102,6 +104,12 @@ skill is original AxiomEmbedded content.
 - Register addresses and bit-fields only in _reg.h.
 - RTOS-agnostic: no delays, mutexes or busy-waits in drivers.
 - Typed errors only; no magic -1 / -2.
+- Every register constant traces to a datasheet revision; a value from another
+  part or another revision is re-derived, never copied.
+- Identification is revision-aware: a chip-ID read that matches one known
+  value is not proof for every revision of the family.
+- Reserved bits keep their reset value on read-modify-write.
+- No status poll without a timeout and a typed timeout error.
 
 ## Workflow
 Follow Execution Workflow; record per-step evidence in the run manifest.
@@ -129,11 +137,89 @@ Follow Execution Workflow; record per-step evidence in the run manifest.
 - Global state prevents multi-instance use -> encapsulate in context struct.
 - HAL types in device driver -> depend on bus interface only.
 - Busy-waits and RTOS calls in driver -> remove; use timeouts/callbacks.
+- Multi-byte value read in two transactions while the sensor updates between
+  them -> burst the registers or use the sensor's shadow/latch mechanism.
+- Chip ID compared against one hardcoded value that only one revision
+  reports -> match against the documented set and record the revision.
+- Read-modify-write clears reserved or self-clearing bits -> preserve reserved
+  bits and check the datasheet for write-one-to-clear semantics.
+- Buffer for a burst read not aligned or not DMA-capable -> copy through an
+  aligned staging buffer or move it to reachable memory.
 
 ## Guardrails
 - No secrets in files; no unsafe shell; no unvalidated paths; no network calls.
 - Never claim certification or compliance from heuristic checks.
 - Do not silently alter user code outside the declared change scope.
+
+## Copyright-safe standards references
+
+No normative text from any standard is reproduced here. Only rule identifiers,
+clause numbers, applicability metadata, and project-authored interpretations
+are stored; verification is against the cited edition.
+
+### Rule ID -> clause map
+
+| Rule ID | Standard / clause | Impact tier |
+|---|---|---|
+| drivers-register-access-discipline | Register access discipline | MEDIUM |
+| safety-io-matrix | Safety I/O matrix | MEDIUM |
+| misra-c-driver-hygiene | Driver hygiene | LOW |
+
+## Impact tiers
+
+| Impact tier | Meaning | Typical handling |
+|---|---|---|
+| CRITICAL | Safety/security-critical; release blocker; core/evidence zone | Human approval required; no autonomous AI action |
+| HIGH | Major correctness or compliance impact | Reviewed change; evidence required |
+| MEDIUM | Moderate impact | Standard review |
+| LOW | Minor or advisory | Batched review acceptable |
+
+### Rule impact assignments
+
+| Rule ID | Impact tier |
+|---|---|
+| drivers-register-access-discipline | MEDIUM |
+| safety-io-matrix | MEDIUM |
+| misra-c-driver-hygiene | LOW |
+
+## Deviation management
+
+Any deviation from a rule or standard in this skill must be recorded as a
+first-class artifact (not a code comment) with all of the following:
+
+- Rule ID
+- Reason
+- File / location
+- Approver
+- Date
+
+Deviations against CRITICAL rules require a safety/security lead approval and
+an impact assessment. Store deviation records under the project evidence or
+change-control location and link them in the traceability matrix.
+
+## Builder + reviewer pairing
+
+This skill produces reviewable artifacts. Its outputs must be
+independently checked by a human reviewer or the domain review skill
+before acceptance; solo use requires an explicit waiver recorded in
+the deviation log.
+
+## Three-zone autonomy
+
+Autonomy is zoned by risk; the V&V boundary is the automation boundary.
+
+- Core / evidence zone (AI no access, human accountable): certified or
+  qualified artifacts, evidence records, safety/security-critical code, and
+  release baselines. AI must not read or write here without an explicit
+  human-approved change request.
+- Gray zone (AI assistant + HITL): AI plans and drafts; a human decides and
+  approves each step. Architecture, requirements, tests with safety impact,
+  and verification-affecting configuration live here.
+- Non-critical zone (AI unrestricted): documentation, examples, scaffolding,
+  low-risk refactors, and tooling glue.
+
+This skill's outputs are treated as gray-zone by default; AI may draft but
+a human approves. AI must never act autonomously in the core/evidence zone.
 
 ## References
 - Authoritative standard identifiers listed in catalog; landing URLs only, no
@@ -217,3 +303,78 @@ wrong chip ID, correct parsing of burst reads and error propagation.
 - Unit test results with mock bus.
 - Errata workaround references and tests.
 - Review of register map against datasheet.
+
+## 13. Intake Record
+
+Write this down before touching code. Every later constant is valid only for
+this record.
+
+| Field | Example shape | Why it matters |
+|---|---|---|
+| Part and revision | name, ordering code, revision | Register maps and errata differ per revision |
+| Supply and reference | rail voltage, analog reference | Full-scale conversion depends on the reference |
+| Interface and address | bus type, 7-bit address or chip-select, bus speed | Address collisions and timing limits |
+| Sampling rate | output data rate, internal filter settings | Effective bandwidth and noise change with rate |
+| Range | measurement range, resolution | Scale factor and saturation limits |
+| Required accuracy | absolute or relative, over temperature | Decides whether calibration is needed |
+| Environment | temperature range, vibration, magnetic fields | Explains drift and implausible values |
+
+A missing field is an open question, not an invitation to pick a default.
+
+## 14. Register Map Provenance
+
+- Header comments cite the datasheet document revision.
+- Each register records: address, access (read/write, read-only,
+  write-one-to-clear, self-clearing), reset value, and a field table with
+  shift, mask and units.
+- Shadowed or latched registers are marked; the datasheet rule for when the
+  shadow updates is part of the header.
+- Byte order and signedness of multi-byte fields are explicit.
+- Reserved fields are named reserved and preserved.
+- A register that differs between revisions gets a revision condition, not a
+  silent overwrite.
+
+## 15. Identification and Init Sequence
+
+1. Validate parameters and bus presence.
+2. Verify the chip ID against the documented set for the family; record the
+   revision register when the part has one.
+3. Issue a soft reset when supported, then wait the documented startup time
+   using a driver-owned delay abstraction, not a busy loop.
+4. Apply configuration from the register map, read back where the datasheet
+   requires it.
+5. Load factory calibration or trim values; validate them rather than trusting
+   them.
+6. Mark the device ready only after the last read-back succeeds.
+Any mismatch returns a typed error and leaves the device marked not-ready.
+
+## 16. Data Path: Burst Reads and Buffers
+
+- Read a coherent set in one burst when the sensor can update between reads.
+- Check the datasheet for a data-ready bit, a latch, or a shadow register and
+  use it rather than racing the update.
+- Parse fields with named shifts and masks; never assume the burst starts at
+  offset zero.
+- Validate CRC or checksum when the sensor provides one; return ERR_CRC.
+- Keep the raw burst next to the converted value for diagnostics.
+- For DMA, the buffer is aligned, in DMA-reachable memory, and owned by one
+  agent at a time; the driver never touches a buffer while DMA owns it.
+
+## 17. Errata and Revision Notes
+
+- Keep a short errata ledger in the driver directory: errata ID, affected
+  revision, symptom, workaround, test that proves the workaround.
+- A workaround that changes the register sequence is configuration, not a
+  comment; it is versioned with the driver.
+- Do not apply a workaround from another part or family without confirming it
+  applies and does no harm here.
+
+## 18. Driver Evidence Vocabulary
+
+- declared: register value from the datasheet revision.
+- measured: bus capture or sensor output on the target.
+- derived: converted value with the formula shown.
+- assumed: placeholder with owner and expiry.
+- unknown: no source; blocks release until resolved.
+A test that only proves the mock agrees with the driver proves neither the
+register map nor the hardware.

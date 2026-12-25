@@ -18,7 +18,7 @@ Surface the plan first; never execute pushes, releases, destructive
 commands, or safety/security-critical changes without recorded human
 approval. Never claim certification or compliance from a heuristic check.
 
-## Skills (275)
+## Skills (292)
 
 - `adas` -- ADAS/AD perception-to-control pipeline, sensor fusion, SOTIF and ASIL decomposition, Euro-NCAP, data closed-loop, OpenSCENARIO/OpenDRIVE HIL. Use for L0-L4 driver assistance and automated driving. Use when adas tasks arise in automotive projects.
 
@@ -116,6 +116,10 @@ approval. Never claim certification or compliance from a heuristic check.
 
 - `axiom-bms-diagnostics` -- Designs BMS fault handling and HIL test campaigns covering cell, contactor, thermal and isolation faults. Use when bms diagnostics tasks arise in automotive projects.
 
+- `axiom-board-profiles-pin-planning` -- Resolves an exact board identity (part, board revision, module suffix, memory population) against a board profile registry before any pin is assigned, disambiguates variants with recorded evidence, and emits a machine-readable resolution envelope plus a pin-ownership plan with voltage-domain and current budgets per pin, port and regulator. Use when starting firmware bring-up, porting a driver to a new board variant, reviewing a pin map, or when two boards share a part number but differ in revision, module suffix or fitted memory. Not for schematic capture or PCB layout sign-off.
+
+- `axiom-bom-mechanical-enclosure` -- Produces a sourced bill of materials with per-line verification fields and explicit verify gaps, derives the mechanical envelope from the PCB and component heights, sizes connector cutouts and standoffs from measured parts, generates a parametric enclosure (for example OpenSCAD), and keeps fit-test evidence strictly separate from design evidence. Use when preparing a prototype build, reviewing a BOM, designing or revising an enclosure, moving from bench hardware to a packaged unit, or diagnosing a connector, standoff or lid fit problem. Not for industrial design, IP certification, or purchasing automation.
+
 - `axiom-bus-protocol-validation` -- Validates embedded communication buses and protocol stacks -- UART, CAN/CAN-FD, SPI, I2C, Ethernet/MQTT, and BLE -- with reusable frame builders, packet parsers, and bidirectional checks: software-to-hardware (register writes and RTOS events produce expected voltages, PWM, frames, logs) and hardware-to-software (injected bus faults trigger expected interrupts, error flags, and recovery). Use when any test campaign must prove protocol behavior on the wire, not just in the source.
 
 - `axiom-can-network-design` -- Designs CAN/CAN-FD network topology, identifier allocation, bus-load budgets and timing assumptions from DBC-level inputs. Use when can network design tasks arise in automotive projects.
@@ -130,11 +134,17 @@ approval. Never claim certification or compliance from a heuristic check.
 
 - `axiom-cloud-architecture` -- Cloud Architecture workflow for platform. Use when cloud architecture tasks arise in platform projects.
 
+- `axiom-cloud-device-management` -- Designs vendor-neutral device-cloud services for connected products: provisioning and credential lifecycle, telemetry streaming with buffering and dedupe, desired/reported state reconciliation, layered settings, request/response RPC, and remote logging. Use when building or reviewing a device management backend, an IoT fleet service, or the firmware side of a device-cloud contract. Near-miss triggers: "devices show offline", "settings do not stick", "telemetry gaps", "how does the device get its certificate", "the command never arrived".
+
 - `axiom-cobot-hand-guiding` -- Designs hand-guiding collaborative operation: enabling-device logic, reduced-speed limits, mode transitions, and stop behavior. Use when cobot hand guiding tasks arise in robotics projects.
 
 - `axiom-cobot-hand-guiding-review` -- Designs hand-guiding collaborative operation: enabling-device logic, reduced-speed limits, mode transitions, and stop behavior. Use when cobot hand guiding review tasks arise in robotics projects.
 
+- `axiom-code-documenter` -- Code Documenter workflow for all. Use when code documenter tasks arise in all projects.
+
 - `axiom-code-explainer` -- Code Explainer (illustrated) workflow for all. Use when code explainer (illustrated) tasks arise in all projects.
+
+- `axiom-code-reviewer` -- Code Reviewer workflow for all. Use when code reviewer tasks arise in all projects.
 
 - `axiom-context-engineering` -- Context Engineering (prompt budget) workflow for platform. Use when context engineering (prompt budget) tasks arise in platform projects.
 
@@ -170,6 +180,8 @@ approval. Never claim certification or compliance from a heuristic check.
 
 - `axiom-document-skills` -- Document Skills (pdf/docx/xlsx/pptx) workflow for all. Use when document skills (pdf/docx/xlsx/pptx) tasks arise in all projects.
 
+- `axiom-edge-ml-inference-integration` -- Integrates a generated embedded model into a real-time firmware sample path: discovering the generated model header by command instead of guessing, honoring the signal callback contract, keeping classifier calls outside ISRs, using generated constants instead of literals, maintaining the export matrix, keeping exactly one porting layer, proving golden-window parity, and enforcing memory and concurrency rules for the sample path. Use when wiring an exported model into acquisition, DSP, or classification firmware. Not for model training or dataset curation, and not for pure DSP filter design (near-miss: no model artifact involved).
+
 - `axiom-embedded-cicd` -- Designs deterministic CI/CD pipelines for embedded repositories: build matrix, static checks, unit/integration tests, artifact versioning, and evidence packaging, delivered as a reviewable workflow fragment plus gate checklist. Use when embedded cicd tasks arise in all projects.
 
 - `axiom-embedded-firmware-bringup` -- Brings up firmware on a new MCU/board (clock, memory, drivers, bootloader handoff) with a deterministic checklist. Use when embedded firmware bringup tasks arise in all projects.
@@ -179,6 +191,8 @@ approval. Never claim certification or compliance from a heuristic check.
 - `axiom-eoat-spec` -- Specifies end-of-arm tooling: gripper forces, tool-change interface, vacuum/magnetic retention, and retained-risk assumptions. Use when eoat spec tasks arise in robotics projects.
 
 - `axiom-eoat-spec-review` -- Specifies end-of-arm tooling: gripper forces, tool-change interface, vacuum/magnetic retention, and retained-risk assumptions. Use when eoat spec review tasks arise in robotics projects.
+
+- `axiom-evidence-loop-production-gate` -- Runs a long engineering loop that survives context loss and refuses to promote unproven claims: durable loop state (goal, next todo, evidence folders, resume token), an append-only experiment log, a physical gate protocol that asks one evidence-bearing question at a time, claim-audit tooling, and a production release gate. Use when a bring-up, debug campaign, calibration or release qualification spans sessions and every claim must map to evidence. Near-miss triggers: "pick up where we left off", "what did we already try", "can we ship this", "prove that it works".
 
 - `axiom-firmware-lifecycle` -- Standardizes building, signing, flashing (via OpenOCD, J-Link, DFU, or U-Boot/TFTP), and resetting targets across silicon vendors, with binary hash recording and reproducible build discipline. Produces the trusted firmware identity (hash plus build provenance) that pre-check phases gate on before any test executes. Use when any campaign must flash, reset, or attest the firmware on a physical or virtual target.
 
@@ -190,6 +204,12 @@ approval. Never claim certification or compliance from a heuristic check.
 
 - `axiom-framework-esp-idf` -- Engineering guide for ESP-IDF projects: component model, CMake build, FreeRTOS tasks, HAL and drivers, GPIO/UART/SPI/I2C, NVS, partition tables, OTA, logging, debugging with JTAG/OpenOCD, build/flash/monitor, memory, power management, and security (secure boot and flash encryption). Hardware-aware: target and pin constraints. Use when framework esp idf tasks arise in all projects.
 
+- `axiom-framework-micropython` -- Engineering procedure for MicroPython firmware and applications: exact port and board identity, mpremote workflows, REPL behavior, frozen modules, .mpy compatibility, heap fragmentation, a locked host environment, and an explicit serial device. Use when flashing, deploying to, or debugging a MicroPython board, or when a device fails after a firmware or module update. Not for CircuitPython, and not for pure host-side Python that never touches a board (near-miss: those are different runtimes and toolchains).
+
+- `axiom-framework-pico-sdk` -- Engineering procedure for native RP2040 and RP2350 firmware built with the Pico SDK. Covers PICO_BOARD and PICO_PLATFORM identity, out-of-source CMake builds, ELF verification before UF2 packaging, PIO program review, multicore ownership, and BOOTSEL/picotool flashing and recovery. Use when a project targets a Pico-class board or a custom RP2040/RP2350 design with the native SDK. Not for Arduino-core projects, and not for MicroPython or CircuitPython firmware (near-miss: those are language/runtime ports, not SDK builds).
+
+- `axiom-framework-stm32cube` -- Engineering procedure for STM32 projects generated with STM32CubeMX or STM32CubeIDE and built on the HAL or LL drivers. Covers .ioc ownership and regeneration discipline, USER CODE section hygiene, clock-tree verification, implemented NVIC priority bits, DMA and cache coherency, startup and linker file control, and exact-part verification. Use when a project ships a .ioc, regenerates Cube code, or debugs Cube-generated firmware. Not for non-ST targets, and not for STM32 projects that bypass the code generator entirely (near-miss: register-level or RTOS-based builds with no .ioc file).
+
 - `axiom-framework-zephyr` -- Engineering guide for Zephyr RTOS projects: devicetree, Kconfig, west build and flash, drivers API, workqueues, threads, power management, logging, shell, testing with ztest, and portability across boards. Hardware-aware: board definitions and pin constraints. Use when framework zephyr tasks arise in all projects.
 
 - `axiom-frontend-design` -- Frontend Design workflow for all. Use when frontend design tasks arise in all projects.
@@ -199,6 +219,8 @@ approval. Never claim certification or compliance from a heuristic check.
 - `axiom-git-commit-plan` -- Git Commit Plan (bisectable series) workflow for all. Use when git commit plan (bisectable series) tasks arise in all projects.
 
 - `axiom-graphql-architect` -- GraphQL Architect workflow for all. Use when graphql architect tasks arise in all projects.
+
+- `axiom-handoff-bundle-verifier` -- Verifies a handoff bundle before it is trusted: validates the manifest schema, enforces a role allowlist, requires lowercase sha256 digests, rejects unsafe paths, hardens verification against time-of-check to time-of-use races, and hashes the retrieved copy instead of trusting the producer workspace. Use when artifacts move between teams, agents, or machines and the receiver must prove that what arrived is what was sent. Near-miss triggers: "verify this bundle", "did the files transfer intact", "checksum mismatch", "is this path safe to extract".
 
 - `axiom-hardware-aware-checks` -- Performs pre-generation checks for firmware projects against a declared hardware profile: target MCU/MPU/SoC, board, architecture, peripherals, pin assignments, clock configuration, memory, OS, framework, toolchain, external components, electrical constraints, interfaces, timing, and debug interfaces. Detects pin, peripheral, DMA, and clock conflicts, resource exhaustion, unsupported peripherals, invalid framework combinations, voltage and timing incompatibility. Never invents missing hardware data; records assumptions and open questions. Produces a check report with evidence. Use when hardware aware checks tasks arise in all projects.
 
@@ -286,6 +308,10 @@ approval. Never claim certification or compliance from a heuristic check.
 
 - `axiom-misra-c-cpp-review` -- Reviews C/C++ code against MISRA C:2012/C:2023 and MISRA C++:2023 guidelines: decidable rules, required/advisory classification, deviations, and evidence packaging. Use when preparing safety-critical code for review or certification support.
 
+- `axiom-ml-data-operations` -- Operates the data side of an embedded ML pipeline: dataset labeling with preview/apply staging, synthetic-data provenance, the DSP feature-server contract, training-container packaging, and dataset-layout reality checks. Use when curating, labeling, generating, validating, or packaging data that feeds an embedded model, or when a training run cannot reproduce its dataset. Not for firmware inference integration, and not for generic analytics on already-clean tabular data (near-miss: no device pipeline or dataset release involved).
+
+- `axiom-modbus-register-map-lifecycle` -- Allocates a Modbus register map across coils, discrete inputs, input registers and holding registers, lints it for duplicates, overlaps, range overflows, type mismatches and bitfield collisions, validates the same semantics over RTU and TCP, defines watchdog fail-safe behavior for every writable output, and releases a versioned map with a change log. Use when designing or extending a Modbus slave, integrating a third-party master, reviewing a map before release, or debugging address, exception or transport differences. Not for CAN, UDS or DoIP diagnostics, and not for PLC control logic.
+
 - `axiom-model-card` -- Authors model cards for robotics ML models: intended use, metrics, limits, failure modes, and deployment caveats. Use when model card tasks arise in robotics projects.
 
 - `axiom-model-card-review` -- Authors model cards for robotics ML models: intended use, metrics, limits, failure modes, and deployment caveats. Use when model card review tasks arise in robotics projects.
@@ -312,6 +338,8 @@ approval. Never claim certification or compliance from a heuristic check.
 
 - `axiom-ot-asset-inventory-review` -- Inventories OT assets: devices, firmware versions, protocols, network attachment, and ownership for security management. Use when ot asset inventory review tasks arise in industrial projects.
 
+- `axiom-ota-fleet-management` -- Runs a general over-the-air update lifecycle for device fleets outside the automotive stack: a signed manifest and component model, bootloader and slot strategy, image signing and key hierarchy, staged rollout waves with halt criteria, fleet reconciliation of desired versus reported versions, and a tested rollback path. Use when planning an OTA system, shipping a release to a fleet, or recovering devices from a bad update. Near-miss triggers: "bricked after update", "how do we roll this out", "only some devices updated", "can we roll back", "the update keeps retrying".
+
 - `axiom-perception-test-catalog` -- Catalogs perception tests: scenarios, ground-truth method, metrics, pass thresholds, and dataset traceability. Use when perception test catalog tasks arise in robotics projects.
 
 - `axiom-perception-test-catalog-review` -- Catalogs perception tests: scenarios, ground-truth method, metrics, pass thresholds, and dataset traceability. Use when perception test catalog review tasks arise in robotics projects.
@@ -326,6 +354,8 @@ approval. Never claim certification or compliance from a heuristic check.
 
 - `axiom-playwright-e2e` -- Playwright E2E workflow for all. Use when playwright e2e tasks arise in all projects.
 
+- `axiom-power-budget-rail-design` -- Builds a battery-runtime power budget measured at the battery, chooses a cell chemistry from the actual load shape, selects regulator topology (LDO, buck, boost, power mux), and verifies headroom at peak current, thermal dissipation, inrush, and fault behavior before bench closure. Use when sizing a battery, claiming runtime, designing or reviewing a power tree, chasing brownout or sleep-current problems, adding a load to an existing rail, or choosing between regulator topologies. Not for charger driver code, BMS design, or mains-supply certification.
+
 - `axiom-production-readiness` -- Evaluates whether an AxiomEmbedded change or release branch is production-ready by running the machine-gated checklist (pipeline, tests, validation, evidence, approvals). Use when a production-readiness review or release gate decision is requested.
 
 - `axiom-prompt-engineering` -- Prompt Engineering workflow for generic-embedded. Use when prompt engineering tasks arise in generic-embedded projects.
@@ -335,6 +365,8 @@ approval. Never claim certification or compliance from a heuristic check.
 - `axiom-rag-architect` -- RAG Architect workflow for generic-embedded. Use when rag architect tasks arise in generic-embedded projects.
 
 - `axiom-rail-en50128-safety` -- EN 50128 Rail Software Safety workflow for industrial. Use when en 50128 rail software safety tasks arise in industrial projects.
+
+- `axiom-renode-model-fidelity` -- Owns the four project files of an emulated target (.repl platform, .resc script, .robot test, .elf image), pins each one by hash and revision, classifies every test claim as SUPPORTED, APPROXIMATE, MISSING or UNVERIFIED, defines a CI evidence recipe, and handles model bugs without silently patching the simulator. Use when bringing up firmware on an emulated target, writing or reviewing emulator tests, promoting a claim from virtual to bench evidence, upgrading the simulator, or investigating a test that passes only in the emulator. Not for hardware bench setup or for host-only unit tests.
 
 - `axiom-robot-acceptance-protocol` -- Defines the acceptance protocol: FAT/SAT stages, test criteria, performance sampling, and sign-off evidence. Use when robot acceptance protocol tasks arise in robotics projects.
 
@@ -365,6 +397,8 @@ approval. Never claim certification or compliance from a heuristic check.
 - `axiom-ros2-system-architecture` -- Architects the ROS 2 system: node graph, topics/services/actions, QoS choices, executors, and lifecycle management. Use when ros2 system architecture tasks arise in robotics projects.
 
 - `axiom-ros2-system-architecture-review` -- Architects the ROS 2 system: node graph, topics/services/actions, QoS choices, executors, and lifecycle management. Use when ros2 system architecture review tasks arise in robotics projects.
+
+- `axiom-rpc-ipc-protocol-design` -- Designs and reviews inter-processor and inter-process communication: framed messages with explicit versioning, request/response/notify semantics, router topology and addressing, credit-based backpressure, timeout and retry budgets, a canonical error space, traffic sniffing and decoding for debug, and an MPU-to-MCU bridge contract covering shared memory rings, doorbells, memory barriers and reset domains. Use when defining a new message protocol, integrating two processors, or debugging an unreliable IPC link. Near-miss triggers: "messages get lost", "the MCU stops responding", "design the wire format", "why is the link slow".
 
 - `axiom-rtos-architecture` -- Reviews RTOS task, priority, IPC and timing architecture for determinism and stack safety. Use when rtos architecture tasks arise in all projects.
 
@@ -404,7 +438,7 @@ approval. Never claim certification or compliance from a heuristic check.
 
 - `axiom-sil-hil-bridge` -- Runs identical test logic against a virtual target (QEMU/Renode) first, then promotes the exact same validation criteria to physical HIL hardware with timing tolerances widened for real-world latency. Tracks per-case SIL status, HIL status, and tolerance deltas so no SIL pass is ever reported as hardware proof. Use when a campaign must graduate simulation cases to the bench without rewriting assertions.
 
-- `axiom-skill-creator` -- Skill Creator (with eval loop and description optimization) workflow for platform. Use when skill creator (with eval loop and description optimization) tasks arise in platform projects.
+- `axiom-skill-creator` -- Create or improve Axiom skills: find the right home in the catalog, shape the package for progressive disclosure, write trigger-rich descriptions, and run observable behavioral evals with paired baselines. Use when adding a skill, rewriting a skill body, tuning when a skill loads, merging external practices into existing skills, or wiring the skill tooling pipeline.
 
 - `axiom-skill-evolution` -- Skill Evolution workflow for all. Use when skill evolution tasks arise in all projects.
 
@@ -571,16 +605,19 @@ approval. Never claim certification or compliance from a heuristic check.
 - `validation` -- Needs-based validation scenarios, usability, and acceptance. Use when proving the right product was built for stakeholders.
 
 
-## Specialist agents (30)
+## Specialist agents (35)
 
 - `ai-validation` -- Evaluates embedded AI models for accuracy, resource use and deployment readiness.
 - `brownfield-recovery` -- Recovers architecture, dependencies, tests and baselines from an existing product.
 - `change-impact` -- Computes change impact across the artifact graph.
+- `cloud-infra` -- 
 - `code-review` -- Reviews source changes against architecture, rules, tests and scope.
+- `data-ml` -- 
 - `debugging` -- Reproduces faults and drives root-cause analysis.
 - `dependency-analysis` -- Builds module, symbol and dependency relationships.
 - `diag-auto-review` -- Binds an external CLI review/fix agent to Axiom diag skills: auto-resolves findings, reviews code, and proposes updates under skill rules and human gates.
 - `documentation` -- Generates and updates engineering documentation from artifacts.
+- `documentation-generation` -- 
 - `engineering-manager` -- Plans multi-step engineering work, gates and evidence.
 - `git` -- Manages Git repository state: branches, commits, history hygiene, merges, tags, and recovery.
 - `hardware-architecture` -- Models compute, memory, peripherals, boards and HW/SW boundaries.
@@ -595,6 +632,8 @@ approval. Never claim certification or compliance from a heuristic check.
 - `root-cause` -- Builds evidence-backed causal hypotheses and verification plans.
 - `safety` -- Performs safety-oriented evidence and gate checks without claiming certification.
 - `security` -- Performs secure-development and threat-oriented checks.
+- `skill-adoption` -- 
+- `skill-evaluation` -- 
 - `skill-implementer` -- 
 - `skill-orchestrator` -- 
 - `skill-researcher` -- 

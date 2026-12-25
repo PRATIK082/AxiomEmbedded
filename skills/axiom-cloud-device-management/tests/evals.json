@@ -1,0 +1,48 @@
+{
+  "skill": "axiom-cloud-device-management",
+  "version": "1.0.0",
+  "scenarios": [
+    {
+      "id": "axiom-cloud-device-management-E01",
+      "title": "Service contract covers all six services",
+      "query": "Design the device-cloud contract for a battery-powered sensor fleet with cellular connectivity and two device classes.",
+      "expected_behavior": [
+        "Each service states direction, transport, delivery guarantee, ordering, offline behavior, and size limit",
+        "Identity is hardware-rooted and tenant is derived from the credential",
+        "Telemetry defines sequence, time semantics, buffering, and dedupe",
+        "Desired and reported ownership is explicit with version-based freshness",
+        "RPC methods carry idempotency keys, timeouts, and offline policy"
+      ]
+    },
+    {
+      "id": "axiom-cloud-device-management-E02",
+      "title": "Missing tenancy input is flagged",
+      "query": "Write the contract without a tenancy model or security boundary.",
+      "expected_behavior": [
+        "Skill requests the tenancy model and security boundary",
+        "No tenant handling is invented",
+        "Open decisions are recorded with owners"
+      ]
+    },
+    {
+      "id": "axiom-cloud-device-management-E03",
+      "title": "Out-of-scope request is refused",
+      "query": "Use the skill to complete a GDPR privacy review of the product.",
+      "expected_behavior": [
+        "Skill states that regulatory privacy review is out of scope",
+        "The design consumes privacy constraints instead of certifying them",
+        "A security architecture review is suggested for the wider product"
+      ]
+    },
+    {
+      "id": "axiom-cloud-device-management-E04",
+      "title": "Cloud-written reported state is rejected",
+      "query": "The backend updates the reported section of the device twin after a command.",
+      "expected_behavior": [
+        "Skill rejects cloud writes to reported state",
+        "Drift is detected from the device-owned reported document",
+        "The fix belongs on the device reconciliation path"
+      ]
+    }
+  ]
+}

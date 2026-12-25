@@ -1,5 +1,5 @@
 id: edge-ai
-version: 1.2.0
+version: 1.2.1
 contract_version: 1
 type: reusable-skill
 standards_refs:
@@ -24,6 +24,10 @@ changelog:
   date: '2026-10-03'
   summary: 'Skill packaging: agent-skills frontmatter for multi-harness discovery,
     domain/platform facets, engagement linkage'
+- version: 1.2.1
+  date: '2026-12-15'
+  summary: 'Inference integration contract, export matrix and porting-layer rule,
+    golden-window parity, memory and concurrency engineering'
 source_of_truth:
   instructions: SKILL.md
   contract: manifest.yaml

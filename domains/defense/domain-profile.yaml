@@ -1,0 +1,59 @@
+# Defense domain profile
+# SPDX-License-Identifier: Apache-2.0
+
+domain: defense
+version: '1.0.0'
+title: Defense engineering domain
+
+description: >
+  Defense software and systems engineering covering mission-critical
+  embedded systems, ruggedized platforms and secure processing.
+  Applicable standards include IEC 61508, DO-178C, MIL-STD-882E, CERT C
+  and MISRA C.
+
+applicable_standards:
+  - iec-61508
+  - do-178c
+  - mil-std-882e
+  - sei-cert-c
+  - misra-c
+
+skill_families:
+  safety:
+    - axiom-aerospace-defense-safety-review
+  security:
+    - security
+  code_review:
+    - code-review
+  testing:
+    - fault-injection
+    - axiom-mil-sil-hil-testing
+  coding:
+    - static-analysis
+
+engineering_process_map:
+  phases:
+    - requirements-analysis
+    - requirements-allocation
+    - architecture
+    - detailed-design
+    - implementation
+    - unit-verification
+    - integration-verification
+    - system-verification
+    - validation
+  gates:
+    - requirements-review
+    - architecture-review
+    - design-review
+    - implementation-review
+    - verification-review
+    - validation-review
+    - release-review
+
+risk_classes: [DAL-A, DAL-B, DAL-C, DAL-D, DAL-E]
+safety_critical: true
+security_critical: true
+
+platforms: [mcu, mpu, soc, rtos, bare-metal]
+languages: [c, cpp, ada]

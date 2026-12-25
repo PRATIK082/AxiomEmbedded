@@ -129,3 +129,83 @@ downgrade it.
 - axiom-aerospace-requirements-allocation
 - axiom-aerospace-code-review
 - axiom-aerospace-verification
+
+
+## Copyright-safe standards references
+
+No normative text from any standard is reproduced here. Only rule identifiers,
+clause numbers, applicability metadata, and project-authored interpretations
+are stored; verification is against the cited edition.
+
+### Rule ID -> clause map
+
+| Rule ID | Standard / clause | Impact tier |
+|---|---|---|
+| do178c-applicability-scope | DO-178C (scope of applicability) | HIGH |
+| arp4754a-applicability-system | ARP4754A (system development assurance) | HIGH |
+| do254-applicability-hardware | DO-254 (hardware design assurance) | HIGH |
+| arp4761-applicability-safety | ARP4761 (safety assessment process) | CRITICAL |
+| iec61508-applicability-contractual | IEC 61508 (only where contractually invoked) | MEDIUM |
+| standards-applicability-lifecycle-state | Standards registry lifecycle states | MEDIUM |
+| standards-applicability-dal-no-assign | ARP4761 (DAL assignment ownership) | CRITICAL |
+
+## Impact tiers
+
+| Impact tier | Meaning | Typical handling |
+|---|---|---|
+| CRITICAL | Safety/security-critical; release blocker; core/evidence zone | Human approval required; no autonomous AI action |
+| HIGH | Major correctness or compliance impact | Reviewed change; evidence required |
+| MEDIUM | Moderate impact | Standard review |
+| LOW | Minor or advisory | Batched review acceptable |
+
+### Rule impact assignments
+
+| Rule ID | Impact tier |
+|---|---|
+| do178c-applicability-scope | HIGH |
+| arp4754a-applicability-system | HIGH |
+| do254-applicability-hardware | HIGH |
+| arp4761-applicability-safety | CRITICAL |
+| iec61508-applicability-contractual | MEDIUM |
+| standards-applicability-lifecycle-state | MEDIUM |
+| standards-applicability-dal-no-assign | CRITICAL |
+
+## Deviation management
+
+Any deviation from a rule or standard in this skill must be recorded as a
+first-class artifact (not a code comment) with all of the following:
+
+- Rule ID
+- Reason
+- File / location
+- Approver
+- Date
+
+Deviations against CRITICAL rules require a safety/security lead approval and
+an impact assessment. Store deviation records under the project evidence or
+change-control location and link them in the traceability matrix.
+
+## Builder + reviewer pairing
+
+This skill is a builder for standards applicability verdicts. Its outputs must
+be independently checked by its paired reviewer (axiom-aerospace-code-review
+for artifact reviews) before acceptance. Solo use requires an explicit waiver
+recorded in the deviation log.
+
+## Three-zone autonomy
+
+Autonomy is zoned by risk; the V&V boundary is the automation boundary.
+
+- Core / evidence zone (AI no access, human accountable): certified or
+  qualified artifacts, evidence records, safety/security-critical code, and
+  release baselines. AI must not read or write here without an explicit
+  human-approved change request.
+- Gray zone (AI assistant + HITL): AI plans and drafts; a human decides and
+  approves each step. Architecture, requirements, tests with safety impact, and
+  verification-affecting configuration live here.
+- Non-critical zone (AI unrestricted): documentation, examples, scaffolding,
+  low-risk refactors, and tooling glue.
+
+This skill's outputs are treated as gray-zone by default; AI may draft but a
+human approves. AI must never act autonomously in the core/evidence zone.
+

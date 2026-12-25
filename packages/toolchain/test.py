@@ -62,10 +62,33 @@ def run_ceedling(source_dir, task="test:all", timeout=600):
     return res
 
 
+def run_robot(source_dir, args=None, runner="robot", timeout=600):
+    """Run Robot Framework (or a wrapper like renode-test) and parse its summary."""
+    spec = detect(runner)
+    if not spec["available"]:
+        return {"status": "unavailable", "tool": runner,
+                "install_hint": spec["install_hint"]}
+    src = Path(source_dir).resolve()
+    cmd = [runner] + (args or [str(src)])
+    res = _run(cmd, src, timeout)
+    out = res.pop("_out", "")
+    err = res.pop("_err", "")
+    m = re.search(r"(\d+)\s+tests?,\s+(\d+)\s+passed,\s+(\d+)\s+failed", out + err, re.I)
+    res["tests"] = int(m.group(1)) if m else 0
+    res["passed"] = int(m.group(2)) if m else 0
+    res["failed"] = int(m.group(3)) if m else 0
+    res["framework"] = runner
+    return res
+
+
 def run_tests(framework: str, source_dir: str | Path, **kw) -> dict:
     fw = (framework or "").lower()
     if fw in ("pytest", "python"):
         return run_pytest(source_dir, kw.get("args"))
     if fw in ("ceedling", "unity"):
         return run_ceedling(source_dir, kw.get("task", "test:all"))
+    if fw in ("robot", "robotframework"):
+        return run_robot(source_dir, kw.get("args"), "robot")
+    if fw in ("renode-test", "renode"):
+        return run_robot(source_dir, kw.get("args"), "renode-test")
     return {"status": "error", "message": f"unknown test framework: {framework}"}

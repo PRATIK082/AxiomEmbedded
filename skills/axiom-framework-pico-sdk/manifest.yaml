@@ -1,0 +1,48 @@
+id: axiom-framework-pico-sdk
+version: 1.0.0
+contract_version: 1
+type: reusable-skill
+source_of_truth:
+  instructions: SKILL.md
+  contract: manifest.yaml
+facets:
+  domains:
+  - all
+  platforms:
+  - mcu
+standards: []
+axiom:
+  dotted_name: axiom.platform.framework.pico_sdk
+  domain: all
+  maturity: experimental
+  related_skills: []
+  lifecycle:
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - CMake project
+  - board header
+  - PIO program
+  - multicore design note
+  - UF2 image
+  - bring-up report
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
+  safety_critical: false
+  inputs:
+  - exact chip and board identity
+  - Pico SDK version
+  - toolchain version
+  - pin and peripheral plan
+  - flash layout and boot requirements
+  outputs:
+  - build configuration record
+  - verified ELF and UF2 image
+  - PIO and multicore review notes
+  - bring-up test report
+  required_tools: []
+  optional_tools: []

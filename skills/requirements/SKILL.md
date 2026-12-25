@@ -113,6 +113,12 @@ Unallocated system requirements are a blocking review finding.
 
 ---
 
+## 7. Requirement discovery interview
+
+When requirements are not already clear, interview the stakeholder one question at a time, preferring 2-4 concrete options over open prompts: what problem, who has it, how it is solved today, what success looks like, what it integrates with, and what constraints exist. Confirm what you already know instead of asking it. Decompose requests that name several independent subsystems before detailing any of them, and push back on scope that is not needed for the first user story.
+
+Research the codebase before writing requirements: map each concern to the code that already handles it and to the requirement that drives the decision. Use only reuse, modify, delete, or new for the decision, and require every new concept to map to a present requirement - a future or hypothetical consumer does not qualify.
+
 ## Distilled practices (merged)
 
 # Skill: Requirements Engineering
@@ -396,4 +402,56 @@ Tests: TC-BATMON-001 (voltage measurement accuracy), TC-BATMON-002 (low voltage 
 - **SW-REQ-BATMON-004 [ASIL-B]**: No test case covers the <= 2 mA quiescent current constraint.
   **Action required**: Create TC-BATMON-004 measuring ECU sleep-mode current with battery monitoring active. ISO 26262-6 section9.4.4 mandates verification evidence for every ASIL-tagged software requirement.
 ~~~
+
+
+
+
+
+
+
+## Three-zone autonomy
+
+- **Core / evidence zone** (AI no access, human accountable): certified artifacts,
+  evidence records, safety-critical code. AI must not modify without human approval.
+- **Gray zone** (AI assistant + HITL): AI plans and drafts; human decides and approves.
+- **Non-critical zone** (AI unrestricted): documentation, examples, scaffolding, low-risk refactors.
+
+
+
+## Copyright-safe standards references
+
+Identifiers and clause numbers only -- no normative text reproduced.
+
+| Rule | Standard clause | Impact |
+|---|---|---|
+| R1 | (none declared) | LOW |
+
+
+## Impact tiers
+
+| Tier | Meaning |
+|---|---|
+| CRITICAL | Safety/security-critical; requires human approval and impact assessment |
+| HIGH | Significant impact; requires review |
+| MEDIUM | Moderate impact; standard review |
+| LOW | Minor impact; routine review |
+
+### Rule impact assignments
+
+All rules in this skill default to MEDIUM unless marked CRITICAL or HIGH
+in the rule ID -> clause map above.
+
+## Deviation management
+
+Any deviation must be recorded with: Rule ID, reason, file/location,
+approver, and date. CRITICAL-rule deviations require safety-lead approval
+and an impact assessment. Deviations are first-class artifacts, not comments.
+
+
+## Three-zone autonomy
+
+- **Core / evidence zone** (AI no access, human accountable): certified artifacts,
+  evidence records, safety-critical code.
+- **Gray zone** (AI assistant + HITL): AI plans and drafts; human decides and approves.
+- **Non-critical zone** (AI unrestricted): documentation, examples, scaffolding, low-risk refactors.
 

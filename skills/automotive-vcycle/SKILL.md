@@ -56,7 +56,7 @@ with MIL/SIL/HIL/PIL gates, ASPICE + ISO 26262 alignment, and agile-hybrid execu
 
 ## Prerequisites
 
-- AxiomEmbedded repo conventions loaded: `README.md`, `REPOSITORY_INVENTORY.md`,
+- AxiomEmbedded repo conventions loaded: `README.md`, `docs/REPOSITORY_INVENTORY.md`,
   `docs/agents/working-agreement.md`, `configs/project.yaml`.
 - Companion skills as needed: `safety`, `autosar`, `mcu`/`rtos`, `validation`.
 - Pinned baselines: ASPICE PAM version, ISO 26262:2018 edition.
@@ -185,3 +185,55 @@ compliance from heuristic checks.
 8. Human gate approval for SYS.3, SWE.2, SYS.4, SYS.5 recorded.
 
 Load task-specific domain/platform/rule overlays before execution.
+
+
+
+
+
+
+## Three-zone autonomy
+
+- **Core / evidence zone** (AI no access, human accountable): certified artifacts,
+  evidence records, safety-critical code. AI must not modify without human approval.
+- **Gray zone** (AI assistant + HITL): AI plans and drafts; human decides and approves.
+- **Non-critical zone** (AI unrestricted): documentation, examples, scaffolding, low-risk refactors.
+
+
+
+## Copyright-safe standards references
+
+Identifiers and clause numbers only -- no normative text reproduced.
+
+| Rule | Standard clause | Impact |
+|---|---|---|
+| R1 | (none declared) | LOW |
+
+
+## Impact tiers
+
+| Tier | Meaning |
+|---|---|
+| CRITICAL | Safety/security-critical; requires human approval and impact assessment |
+| HIGH | Significant impact; requires review |
+| MEDIUM | Moderate impact; standard review |
+| LOW | Minor impact; routine review |
+
+### Rule impact assignments
+
+All rules in this skill default to MEDIUM unless marked CRITICAL or HIGH
+in the rule ID -> clause map above.
+
+## Deviation management
+
+Any deviation must be recorded with: Rule ID, reason, file/location,
+approver, and date. CRITICAL-rule deviations require safety-lead approval
+and an impact assessment. Deviations are first-class artifacts, not comments.
+
+
+## Three-zone autonomy
+
+- **Core / evidence zone** (AI no access, human accountable): certified artifacts,
+  evidence records, safety-critical code.
+- **Gray zone** (AI assistant + HITL): AI plans and drafts; human decides and approves.
+- **Non-critical zone** (AI unrestricted): documentation, examples, scaffolding, low-risk refactors.
+

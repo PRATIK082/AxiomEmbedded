@@ -7,5 +7,6 @@
     "bounded resource use",
     "defined error handling",
     "deterministic initialization"
-  ]
+  ],
+  "applies_to": ["**/*"]
 }

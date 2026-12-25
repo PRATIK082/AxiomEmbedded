@@ -12,14 +12,15 @@ from packages.paths import ROOT
 
 
 _DESA_CACHE: dict = {}
+_CATALOG_CACHE: dict = {}
 
 
 def _desa_taxonomies() -> dict:
     if _DESA_CACHE.get("ok"):
         return _DESA_CACHE
     try:
-        acts = yaml.safe_load((ROOT / "taxonomies" / "activities.yaml").read_text(encoding="utf-8")) or {}
-        kinds = yaml.safe_load((ROOT / "taxonomies" / "skill-types.yaml").read_text(encoding="utf-8")) or {}
+        acts = yaml.safe_load((ROOT / "registries" / "taxonomies" / "activities.yaml").read_text(encoding="utf-8")) or {}
+        kinds = yaml.safe_load((ROOT / "registries" / "taxonomies" / "skill-types.yaml").read_text(encoding="utf-8")) or {}
         regs = yaml.safe_load((ROOT / "standards" / "registry.yaml").read_text(encoding="utf-8")) or {}
     except Exception:
         _DESA_CACHE["ok"] = True
@@ -71,6 +72,7 @@ def desa_checks(skill_id: str, axiom: dict) -> tuple[list, list]:
 
 
 def validate_all(catalog_path: pathlib.Path | None = None) -> dict:
+    _CATALOG_CACHE.clear()
     results: list[dict] = []
     skills_dir = ROOT / "skills"
     ids = sorted(p.name for p in skills_dir.iterdir()
@@ -116,12 +118,39 @@ def validate_all(catalog_path: pathlib.Path | None = None) -> dict:
         axiom = fm.get("axiom", {}) if isinstance(fm.get("axiom"), dict) else {}
         maturity = axiom.get("maturity", "experimental")
         strict = maturity in ("beta", "production")
+        pg_errors = []
+        pg_warnings = []
+        # Version compatibility: catalog version should match SKILL.md version.
+        # Catalog versions are known registry debt across the repo
+        # (docs/PENDING_FEATURES.md: "No version compatibility check (catalog vs
+        # SKILL.md)"), so a mismatch is reported as a warning until the catalog
+        # is regenerated. It must still run: before this fix pg_errors was used
+        # before assignment, the NameError was swallowed, and the check never ran.
+        # Catalog is loaded once per validate_all call (cached) to avoid O(n^2).
+        try:
+            _cat = _CATALOG_CACHE.get("cat")
+            if _cat is None:
+                from packages.skills.registry import load_catalog as _lc
+                _cat = _lc()
+                _CATALOG_CACHE["cat"] = _cat
+            _entry = next((e for e in _cat.get("skills", []) if e.get("id") == sid), None)
+            if _entry is not None and _entry.get("version") and fm.get("version"):
+                if str(_entry.get("version")) != str(fm.get("version")):
+                    pg_warnings.append(
+                        f"catalog version {_entry.get('version')!r} != SKILL.md {fm.get('version')!r}")
+        except Exception:
+            pass
         sdir = skills_dir / sid
         def _has(sub):
             p = sdir / sub
             return p.is_dir() and any(p.iterdir())
-        pg_errors = []
-        pg_warnings = []
+        # Safety gating: safety_critical skills MUST have review_required=true.
+        if axiom.get("safety_critical") is True and axiom.get("review_required") is not True:
+            pg_errors.append("safety_critical requires review_required=true")
+        # Builder + reviewer: artifact-producing skills must declare review.
+        if (axiom.get("outputs") or axiom.get("artifact_types")) and \
+                axiom.get("review_required") is not True:
+            pg_warnings.append("artifact skill should set review_required=true")
         if not _has("tests"):
             (pg_errors if strict else pg_warnings).append("tests/ missing or empty")
         if not (sdir / "scripts" / "validate.py").exists():

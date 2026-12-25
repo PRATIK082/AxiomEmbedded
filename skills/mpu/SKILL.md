@@ -110,3 +110,76 @@ schematic, layout constraints, and a bring-up plan executed with
 
 - Selection criteria recorded with measurement or datasheet basis (S3).
 - No layout tape-out without power/DDR/clock review evidence (S4-S5).
+
+## Copyright-safe standards references
+
+No normative text from any standard is reproduced here. Only rule identifiers,
+clause numbers, applicability metadata, and project-authored interpretations
+are stored; verification is against the cited edition.
+
+### Rule ID -> clause map
+
+| Rule ID | Standard / clause | Impact tier |
+|---|---|---|
+| security-secure-boot | Secure boot chain | HIGH |
+| safety-memory-protection | MMU / memory protection | MEDIUM |
+| hardware-ddr-timing | DDR timing / signal integrity | MEDIUM |
+| realtime-boot-time | Boot time budget | LOW |
+
+## Impact tiers
+
+| Impact tier | Meaning | Typical handling |
+|---|---|---|
+| CRITICAL | Safety/security-critical; release blocker; core/evidence zone | Human approval required; no autonomous AI action |
+| HIGH | Major correctness or compliance impact | Reviewed change; evidence required |
+| MEDIUM | Moderate impact | Standard review |
+| LOW | Minor or advisory | Batched review acceptable |
+
+### Rule impact assignments
+
+| Rule ID | Impact tier |
+|---|---|
+| security-secure-boot | HIGH |
+| safety-memory-protection | MEDIUM |
+| hardware-ddr-timing | MEDIUM |
+| realtime-boot-time | LOW |
+
+## Deviation management
+
+Any deviation from a rule or standard in this skill must be recorded as a
+first-class artifact (not a code comment) with all of the following:
+
+- Rule ID
+- Reason
+- File / location
+- Approver
+- Date
+
+Deviations against CRITICAL rules require a safety/security lead approval and
+an impact assessment. Store deviation records under the project evidence or
+change-control location and link them in the traceability matrix.
+
+## Builder + reviewer pairing
+
+This skill produces reviewable artifacts. Its outputs must be
+independently checked by a human reviewer or the domain review skill
+before acceptance; solo use requires an explicit waiver recorded in
+the deviation log.
+
+## Three-zone autonomy
+
+Autonomy is zoned by risk; the V&V boundary is the automation boundary.
+
+- Core / evidence zone (AI no access, human accountable): certified or
+  qualified artifacts, evidence records, safety/security-critical code, and
+  release baselines. AI must not read or write here without an explicit
+  human-approved change request.
+- Gray zone (AI assistant + HITL): AI plans and drafts; a human decides and
+  approves each step. Architecture, requirements, tests with safety impact,
+  and verification-affecting configuration live here.
+- Non-critical zone (AI unrestricted): documentation, examples, scaffolding,
+  low-risk refactors, and tooling glue.
+
+This skill's outputs are treated as gray-zone by default; AI may draft but
+a human approves. AI must never act autonomously in the core/evidence zone.
+

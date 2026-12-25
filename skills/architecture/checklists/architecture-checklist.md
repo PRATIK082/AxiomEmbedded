@@ -5,8 +5,12 @@
 - [ ] Section `2. Normative sources (high confidence)` addressed with project evidence
 - [ ] Section `3. View discipline` addressed with project evidence
 - [ ] Section `4. Architecture rules` addressed with project evidence
-- [ ] Section `5. Baselining gates (blocking)` addressed with project evidence
-- [ ] Section `6. Verification of this skill (Phase 4 gate)` addressed with project evidence
+- [ ] Section `5. Review depth selection` recorded with reason
+- [ ] Section `6. Architecture workflow` phases, approval and checkpoints evidenced
+- [ ] Section `7. Evaluation, decision policy, and templates` decision and named blockers recorded
+- [ ] Section `8. Baselining gates (blocking)` addressed with project evidence
+- [ ] Section `9. Verification of this skill (Phase 4 gate)` addressed with project evidence
+- [ ] Section `10. Firmware project structure and dependency rules` checked
 - [ ] Assumptions, evidence links, and open questions recorded
 - [ ] No normative text copied from standards; citations are number/edition/clause only
 - [ ] Traceability links to related artifacts recorded (or N/A with reason)

@@ -36,6 +36,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: ai-validation
   name: axiom.legacy.ai-validation
   title: ai-validation
@@ -67,10 +80,23 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: architecture
   name: axiom.legacy.architecture
   title: architecture
-  version: 1.2.0
+  version: 1.3.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -105,6 +131,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: automotive-body
   name: axiom.legacy.automotive-body
   title: automotive-body
@@ -139,6 +178,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: automotive-cockpit
   name: axiom.legacy.automotive-cockpit
   title: automotive-cockpit
@@ -170,6 +222,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: automotive-coding
   name: axiom.legacy.automotive-coding
   title: automotive-coding
@@ -201,6 +266,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: automotive-cybersecurity
   name: axiom.legacy.automotive-cybersecurity
   title: automotive-cybersecurity
@@ -235,6 +313,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: automotive-diagnostics
   name: axiom.legacy.automotive-diagnostics
   title: automotive-diagnostics
@@ -271,6 +362,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: automotive-middleware
   name: axiom.legacy.automotive-middleware
   title: automotive-middleware
@@ -307,6 +411,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: automotive-networks
   name: axiom.legacy.automotive-networks
   title: automotive-networks
@@ -345,10 +462,23 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: automotive-ota
   name: axiom.legacy.automotive-ota
   title: automotive-ota
-  version: 1.2.0
+  version: 1.2.1
   domain: automotive
   subdomain: legacy
   category: legacy
@@ -381,6 +511,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: automotive-spice
   name: axiom.legacy.automotive-spice
   title: automotive-spice
@@ -417,6 +560,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: automotive-vcycle
   name: axiom.legacy.automotive-vcycle
   title: automotive-vcycle
@@ -453,6 +609,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: autosar
   name: axiom.legacy.autosar
   title: autosar
@@ -497,6 +666,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: axiom-adas-perception-pipeline
   name: axiom.automotive.adas.perception.pipeline
   title: ADAS Perception Pipeline Design
@@ -1105,7 +1287,7 @@ skills:
 - id: axiom-agents-md-generator
   name: axiom-agents-md-generator
   title: AGENTS.md Generator
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: all
   category: implementation
@@ -1319,7 +1501,7 @@ skills:
 - id: axiom-architecture-decision-records
   name: axiom.legacy.axiom-architecture-decision-records
   title: Architecture Decision Records
-  version: 0.1.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -2253,7 +2435,8 @@ skills:
   - run report
   - run manifest
   dependencies: []
-  related_skills: []
+  related_skills:
+  - axiom-power-budget-rail-design
   path: skills/axiom-bms-design
   enabled: true
   lifecycle:
@@ -2346,6 +2529,112 @@ skills:
   - release
   standard_ids:
   - ISO 26262:2018
+- id: axiom-board-profiles-pin-planning
+  name: axiom.generic-embedded.board.profiles.pin.planning
+  title: Board Profile Resolution and Pin Planning
+  version: 1.0.0
+  domain: generic-embedded
+  subdomain: generic-embedded
+  category: design
+  maturity: experimental
+  owner: axiom-embedded
+  tags:
+  - skill
+  inputs:
+  - board identity evidence
+  - board profile registry
+  - peripheral requirements
+  outputs:
+  - resolution envelope
+  - pin-ownership plan
+  - voltage and current budget
+  dependencies: []
+  related_skills:
+  - axiom-hw-interface-control
+  - axiom-embedded-firmware-bringup
+  - axiom-peripheral-timers
+  - axiom-hardware-aware-checks
+  - axiom-bom-mechanical-enclosure
+  - axiom-power-budget-rail-design
+  path: skills/axiom-board-profiles-pin-planning
+  enabled: true
+  sub_skills: []
+  activity: architecture
+  capability_kind: domain-specific
+  primary_domain: generic-embedded
+  risk_class: medium
+  lifecycle_phases:
+  - plan
+  - design
+  - implement
+  - verify
+  standard_ids: []
+  lifecycle:
+  - plan
+  - design
+  - implement
+  - verify
+  standards: []
+  artifact_types:
+  - board profile registry
+  - resolution envelope
+  - pin-ownership plan
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
+- id: axiom-bom-mechanical-enclosure
+  name: axiom.generic-embedded.bom.mechanical.enclosure
+  title: BOM Sourcing and Mechanical Enclosure Design
+  version: 1.0.0
+  domain: generic-embedded
+  subdomain: generic-embedded
+  category: design
+  maturity: experimental
+  owner: axiom-embedded
+  tags:
+  - skill
+  inputs:
+  - schematic or BOM export
+  - PCB outline and connector placement
+  - enclosure requirements
+  - manufacturing process
+  outputs:
+  - verified BOM with gap register
+  - enclosure model
+  - fit-test report
+  dependencies: []
+  related_skills:
+  - axiom-board-profiles-pin-planning
+  - axiom-power-budget-rail-design
+  - axiom-hw-interface-control
+  - axiom-hardware-aware-checks
+  path: skills/axiom-bom-mechanical-enclosure
+  enabled: true
+  sub_skills: []
+  activity: architecture
+  capability_kind: domain-specific
+  primary_domain: generic-embedded
+  risk_class: medium
+  lifecycle_phases:
+  - plan
+  - design
+  - implement
+  - verify
+  standard_ids: []
+  lifecycle:
+  - plan
+  - design
+  - implement
+  - verify
+  standards: []
+  artifact_types:
+  - bill of materials
+  - mechanical envelope
+  - parametric enclosure model
+  - fit-test evidence
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: axiom-bus-protocol-validation
   name: axiom.platform.validation.bus_protocol
   title: Bus and Protocol Validation Routines
@@ -2375,6 +2664,7 @@ skills:
   dependencies: []
   related_skills:
   - axiom-validation-orchestrator
+  - axiom-modbus-register-map-lifecycle
   path: skills/axiom-bus-protocol-validation
   enabled: true
   lifecycle:
@@ -2706,6 +2996,64 @@ skills:
   - verify
   - evidence
   standard_ids: []
+- id: axiom-cloud-device-management
+  name: axiom.platform.cloud_device_management
+  title: Cloud Device Management
+  version: 1.0.0
+  domain: platform
+  subdomain: platform
+  category: implementation
+  maturity: experimental
+  owner: axiom-embedded
+  tags:
+  - skill
+  inputs:
+  - device classes
+  - connectivity profile
+  - data classes and rates
+  - tenancy model
+  - security boundary
+  - offline behavior
+  outputs:
+  - device-cloud contract
+  - provisioning design
+  - state and settings schema
+  - telemetry pipeline spec
+  - RPC catalog
+  - remote logging policy
+  dependencies: []
+  related_skills: []
+  path: skills/axiom-cloud-device-management
+  enabled: true
+  sub_skills: []
+  activity: architecture
+  capability_kind: domain-specific
+  primary_domain: platform
+  risk_class: medium
+  lifecycle_phases:
+  - requirements
+  - architecture
+  - design
+  - implementation
+  - verify
+  standard_ids: []
+  lifecycle:
+  - requirements
+  - architecture
+  - design
+  - implementation
+  - verify
+  standards: []
+  artifact_types:
+  - service contract
+  - device twin schema
+  - telemetry schema
+  - provisioning flow
+  - RPC catalog
+  - logging policy
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: axiom-cobot-hand-guiding
   name: axiom.robotics.cobot.hand.guiding
   title: Cobot Hand-Guiding Design
@@ -2826,6 +3174,51 @@ skills:
   standard_ids:
   - ISO/TS 15066:2016
   - ISO 10218-1:2011
+- id: axiom-code-documenter
+  name: axiom-code-documenter
+  title: Code Documenter
+  version: 1.2.0
+  domain: all
+  subdomain: all
+  category: implementation
+  maturity: experimental
+  owner: axiom-embedded
+  tags:
+  - skill
+  inputs:
+  - repository path
+  - objective
+  outputs:
+  - report
+  dependencies: []
+  related_skills: []
+  path: skills/axiom-code-documenter
+  enabled: true
+  sub_skills: []
+  activity: documentation
+  capability_kind: validator
+  primary_domain: all
+  risk_class: medium
+  lifecycle_phases:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: axiom-code-explainer
   name: axiom-code-explainer
   title: Code Explainer (illustrated)
@@ -2871,10 +3264,55 @@ skills:
   - verify
   - evidence
   standard_ids: []
+- id: axiom-code-reviewer
+  name: axiom-code-reviewer
+  title: Code Reviewer
+  version: 1.2.0
+  domain: all
+  subdomain: all
+  category: implementation
+  maturity: experimental
+  owner: axiom-embedded
+  tags:
+  - skill
+  inputs:
+  - repository path
+  - objective
+  outputs:
+  - report
+  dependencies: []
+  related_skills: []
+  path: skills/axiom-code-reviewer
+  enabled: true
+  sub_skills: []
+  activity: code-review
+  capability_kind: validator
+  primary_domain: all
+  risk_class: medium
+  lifecycle_phases:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: axiom-context-engineering
   name: axiom-context-engineering
   title: Context Engineering (prompt budget)
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: platform
   category: implementation
@@ -3009,7 +3447,7 @@ skills:
 - id: axiom-data-pipeline
   name: axiom-data-pipeline
   title: Data Pipeline
-  version: 1.2.0
+  version: 1.2.1
   domain: generic-embedded
   subdomain: generic-embedded
   category: implementation
@@ -3099,7 +3537,7 @@ skills:
 - id: axiom-dataset-documentation
   name: axiom.robotics.dataset.documentation
   title: Dataset Documentation
-  version: 0.1.0
+  version: 1.2.1
   domain: robotics
   subdomain: ai-data
   category: documentation
@@ -3596,7 +4034,7 @@ skills:
 - id: axiom-digital-filtering
   name: axiom.generic-embedded.sensor.digital.filtering
   title: Digital Filtering for Sensor Data
-  version: 1.2.0
+  version: 1.2.1
   domain: generic-embedded
   subdomain: sensor
   category: implementation
@@ -3750,6 +4188,60 @@ skills:
   - verify
   - evidence
   standard_ids: []
+- id: axiom-edge-ml-inference-integration
+  name: axiom.platform.ml.edge_inference_integration
+  title: Edge ML Inference Integration
+  version: 1.0.0
+  domain: all
+  subdomain: all
+  category: implementation
+  maturity: experimental
+  owner: axiom-embedded
+  tags:
+  - skill
+  inputs:
+  - model artifact and hash
+  - export tool version and configuration
+  - generated model header
+  - target board and runtime
+  - signal source and window definition
+  - golden input windows and expected outputs
+  outputs:
+  - single porting layer
+  - callback adapter
+  - golden-window parity report
+  - export matrix row
+  - memory and latency report
+  dependencies: []
+  related_skills: []
+  path: skills/axiom-edge-ml-inference-integration
+  enabled: true
+  sub_skills: []
+  activity: implementation
+  capability_kind: domain-specific
+  primary_domain: all
+  risk_class: medium
+  lifecycle_phases:
+  - plan
+  - implement
+  - verify
+  - evidence
+  standard_ids: []
+  lifecycle:
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - porting layer
+  - generated model header
+  - golden vectors
+  - export matrix
+  - latency report
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: axiom-embedded-cicd
   name: axiom.legacy.axiom-embedded-cicd
   title: Embedded CI-CD Pipeline Design
@@ -3771,6 +4263,7 @@ skills:
   - axiom-test-automation
   - build-system
   - test-automation
+  - axiom-renode-model-fidelity
   path: skills/axiom-embedded-cicd
   enabled: true
   lifecycle:
@@ -3807,7 +4300,7 @@ skills:
 - id: axiom-embedded-firmware-bringup
   name: axiom.platform.embedded.firmware.bringup
   title: Embedded Firmware Bring-up
-  version: 0.1.0
+  version: 1.2.1
   domain: platform
   subdomain: bringup
   category: implementation
@@ -3833,6 +4326,10 @@ skills:
   - drivers
   - hardware-bringup
   - mcu
+  - axiom-board-profiles-pin-planning
+  - axiom-framework-micropython
+  - axiom-framework-pico-sdk
+  - axiom-framework-stm32cube
   path: skills/axiom-embedded-firmware-bringup
   enabled: true
   extends: hardware-bringup
@@ -4033,10 +4530,61 @@ skills:
   standard_ids:
   - ISO 10218-1:2011
   - ISO 10218-2:2011
+- id: axiom-evidence-loop-production-gate
+  name: axiom.platform.evidence_loop_production_gate
+  title: Evidence Loop and Production Gate
+  version: 1.0.0
+  domain: all
+  subdomain: all
+  category: assessment
+  maturity: experimental
+  owner: axiom-embedded
+  tags:
+  - skill
+  inputs:
+  - goal statement
+  - scope boundaries
+  - evidence root
+  - release candidate identity
+  - prior loop state
+  outputs:
+  - updated loop state
+  - append-only experiment log
+  - claim audit report
+  - gate decision record
+  - sealed evidence package
+  dependencies: []
+  related_skills: []
+  path: skills/axiom-evidence-loop-production-gate
+  enabled: true
+  sub_skills: []
+  activity: process-assessment
+  capability_kind: domain-specific
+  primary_domain: all
+  risk_class: high
+  lifecycle_phases:
+  - verify
+  - evidence
+  - release
+  standard_ids: []
+  lifecycle:
+  - verify
+  - evidence
+  - release
+  standards: []
+  artifact_types:
+  - loop state
+  - experiment log
+  - claim audit report
+  - production gate record
+  - evidence package
+  mcp_tools: []
+  risk_level: high
+  review_required: true
 - id: axiom-firmware-lifecycle
   name: axiom.platform.validation.firmware_lifecycle
   title: Firmware Lifecycle and Target Management
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: validation
   category: verification
@@ -4061,6 +4609,7 @@ skills:
   dependencies: []
   related_skills:
   - axiom-validation-orchestrator
+  - axiom-modbus-register-map-lifecycle
   path: skills/axiom-firmware-lifecycle
   enabled: true
   lifecycle:
@@ -4210,7 +4759,7 @@ skills:
 - id: axiom-framework-arduino
   name: axiom.platform.framework.arduino
   title: Arduino Framework Engineering
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: arduino
   category: implementation
@@ -4338,10 +4887,177 @@ skills:
   - validation
   - release
   standard_ids: []
+- id: axiom-framework-micropython
+  name: axiom.platform.framework.micropython
+  title: MicroPython Port Engineering
+  version: 1.0.0
+  domain: all
+  subdomain: all
+  category: implementation
+  maturity: experimental
+  owner: axiom-embedded
+  tags:
+  - skill
+  inputs:
+  - exact port and board variant
+  - MicroPython firmware version
+  - serial device identity
+  - application module set
+  - heap and feature requirements
+  outputs:
+  - reproducible host environment record
+  - deployment manifest
+  - heap and fragmentation report
+  - test log
+  dependencies: []
+  related_skills:
+  - axiom-embedded-firmware-bringup
+  - axiom-hardware-aware-checks
+  - mcu
+  - mpu
+  path: skills/axiom-framework-micropython
+  enabled: true
+  sub_skills: []
+  activity: implementation
+  capability_kind: domain-specific
+  primary_domain: all
+  risk_class: medium
+  lifecycle_phases:
+  - plan
+  - implement
+  - verify
+  - evidence
+  standard_ids: []
+  lifecycle:
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - firmware image
+  - frozen module manifest
+  - deployment manifest
+  - memory report
+  - test log
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
+- id: axiom-framework-pico-sdk
+  name: axiom.platform.framework.pico_sdk
+  title: Raspberry Pi Pico SDK Firmware Engineering
+  version: 1.0.0
+  domain: all
+  subdomain: all
+  category: implementation
+  maturity: experimental
+  owner: axiom-embedded
+  tags:
+  - skill
+  inputs:
+  - exact chip and board identity
+  - Pico SDK version
+  - toolchain version
+  - pin and peripheral plan
+  - flash layout and boot requirements
+  outputs:
+  - build configuration record
+  - verified ELF and UF2 image
+  - PIO and multicore review notes
+  - bring-up test report
+  dependencies: []
+  related_skills:
+  - axiom-embedded-firmware-bringup
+  - axiom-hardware-aware-checks
+  - mcu
+  path: skills/axiom-framework-pico-sdk
+  enabled: true
+  sub_skills: []
+  activity: implementation
+  capability_kind: domain-specific
+  primary_domain: all
+  risk_class: medium
+  lifecycle_phases:
+  - plan
+  - implement
+  - verify
+  - evidence
+  standard_ids: []
+  lifecycle:
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - CMake project
+  - board header
+  - PIO program
+  - multicore design note
+  - UF2 image
+  - bring-up report
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
+- id: axiom-framework-stm32cube
+  name: axiom.platform.framework.stm32cube
+  title: STM32Cube Firmware Engineering
+  version: 1.0.0
+  domain: all
+  subdomain: all
+  category: implementation
+  maturity: experimental
+  owner: axiom-embedded
+  tags:
+  - skill
+  inputs:
+  - exact MCU part number and package
+  - .ioc project file
+  - board schematic and oscillator values
+  - pin and peripheral requirements
+  - toolchain and firmware package versions
+  outputs:
+  - updated .ioc and regenerated project diff
+  - clock and pin budget record
+  - startup and linker configuration
+  - bring-up test report
+  dependencies: []
+  related_skills:
+  - axiom-embedded-firmware-bringup
+  - axiom-hardware-aware-checks
+  - mcu
+  path: skills/axiom-framework-stm32cube
+  enabled: true
+  sub_skills: []
+  activity: implementation
+  capability_kind: domain-specific
+  primary_domain: all
+  risk_class: medium
+  lifecycle_phases:
+  - plan
+  - implement
+  - verify
+  - evidence
+  standard_ids: []
+  lifecycle:
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - .ioc project
+  - generated peripheral init
+  - linker script
+  - clock configuration record
+  - bring-up report
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: axiom-framework-zephyr
   name: axiom.platform.framework.zephyr
   title: Zephyr RTOS Framework Engineering
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: zephyr
   category: implementation
@@ -4600,10 +5316,57 @@ skills:
   - verify
   - evidence
   standard_ids: []
+- id: axiom-handoff-bundle-verifier
+  name: axiom.platform.handoff_bundle_verifier
+  title: Handoff Bundle Verifier
+  version: 1.0.0
+  domain: all
+  subdomain: all
+  category: verification
+  maturity: experimental
+  owner: axiom-embedded
+  tags:
+  - skill
+  inputs:
+  - handoff bundle
+  - manifest
+  - retrieval record
+  - role allowlist
+  - trusted public key
+  outputs:
+  - verification report
+  - accepted file list with digests
+  - rejected path list with rules
+  - manifest hash
+  dependencies: []
+  related_skills: []
+  path: skills/axiom-handoff-bundle-verifier
+  enabled: true
+  sub_skills: []
+  activity: verification
+  capability_kind: domain-specific
+  primary_domain: all
+  risk_class: medium
+  lifecycle_phases:
+  - verify
+  - evidence
+  standard_ids: []
+  lifecycle:
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - verification report
+  - handoff manifest
+  - accepted artifact list
+  - rejection record
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: axiom-hardware-aware-checks
   name: axiom.platform.hardware_aware_checks
   title: Hardware-Aware Pre-Generation Checks for Firmware
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: hardware-checks
   category: verification
@@ -4631,6 +5394,12 @@ skills:
   - axiom-framework-zephyr
   - hardware-architecture
   - hardware-bringup
+  - axiom-board-profiles-pin-planning
+  - axiom-bom-mechanical-enclosure
+  - axiom-power-budget-rail-design
+  - axiom-framework-micropython
+  - axiom-framework-pico-sdk
+  - axiom-framework-stm32cube
   path: skills/axiom-hardware-aware-checks
   enabled: true
   lifecycle:
@@ -4917,7 +5686,7 @@ skills:
 - id: axiom-human-in-the-loop
   name: axiom-human-in-the-loop
   title: Human-in-the-Loop Orchestration
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: platform
   category: implementation
@@ -4962,7 +5731,7 @@ skills:
 - id: axiom-hw-interface-control
   name: axiom.platform.validation.hw_interface
   title: Hardware Interface Control and Bench Abstraction
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: validation
   category: verification
@@ -4985,6 +5754,9 @@ skills:
   dependencies: []
   related_skills:
   - axiom-validation-orchestrator
+  - axiom-board-profiles-pin-planning
+  - axiom-bom-mechanical-enclosure
+  - axiom-power-budget-rail-design
   path: skills/axiom-hw-interface-control
   enabled: true
   lifecycle:
@@ -5322,6 +6094,7 @@ skills:
   dependencies: []
   related_skills:
   - axiom-vnv-plan
+  - axiom-modbus-register-map-lifecycle
   path: skills/axiom-industrial-control-review
   enabled: true
   domain_overlays:
@@ -5362,7 +6135,7 @@ skills:
 - id: axiom-interface-contract-design
   name: axiom.legacy.axiom-interface-contract-design
   title: Interface Contract Design
-  version: 0.1.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -5541,7 +6314,7 @@ skills:
 - id: axiom-iot-connectivity-stack
   name: axiom-iot-connectivity-stack
   title: IoT Connectivity Stack
-  version: 1.2.0
+  version: 1.2.1
   domain: generic-embedded
   subdomain: generic-embedded
   category: implementation
@@ -5555,7 +6328,8 @@ skills:
   outputs:
   - report
   dependencies: []
-  related_skills: []
+  related_skills:
+  - axiom-modbus-register-map-lifecycle
   path: skills/axiom-iot-connectivity-stack
   enabled: true
   sub_skills: []
@@ -6802,7 +7576,7 @@ skills:
 - id: axiom-memory-and-performance-analysis
   name: axiom.platform.memory.and.performance.analysis
   title: Memory and Performance Analysis
-  version: 0.1.0
+  version: 1.2.1
   domain: platform
   subdomain: performance
   category: verification
@@ -6919,6 +7693,7 @@ skills:
   dependencies: []
   related_skills:
   - axiom-validation-levels
+  - axiom-renode-model-fidelity
   path: skills/axiom-mil-sil-hil-testing
   enabled: true
   lifecycle:
@@ -6933,7 +7708,7 @@ skills:
   - evidence-pack
   mcp_tools: []
   risk_level: medium
-  review_required: []
+  review_required: true
   activity: sil-hil
   capability_kind: domain-specific
   primary_domain: all
@@ -6977,7 +7752,7 @@ skills:
   - evidence-pack
   mcp_tools: []
   risk_level: medium
-  review_required: []
+  review_required: true
   activity: coding-guidelines
   capability_kind: domain-specific
   primary_domain: all
@@ -6989,6 +7764,116 @@ skills:
   - verification
   - validation
   standard_ids: []
+- id: axiom-ml-data-operations
+  name: axiom.platform.ml.data_operations
+  title: ML Data Operations for Embedded Pipelines
+  version: 1.0.0
+  domain: all
+  subdomain: all
+  category: implementation
+  maturity: experimental
+  owner: axiom-embedded
+  tags:
+  - skill
+  inputs:
+  - raw dataset snapshot
+  - label schema
+  - annotation exports
+  - synthetic generator configuration
+  - DSP feature configuration
+  - training environment requirements
+  outputs:
+  - validated dataset release
+  - label and synthetic manifests
+  - feature-server contract
+  - pinned training container
+  dependencies: []
+  related_skills: []
+  path: skills/axiom-ml-data-operations
+  enabled: true
+  sub_skills: []
+  activity: implementation
+  capability_kind: domain-specific
+  primary_domain: all
+  risk_class: medium
+  lifecycle_phases:
+  - plan
+  - implement
+  - verify
+  - evidence
+  standard_ids: []
+  lifecycle:
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - dataset card
+  - label manifest
+  - synthetic-data manifest
+  - feature contract
+  - training container spec
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
+- id: axiom-modbus-register-map-lifecycle
+  name: axiom.industrial.modbus.register.map.lifecycle
+  title: Modbus Register Map Allocation and Lifecycle
+  version: 1.0.0
+  domain: industrial
+  subdomain: industrial
+  category: design
+  maturity: experimental
+  owner: axiom-embedded
+  tags:
+  - skill
+  inputs:
+  - device behavior specification
+  - master requirements
+  - table and data type definitions
+  - transport settings
+  outputs:
+  - allocated register map
+  - lint report
+  - RTU and TCP validation evidence
+  - watchdog fail-safe table
+  - versioned map with change log
+  dependencies: []
+  related_skills:
+  - axiom-bus-protocol-validation
+  - axiom-iot-connectivity-stack
+  - axiom-firmware-lifecycle
+  - axiom-industrial-control-review
+  path: skills/axiom-modbus-register-map-lifecycle
+  enabled: true
+  sub_skills: []
+  activity: requirements-allocation
+  capability_kind: domain-specific
+  primary_domain: industrial
+  risk_class: high
+  lifecycle_phases:
+  - plan
+  - design
+  - implement
+  - verify
+  - release
+  standard_ids: []
+  lifecycle:
+  - plan
+  - design
+  - implement
+  - verify
+  - release
+  standards: []
+  artifact_types:
+  - register map allocation sheet
+  - lint report
+  - protocol validation report
+  - versioned register map
+  mcp_tools: []
+  risk_level: high
+  review_required: true
 - id: axiom-model-card
   name: axiom.robotics.model.card
   title: Model Card
@@ -7194,7 +8079,7 @@ skills:
 - id: axiom-multi-sensor-synchronization
   name: axiom.generic-embedded.sensor.multi.sensor.synchronization
   title: Multi-Sensor Synchronization
-  version: 1.2.0
+  version: 1.2.1
   domain: generic-embedded
   subdomain: sensor
   category: implementation
@@ -7729,6 +8614,64 @@ skills:
   standard_ids:
   - IEC 62443-2-1:2010
   - IEC 62443-3-2:2020
+- id: axiom-ota-fleet-management
+  name: axiom.platform.ota_fleet_management
+  title: OTA Fleet Management
+  version: 1.0.0
+  domain: all
+  subdomain: all
+  category: deployment
+  maturity: experimental
+  owner: axiom-embedded
+  tags:
+  - skill
+  inputs:
+  - product and component inventory
+  - bootloader capabilities
+  - fleet inventory
+  - signing policy
+  - connectivity profile
+  - health signals
+  outputs:
+  - signed manifest
+  - rollout wave plan
+  - halt criteria
+  - reconciliation report
+  - rollback plan
+  - fleet audit record
+  dependencies: []
+  related_skills: []
+  path: skills/axiom-ota-fleet-management
+  enabled: true
+  sub_skills: []
+  activity: implementation
+  capability_kind: domain-specific
+  primary_domain: all
+  risk_class: high
+  lifecycle_phases:
+  - architecture
+  - design
+  - implementation
+  - verify
+  - release
+  standard_ids: []
+  lifecycle:
+  - architecture
+  - design
+  - implementation
+  - verify
+  - release
+  standards: []
+  artifact_types:
+  - update manifest
+  - release notes
+  - rollout plan
+  - reconciliation report
+  - rollback plan
+  - fleet audit
+  mcp_tools: []
+  risk_level: high
+  review_required: true
 - id: axiom-perception-test-catalog
   name: axiom.robotics.perception.test.catalog
   title: Perception Test Catalog
@@ -7848,7 +8791,7 @@ skills:
 - id: axiom-peripheral-timers
   name: axiom.platform.peripheral.timers
   title: Peripheral Timers, PWM and RTC Engineering
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: timers
   category: implementation
@@ -7872,6 +8815,7 @@ skills:
   - drivers
   - mcu
   - performance
+  - axiom-board-profiles-pin-planning
   path: skills/axiom-peripheral-timers
   enabled: true
   lifecycle:
@@ -8028,7 +8972,7 @@ skills:
 - id: axiom-platform-architecture-review
   name: axiom.cross-domain.platform.architecture.review
   title: Platform Architecture Review
-  version: 0.1.0
+  version: 1.2.1
   domain: cross-domain
   subdomain: architecture
   category: architecture
@@ -8134,6 +9078,61 @@ skills:
   - verify
   - evidence
   standard_ids: []
+- id: axiom-power-budget-rail-design
+  name: axiom.generic-embedded.power.budget.rail.design
+  title: Battery Power Budget and Rail Topology Design
+  version: 1.0.0
+  domain: generic-embedded
+  subdomain: generic-embedded
+  category: design
+  maturity: experimental
+  owner: axiom-embedded
+  tags:
+  - skill
+  inputs:
+  - load inventory
+  - battery candidates
+  - operating states and duty cycles
+  - regulator candidates
+  outputs:
+  - battery-referenced power budget
+  - rail topology
+  - headroom analysis
+  - bench closure checklist
+  dependencies: []
+  related_skills:
+  - axiom-hw-interface-control
+  - axiom-hardware-aware-checks
+  - axiom-board-profiles-pin-planning
+  - axiom-bms-design
+  - axiom-bom-mechanical-enclosure
+  path: skills/axiom-power-budget-rail-design
+  enabled: true
+  sub_skills: []
+  activity: architecture
+  capability_kind: domain-specific
+  primary_domain: generic-embedded
+  risk_class: high
+  lifecycle_phases:
+  - plan
+  - design
+  - implement
+  - verify
+  standard_ids: []
+  lifecycle:
+  - plan
+  - design
+  - implement
+  - verify
+  standards: []
+  artifact_types:
+  - power budget
+  - rail topology decision
+  - thermal and inrush analysis
+  - bench closure report
+  mcp_tools: []
+  risk_level: high
+  review_required: true
 - id: axiom-production-readiness
   name: axiom-production-readiness
   title: Production readiness
@@ -8359,6 +9358,60 @@ skills:
   - verify
   - evidence
   standard_ids: []
+- id: axiom-renode-model-fidelity
+  name: axiom.platform.renode.model.fidelity
+  title: Emulator Model Fidelity and Project File Ownership
+  version: 1.0.0
+  domain: platform
+  subdomain: platform
+  category: verification
+  maturity: experimental
+  owner: axiom-embedded
+  tags:
+  - skill
+  inputs:
+  - firmware image
+  - platform description
+  - test claims
+  - simulator version
+  outputs:
+  - owned and pinned project files
+  - per-claim fidelity matrix
+  - CI evidence bundle
+  - model-bug log
+  dependencies: []
+  related_skills:
+  - axiom-sil-hil-bridge
+  - axiom-mil-sil-hil-testing
+  - axiom-validation-levels
+  - axiom-embedded-cicd
+  path: skills/axiom-renode-model-fidelity
+  enabled: true
+  sub_skills: []
+  activity: verification
+  capability_kind: domain-specific
+  primary_domain: platform
+  risk_class: medium
+  lifecycle_phases:
+  - plan
+  - implement
+  - verify
+  - evidence
+  standard_ids: []
+  lifecycle:
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - emulator project
+  - fidelity matrix
+  - CI evidence package
+  - model-bug record
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: axiom-robot-acceptance-protocol
   name: axiom.robotics.robot.acceptance.protocol
   title: Robot Acceptance Protocol
@@ -9248,10 +10301,67 @@ skills:
   - validation
   - release
   standard_ids: []
+- id: axiom-rpc-ipc-protocol-design
+  name: axiom.platform.rpc_ipc_protocol_design
+  title: RPC and IPC Protocol Design
+  version: 1.0.0
+  domain: platform
+  subdomain: platform
+  category: architecture
+  maturity: experimental
+  owner: axiom-embedded
+  tags:
+  - skill
+  inputs:
+  - peer inventory
+  - transport capabilities
+  - payload classes
+  - latency and throughput targets
+  - failure modes
+  outputs:
+  - protocol specification
+  - frame layout
+  - error mapping
+  - bridge contract
+  - sniffing guide
+  - conformance test vectors
+  dependencies: []
+  related_skills: []
+  path: skills/axiom-rpc-ipc-protocol-design
+  enabled: true
+  sub_skills: []
+  activity: architecture
+  capability_kind: domain-specific
+  primary_domain: platform
+  risk_class: medium
+  lifecycle_phases:
+  - requirements
+  - architecture
+  - design
+  - implementation
+  - verify
+  standard_ids: []
+  lifecycle:
+  - requirements
+  - architecture
+  - design
+  - implementation
+  - verify
+  standards: []
+  artifact_types:
+  - protocol specification
+  - frame schema
+  - error registry
+  - bridge contract
+  - conformance vectors
+  - traffic capture
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: axiom-rtos-architecture
   name: axiom.platform.rtos.architecture
   title: RTOS Architecture Review
-  version: 0.1.0
+  version: 1.2.1
   domain: platform
   subdomain: rtos
   category: architecture
@@ -9741,7 +10851,7 @@ skills:
 - id: axiom-security-best-practices
   name: axiom-security-best-practices
   title: Security Best Practices
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: all
   category: implementation
@@ -9876,7 +10986,7 @@ skills:
 - id: axiom-security-threat-model
   name: axiom-security-threat-model
   title: Security Threat Model
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: all
   category: implementation
@@ -9966,7 +11076,7 @@ skills:
 - id: axiom-sensor-acquisition
   name: axiom.generic-embedded.sensor.acquisition
   title: Sensor Data Acquisition
-  version: 1.2.0
+  version: 1.2.1
   domain: generic-embedded
   subdomain: sensor
   category: implementation
@@ -10037,7 +11147,7 @@ skills:
 - id: axiom-sensor-calibration
   name: axiom.generic-embedded.sensor.calibration
   title: Sensor Calibration
-  version: 1.2.0
+  version: 1.2.1
   domain: generic-embedded
   subdomain: sensor
   category: implementation
@@ -10104,7 +11214,7 @@ skills:
 - id: axiom-sensor-diagnostics
   name: axiom.generic-embedded.sensor.diagnostics
   title: Sensor Diagnostics
-  version: 1.2.0
+  version: 1.2.1
   domain: generic-embedded
   subdomain: sensor
   category: implementation
@@ -10173,7 +11283,7 @@ skills:
 - id: axiom-sensor-driver-integration
   name: axiom.generic-embedded.sensor.driver.integration
   title: Sensor Driver Integration
-  version: 1.2.0
+  version: 1.2.1
   domain: generic-embedded
   subdomain: sensor
   category: implementation
@@ -10242,7 +11352,7 @@ skills:
 - id: axiom-sil-hil-bridge
   name: axiom.platform.validation.sil_hil_bridge
   title: SIL-to-HIL Promotion Bridge
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: validation
   category: verification
@@ -10268,6 +11378,7 @@ skills:
   dependencies: []
   related_skills:
   - axiom-validation-orchestrator
+  - axiom-renode-model-fidelity
   path: skills/axiom-sil-hil-bridge
   enabled: true
   lifecycle:
@@ -10301,7 +11412,7 @@ skills:
 - id: axiom-skill-creator
   name: axiom-skill-creator
   title: Skill Creator (with eval loop and description optimization)
-  version: 1.2.0
+  version: 1.3.0
   domain: platform
   subdomain: platform
   category: implementation
@@ -11020,7 +12131,7 @@ skills:
 - id: axiom-test-master
   name: axiom-test-master
   title: Test Master
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: all
   category: implementation
@@ -11552,7 +12663,7 @@ skills:
 - id: axiom-validation-levels
   name: axiom.platform.validation.levels
   title: Validation Levels and Evidence Framework
-  version: 1.2.0
+  version: 1.2.1
   domain: platform
   subdomain: validation
   category: verification
@@ -11579,6 +12690,7 @@ skills:
   - test-automation
   - integration-test
   - axiom-mil-sil-hil-testing
+  - axiom-renode-model-fidelity
   path: skills/axiom-validation-levels
   enabled: true
   lifecycle:
@@ -11741,7 +12853,7 @@ skills:
 - id: axiom-vnv-plan
   name: axiom.assurance.vnv_plan
   title: Verification and Validation Planning
-  version: 0.1.0
+  version: 1.2.1
   domain: industrial
   subdomain: assurance
   category: verification
@@ -12216,10 +13328,23 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: bootloader
   name: axiom.legacy.bootloader
   title: bootloader
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -12251,10 +13376,23 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: build-system
   name: axiom.legacy.build-system
   title: build-system
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -12285,10 +13423,23 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: change-impact
   name: axiom.legacy.change-impact
   title: change-impact
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -12317,10 +13468,23 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: code-review
   name: axiom.legacy.code-review
   title: code-review
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -12356,6 +13520,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: codebase-analysis
   name: axiom.legacy.codebase-analysis
   title: codebase-analysis
@@ -12387,10 +13564,23 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: configuration-management
   name: axiom.legacy.configuration-management
   title: configuration-management
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -12419,10 +13609,23 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: coverage
   name: axiom.legacy.coverage
   title: coverage
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -12453,6 +13656,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: debugging
   name: axiom.legacy.debugging
   title: debugging
@@ -12488,6 +13704,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: documentation
   name: axiom.legacy.documentation
   title: documentation
@@ -12523,6 +13752,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: drivers
   name: axiom.legacy.drivers
   title: drivers
@@ -12562,10 +13804,23 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: edge-ai
   name: axiom.legacy.edge-ai
   title: edge-ai
-  version: 1.2.0
+  version: 1.2.1
   domain: generic-embedded
   subdomain: legacy
   category: legacy
@@ -12593,6 +13848,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: embedded-c
   name: axiom.legacy.embedded-c
   title: embedded-c
@@ -12624,10 +13892,23 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: embedded-cpp
   name: axiom.legacy.embedded-cpp
   title: embedded-cpp
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -12655,6 +13936,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: embedded-linux
   name: axiom.legacy.embedded-linux
   title: embedded-linux
@@ -12686,10 +13980,23 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: evidence
   name: axiom.legacy.evidence
   title: evidence
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -12720,10 +14027,23 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: fault-injection
   name: axiom.legacy.fault-injection
   title: fault-injection
-  version: 1.2.0
+  version: 1.3.1
   domain: generic-embedded
   subdomain: legacy
   category: legacy
@@ -12751,11 +14071,24 @@ skills:
   - implement
   - verify
   - evidence
-  standard_ids: []
+  standard_ids: &id001 []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: *id001
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: feature-development
   name: axiom.legacy.feature-development
   title: feature-development
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -12783,6 +14116,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: git
   name: axiom.legacy.git
   title: git
@@ -12820,6 +14166,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: hardware-architecture
   name: axiom.legacy.hardware-architecture
   title: hardware-architecture
@@ -12852,10 +14211,23 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: hardware-bringup
   name: axiom.legacy.hardware-bringup
   title: hardware-bringup
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -12888,6 +14260,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: implementation
   name: axiom.legacy.implementation
   title: implementation
@@ -12919,10 +14304,23 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: integration-test
   name: axiom.legacy.integration-test
   title: integration-test
-  version: 1.2.0
+  version: 1.3.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -12955,7 +14353,20 @@ skills:
   - implement
   - verify
   - evidence
-  standard_ids: []
+  standard_ids: &id002 []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: *id002
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: legacy-recovery
   name: axiom.legacy.legacy-recovery
   title: legacy-recovery
@@ -12987,6 +14398,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: mcu
   name: axiom.legacy.mcu
   title: mcu
@@ -13007,6 +14431,9 @@ skills:
   related_skills:
   - axiom-embedded-firmware-bringup
   - axiom-peripheral-timers
+  - axiom-framework-micropython
+  - axiom-framework-pico-sdk
+  - axiom-framework-stm32cube
   path: skills/mcu
   enabled: true
   sub_skills:
@@ -13022,6 +14449,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: mpsoc
   name: axiom.legacy.mpsoc
   title: mpsoc
@@ -13056,6 +14496,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: mpu
   name: axiom.legacy.mpu
   title: mpu
@@ -13073,7 +14526,8 @@ skills:
   outputs:
   - report
   dependencies: []
-  related_skills: []
+  related_skills:
+  - axiom-framework-micropython
   path: skills/mpu
   enabled: true
   activity: implementation
@@ -13087,6 +14541,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: performance
   name: axiom.legacy.performance
   title: performance
@@ -13124,10 +14591,23 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: project-audit
   name: axiom.legacy.project-audit
   title: project-audit
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -13155,6 +14635,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: release
   name: axiom.legacy.release
   title: release
@@ -13190,6 +14683,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: requirements
   name: axiom.legacy.requirements
   title: requirements
@@ -13224,6 +14730,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: requirements-traceability
   name: axiom.legacy.requirements-traceability
   title: requirements-traceability
@@ -13258,6 +14777,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: robot-bringup
   name: axiom.legacy.robot-bringup
   title: robot-bringup
@@ -13289,6 +14821,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: robotics
   name: axiom.legacy.robotics
   title: robotics
@@ -13323,6 +14868,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: ros1
   name: axiom.legacy.ros1
   title: ros1
@@ -13354,10 +14912,23 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: rtos
   name: axiom.legacy.rtos
   title: rtos
-  version: 1.2.0
+  version: 1.3.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -13388,6 +14959,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: rust-embedded
   name: axiom.legacy.rust-embedded
   title: rust-embedded
@@ -13419,6 +15003,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: safety
   name: axiom.legacy.safety
   title: safety
@@ -13455,10 +15052,23 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: security
   name: axiom.legacy.security
   title: security
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -13490,6 +15100,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: simulation
   name: axiom.legacy.simulation
   title: simulation
@@ -13525,6 +15148,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: soc
   name: axiom.legacy.soc
   title: soc
@@ -13559,10 +15195,23 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: software-architecture
   name: axiom.legacy.software-architecture
   title: software-architecture
-  version: 1.2.0
+  version: 1.3.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -13593,6 +15242,19 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: static-analysis
   name: axiom.legacy.static-analysis
   title: static-analysis
@@ -13627,10 +15289,23 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: system-test
   name: axiom.legacy.system-test
   title: system-test
-  version: 1.2.0
+  version: 1.3.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -13660,11 +15335,24 @@ skills:
   - implement
   - verify
   - evidence
-  standard_ids: []
+  standard_ids: &id003 []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: *id003
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: test-automation
   name: axiom.legacy.test-automation
   title: test-automation
-  version: 1.2.0
+  version: 1.3.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -13697,7 +15385,20 @@ skills:
   - implement
   - verify
   - evidence
-  standard_ids: []
+  standard_ids: &id004 []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: *id004
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: traceability
   name: axiom.legacy.traceability
   title: traceability
@@ -13732,10 +15433,23 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: unit-test
   name: axiom.legacy.unit-test
   title: unit-test
-  version: 1.2.0
+  version: 1.3.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -13768,11 +15482,24 @@ skills:
   - implement
   - verify
   - evidence
-  standard_ids: []
+  standard_ids: &id005 []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: *id005
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true
 - id: validation
   name: axiom.legacy.validation
   title: validation
-  version: 1.2.0
+  version: 1.2.1
   domain: all
   subdomain: legacy
   category: legacy
@@ -13804,3 +15531,16 @@ skills:
   - verify
   - evidence
   standard_ids: []
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards: []
+  artifact_types:
+  - report
+  - manifest
+  mcp_tools: []
+  risk_level: medium
+  review_required: true

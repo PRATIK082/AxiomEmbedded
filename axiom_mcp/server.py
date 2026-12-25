@@ -347,6 +347,34 @@ def tool_test(args: dict) -> dict:
     from packages.toolchain import run_tests
     return run_tests(args.get("framework", "pytest"), args.get("source", "."))
 
+def tool_coverage(args: dict) -> dict:
+    from packages.toolchain import run_coverage
+    return run_coverage(args.get("tool", "gcovr"), args.get("source", "."),
+                        threshold=args.get("threshold"))
+
+def tool_static(args: dict) -> dict:
+    from packages.toolchain import run_static
+    return run_static(args.get("tool", "cppcheck"), args.get("source", "."))
+
+def tool_serial(args: dict) -> dict:
+    from packages.toolchain import capture_serial
+    if args.get("dry_run", False):
+        return {"status": "dry-run", "port": args["port"],
+                "baud": int(args.get("baud", 115200)),
+                "duration": int(args.get("duration", 5)),
+                "output": args.get("output")}
+    return capture_serial(args["port"], int(args.get("baud", 115200)),
+                          int(args.get("duration", 5)), args.get("output"))
+
+def tool_flash(args: dict) -> dict:
+    from packages.toolchain import flash
+    return flash(args.get("tool", "openocd"), args["firmware"],
+                 dry_run=bool(args.get("dry_run", False)),
+                 port=args.get("port"), baud=args.get("baud"),
+                 address=args.get("address"), target_cfg=args.get("target_cfg"),
+                 interface_cfg=args.get("interface_cfg"),
+                 chip=args.get("chip"), remote=args.get("remote"))
+
 
 TOOLS: dict[str, dict] = {
     "version": {
@@ -410,14 +438,69 @@ TOOLS: dict[str, dict] = {
         "handler": tool_build,
     },
     "test": {
-        "description": "Invoke a test runner (pytest/ceedling) and report results (mirrors `axiom test`).",
+        "description": "Invoke a test runner (pytest/ceedling/robot/renode-test) and report results (mirrors `axiom test`).",
         "inputSchema": _schema(
             {
-                "framework": _opt_str_prop("Test framework: pytest|ceedling|unity (default pytest)."),
+                "framework": _opt_str_prop("Test framework: pytest|ceedling|unity|robot|renode-test (default pytest)."),
                 "source": _opt_str_prop("Source directory (default .)."),
             }
         ),
         "handler": tool_test,
+    },
+    "coverage": {
+        "description": "Run coverage (gcovr) and report the measured percentage against an optional threshold (mirrors `axiom coverage`).",
+        "inputSchema": _schema(
+            {
+                "tool": _opt_str_prop("Coverage tool: gcovr (default gcovr)."),
+                "source": _opt_str_prop("Source directory (default .)."),
+                "threshold": {"type": ["number", "null"], "description": "Fail below this line-coverage percentage."},
+            }
+        ),
+        "handler": tool_coverage,
+    },
+    "static": {
+        "description": "Run static analysis (cppcheck/clang-tidy) and report findings (mirrors `axiom static`).",
+        "inputSchema": _schema(
+            {
+                "tool": _opt_str_prop("Static analyzer: cppcheck|clang-tidy (default cppcheck)."),
+                "source": _opt_str_prop("Source directory (default .)."),
+            }
+        ),
+        "handler": tool_static,
+    },
+    "serial": {
+        "description": "Capture serial/UART output for a duration (mirrors `axiom serial`; needs a real device, use dry_run=true to preview).",
+        "inputSchema": _schema(
+            {
+                "port": _str_prop("Serial port (e.g. COM3 or /dev/ttyUSB0)."),
+                "baud": {"type": "integer", "description": "Baud rate (default 115200)."},
+                "duration": {"type": "integer", "description": "Capture seconds (default 5)."},
+                "output": _opt_str_prop("Optional file to write the captured text."),
+                "dry_run": {"type": "boolean", "description": "Preview without opening the port."},
+            },
+            required=["port"],
+        ),
+        "handler": tool_serial,
+    },
+    "flash": {
+        "description": "Flash or deploy firmware through a probe (mirrors `axiom flash`; approval-gated, use dry_run=true to preview the argv).",
+        "inputSchema": _schema(
+            {
+                "tool": _opt_str_prop(
+                    "Strategy: openocd (default), picotool-uf2, mpremote, esptool, dfu, stm32cube-programmer."),
+                "firmware": _str_prop("Firmware file to flash or deploy."),
+                "dry_run": {"type": "boolean", "description": "Preview without touching hardware."},
+                "port": _opt_str_prop("Serial/probe port (mpremote, esptool, stm32cube-programmer)."),
+                "baud": {"type": ["integer", "null"], "description": "Baud rate for esptool (default 460800)."},
+                "address": _opt_str_prop("Flash offset/address (esptool, dfu, stm32cube-programmer)."),
+                "target_cfg": _opt_str_prop("OpenOCD target config (default target/stm32f4x.cfg)."),
+                "interface_cfg": _opt_str_prop("OpenOCD interface config (default interface/stlink.cfg)."),
+                "chip": _opt_str_prop("esptool chip family (default auto)."),
+                "remote": _opt_str_prop("Remote path for mpremote file copy."),
+            },
+            required=["firmware"],
+        ),
+        "handler": tool_flash,
     },
     "profile_validate": {
         "description": "Validate a profile YAML has required keys (mirrors `axiom profile validate <path>`).",

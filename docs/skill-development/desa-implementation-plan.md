@@ -10,7 +10,7 @@ repository review.
 
 ### Skill count correction
 
-- Actual skill count: 259 (197 `axiom-*` + 62 legacy).
+- Actual skill count: 277 (215 `axiom-*` + 62 legacy).
 - Corrected stale references in:
   - `README.md` (was "35 new + 58 existing")
   - `docs/SKILL_FRAMEWORK.md` (was 88)
@@ -18,9 +18,9 @@ repository review.
 
 ### Deliverables completed
 
-- `taxonomies/activities.yaml` — 30 engineering activities across 12 families
-- `taxonomies/skill-types.yaml` — 7 capability kinds
-- `taxonomies/relationship-semantics.yaml` — 16 relationship types with semantics
+- `registries/taxonomies/activities.yaml` — 30 engineering activities across 12 families
+- `registries/taxonomies/skill-types.yaml` — 7 capability kinds
+- `registries/taxonomies/relationship-semantics.yaml` — 16 relationship types with semantics
 - `schemas/skill.schema.json` — expanded with DESA facets
 - `standards/registry.yaml` — 24 standards with lifecycle state
 - `domains/{automotive,aerospace,industrial,robotics}/domain-profile.yaml` — domain profiles
@@ -32,16 +32,16 @@ repository review.
 ## Phase 1 — Taxonomy (In Progress)
 
 ### Domains
-16 domains defined in `taxonomies/domains.yaml` (existing).
+16 domains defined in `registries/taxonomies/domains.yaml` (existing).
 
 ### Activities
-30 activities defined in `taxonomies/activities.yaml` across 12 families.
+30 activities defined in `registries/taxonomies/activities.yaml` across 12 families.
 
 ### Capability kinds
-7 kinds defined in `taxonomies/skill-types.yaml`.
+7 kinds defined in `registries/taxonomies/skill-types.yaml`.
 
 ### Relationship semantics
-16 relationship types defined in `taxonomies/relationship-semantics.yaml`.
+16 relationship types defined in `registries/taxonomies/relationship-semantics.yaml`.
 
 ## Phase 2 — Metadata and validation (In Progress)
 
@@ -127,11 +127,11 @@ per `workflows/embedded-skills-deep-update.yaml` v2 and `review-gates.md` G5.
 ## Phase 7 — Expansion (Planned)
 
 - [ ] Add medical, rail, space, defense, energy, IoT, consumer, semiconductor, marine, telecom domains
-- [ ] Audit and improve existing 259 skills in place
+- [ ] Audit and improve existing 277 skills in place
 
 ## Known limitations
 
-- Existing 259 skills have not been reclassified yet; their `axiom.subdomain` is mostly "legacy".
+- Existing 277 skills have not been reclassified yet; their `axiom.subdomain` is mostly "legacy".
 - Domain skill-family-maps list mostly "planned" skills.
 - Standards registry is new; existing `standards/` YAML files still use minimal metadata.
 - Group matcher supports `activity` (+`capability_kind`, `primary_domain`, `risk_class`); `axiom engage --activity` filters via the DESA activity map with an explicit warning envelope for unknown activities.

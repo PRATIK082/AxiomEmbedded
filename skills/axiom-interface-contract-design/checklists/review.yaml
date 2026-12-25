@@ -1,12 +1,18 @@
 gates:
   - id: boundary
-    text: Boundary, direction, version baseline recorded
+    text: Boundary, direction, version baseline and review depth recorded
   - id: inventory
     text: Every element enumerated; doc/code mismatches listed
   - id: completeness
-    text: Type, range, unit, default, error behavior on all elements
+    text: Type, range, unit, default, error behavior and failure semantics on all elements
+  - id: ownership
+    text: One named owner per element on both sides
   - id: compatibility
     text: Producer/consumer mismatches triaged, zero silent
+  - id: evaluation
+    text: Mechanism options rated on the five axes when a choice existed
+  - id: gate
+    text: Proceed/Revise/Reject stated with named blockers
   - id: traceability
     text: Requirement-element-test rows complete for safety elements
   - id: review

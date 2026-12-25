@@ -2,7 +2,7 @@
 from __future__ import annotations
 import pathlib, yaml
 
-ROOT = pathlib.Path(r"E:\My_Project\My_Github\AxiomEmbedded")
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 cat = yaml.safe_load((ROOT / "skills" / "catalog.yaml").read_text(encoding="utf-8"))
 entries = []
 for e in cat["skills"]:

@@ -47,12 +47,12 @@
     },
     "activity": {
       "type": "string",
-      "description": "Engineering activity from taxonomies/activities.yaml."
+      "description": "Engineering activity from registries/taxonomies/activities.yaml."
     },
     "capability_kind": {
       "type": "string",
       "enum": ["base", "domain-specific", "standard-overlay", "reviewer", "validator", "platform", "language"],
-      "description": "Skill type from taxonomies/skill-types.yaml."
+      "description": "Skill type from registries/taxonomies/skill-types.yaml."
     },
     "lifecycle_phases": {
       "type": "array",

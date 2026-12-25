@@ -6,7 +6,7 @@ description: >
   communication loss), supports degraded mode and watchdogs, and provides
   fault-injection testing and evidence. Use when sensor diagnostics tasks arise
   in generic-embedded projects.
-version: 1.2.0
+version: 1.2.1
 author: PRATIK PATIL
 license: Apache-2.0
 domains: [generic-embedded, iot, industrial, automotive, robotics]
@@ -103,6 +103,14 @@ is original AxiomEmbedded content.
 - Degraded mode must be safe and documented.
 - Fault injection must be repeatable and evidenced.
 - Never claim safety compliance from diagnostics alone.
+- A single sample never trips a persistent fault; use persistence counts and
+  hysteresis, and record the threshold.
+- A watchdog that is fed by an activity that can continue while the data path
+  is dead proves nothing; feed it only from proven progress.
+- Detection latency is a requirement, not an observation; measure it.
+- Distinguish transient, persistent and latent faults in the report.
+- A stuck sensor that keeps reporting a valid-looking value is the hard case;
+  cross-check rate of change or a second source.
 
 ## Workflow
 Follow Execution Workflow; record per-step evidence in the run manifest.
@@ -129,11 +137,88 @@ Follow Execution Workflow; record per-step evidence in the run manifest.
 - No degraded mode -> unsafe shutdown.
 - Unrepeatable injection -> unverified diagnostics.
 - Alert fatigue -> ignored faults.
+- Watchdog fed from an idle or timer ISR -> a blocked application task is
+  masked; feed from the progress that actually matters.
+- Stuck sensor reports a plausible constant -> out-of-range checks never fire;
+  add rate-of-change or redundancy.
+- Detection rule copied from another sensor with a different noise floor ->
+  false trips or no trips; derive thresholds from measured data.
+- Degraded mode designed but never exercised -> it fails on the first real
+  fault; test the transition and recovery.
+- Fault logged without severity or timestamp -> the report cannot be acted on.
 
 ## Guardrails
 - No secrets in files; no unsafe shell; no unvalidated paths; no network calls.
 - Never claim certification or compliance from heuristic checks.
 - Do not silently alter user code outside the declared change scope.
+
+## Copyright-safe standards references
+
+No normative text from any standard is reproduced here. Only rule identifiers,
+clause numbers, applicability metadata, and project-authored interpretations
+are stored; verification is against the cited edition.
+
+### Rule ID -> clause map
+
+| Rule ID | Standard / clause | Impact tier |
+|---|---|---|
+| safety-fault-detection | Fault detection / diagnostics | MEDIUM |
+| iec-62443-secure-deployment | IEC 62443-4-2 | LOW |
+
+## Impact tiers
+
+| Impact tier | Meaning | Typical handling |
+|---|---|---|
+| CRITICAL | Safety/security-critical; release blocker; core/evidence zone | Human approval required; no autonomous AI action |
+| HIGH | Major correctness or compliance impact | Reviewed change; evidence required |
+| MEDIUM | Moderate impact | Standard review |
+| LOW | Minor or advisory | Batched review acceptable |
+
+### Rule impact assignments
+
+| Rule ID | Impact tier |
+|---|---|
+| safety-fault-detection | MEDIUM |
+| iec-62443-secure-deployment | LOW |
+
+## Deviation management
+
+Any deviation from a rule or standard in this skill must be recorded as a
+first-class artifact (not a code comment) with all of the following:
+
+- Rule ID
+- Reason
+- File / location
+- Approver
+- Date
+
+Deviations against CRITICAL rules require a safety/security lead approval and
+an impact assessment. Store deviation records under the project evidence or
+change-control location and link them in the traceability matrix.
+
+## Builder + reviewer pairing
+
+This skill produces reviewable artifacts. Its outputs must be
+independently checked by a human reviewer or the domain review skill
+before acceptance; solo use requires an explicit waiver recorded in
+the deviation log.
+
+## Three-zone autonomy
+
+Autonomy is zoned by risk; the V&V boundary is the automation boundary.
+
+- Core / evidence zone (AI no access, human accountable): certified or
+  qualified artifacts, evidence records, safety/security-critical code, and
+  release baselines. AI must not read or write here without an explicit
+  human-approved change request.
+- Gray zone (AI assistant + HITL): AI plans and drafts; a human decides and
+  approves each step. Architecture, requirements, tests with safety impact,
+  and verification-affecting configuration live here.
+- Non-critical zone (AI unrestricted): documentation, examples, scaffolding,
+  low-risk refactors, and tooling glue.
+
+This skill's outputs are treated as gray-zone by default; AI may draft but
+a human approves. AI must never act autonomously in the core/evidence zone.
 
 ## References
 - Authoritative standard identifiers listed in catalog; landing URLs only, no
@@ -176,3 +261,77 @@ Follow Execution Workflow; record per-step evidence in the run manifest.
 - Degraded mode verification.
 - Timing of detection vs requirement.
 - Review of diagnostic coverage.
+
+## 7. Fault Taxonomy
+
+| Fault | Detection idea | Typical latency target | Usual response |
+|---|---|---|---|
+| Stuck-at | constant value over N samples, unchanged despite stimulus | seconds | degrade, flag |
+| Out-of-range | below physical minimum or above maximum | one sample | clamp, flag |
+| Saturation | pinned at ADC or register limit | one sample | flag, reject calibration |
+| Timeout / no data | no new sample within period + margin | one period | retry, then degrade |
+| CRC / checksum | bus or frame check fails | one transaction | retry, then degrade |
+| Communication loss | repeated NACK, bus error, device absent | bounded retries | degrade, reset bus |
+| Implausible rate | change faster than physics allows | few samples | flag, hold last |
+| Cross-channel mismatch | redundant sensors disagree | few samples | vote, degrade |
+| Stale timestamp | timestamp not advancing | one period | treat as no data |
+| Sequence gap | missing sequence numbers | one period | count loss, flag |
+
+Severity is assigned per fault and per application, not copied from the table.
+
+## 8. Detection Design
+
+- Thresholds come from measured noise and physics, not from round numbers.
+- Persistence: a fault becomes active after M of N samples; a transient is
+  counted but not raised at full severity.
+- Hysteresis on recovery: a fault clears after K consecutive good samples.
+- State the detection latency for each rule and compare it with the requirement.
+- A detection rule that can never fire (dead code) is a finding.
+
+## 9. Per-Sensor Watchdog
+
+- Timeout = expected period + margin, with the margin justified.
+- Soft expiry: retry or reinitialize, bounded.
+- Hard expiry: raise the fault and enter degraded mode.
+- Kick only from valid sample completion, not from an unrelated timer.
+- Record the timeout, the kick source and the recovery path.
+
+## 10. Degraded Mode State Machine
+
+States (adapt names to the product): normal -> suspect -> degraded -> safe.
+- Transition criteria are explicit for each edge.
+- Recovery is explicit: what condition returns to normal and how it is
+  verified.
+- The output in each state is defined (hold last valid, redundant source,
+  reduced function, safe shutdown).
+- The state is visible in diagnostics and in the health report.
+- Every transition is tested by injection, not only designed.
+
+## 11. Fault Injection
+
+- One fault per test, repeatable with a scripted mock bus or a hardware
+  switch.
+- For each fault verify: detection (did it fire), classification (correct
+  type), latency (within target), degraded mode (correct state) and recovery
+  (returns when the fault clears).
+- Keep the injection script and its output as evidence.
+- Include the hard case: a sensor that answers but returns plausible wrong
+  data.
+
+## 12. Reporting
+
+- Every fault record has: timestamp, sensor ID, fault code, severity, state,
+  and a rate limit.
+- Repeated faults are aggregated, not flooded; keep the first and the count.
+- Map to the product's diagnostic trouble codes or telemetry schema when one
+  exists.
+- Health summary: per sensor, current state plus counters of faults by type.
+
+## 13. Diagnostics Evidence Vocabulary
+
+- declared: thresholds from datasheet or requirements.
+- measured: noise floor, detection latency, injection results.
+- derived: thresholds computed from measured noise with the formula shown.
+- assumed: a threshold without measurement.
+- unknown: a fault with no test.
+Coverage is reported as faults defined / faults injected / faults verified.

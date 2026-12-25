@@ -122,6 +122,21 @@
       "description": "Industrial automation and control systems security"
     },
     {
+      "id": "modbus",
+      "family": "industrial",
+      "description": "Modbus application protocol (serial line and TCP/IP) reference"
+    },
+    {
+      "id": "iso-iec-23894",
+      "family": "industrial",
+      "description": "Artificial intelligence risk-management guidance"
+    },
+    {
+      "id": "eu-2023-1230",
+      "family": "industrial",
+      "description": "EU Machinery Regulation (EU) 2023/1230 reference"
+    },
+    {
       "id": "cwe",
       "family": "security",
       "description": "Common Weakness Enumeration"

@@ -12,7 +12,7 @@ graft workflows
 graft domains
 graft platforms
 graft configs
-graft clients
+graft integrations/clients
 graft docs
 
 global-exclude *.pyc __pycache__ *.pyo

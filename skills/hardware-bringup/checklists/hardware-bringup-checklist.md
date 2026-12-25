@@ -7,6 +7,13 @@
 - [ ] Section `4. Rules` addressed with project evidence
 - [ ] Section `5. Release gates (blocking)` addressed with project evidence
 - [ ] Section `6. Verification of this skill (Phase 4 gate)` addressed with project evidence
+- [ ] Section `7. Exact-board resolution and identity contract` addressed with project evidence
+- [ ] Section `8. Datasheet facts` addressed with project evidence
+- [ ] Section `9. Pin ownership and current budgets` addressed with project evidence
+- [ ] Section `10. Design for test` addressed with project evidence
+- [ ] Section `11. Programming, serialization and jig records` addressed with project evidence
+- [ ] Section `12. Common failure modes` addressed with project evidence
+- [ ] Section `13. Evidence vocabulary` addressed with project evidence
 - [ ] Assumptions, evidence links, and open questions recorded
 - [ ] No normative text copied from standards; citations are number/edition/clause only
 - [ ] Traceability links to related artifacts recorded (or N/A with reason)

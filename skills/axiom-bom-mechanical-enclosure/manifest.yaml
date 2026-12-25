@@ -1,0 +1,37 @@
+id: axiom-bom-mechanical-enclosure
+version: 1.0.0
+contract_version: 1
+type: reusable-skill
+source_of_truth:
+  instructions: SKILL.md
+  contract: manifest.yaml
+facets:
+  domains:
+  - generic-embedded
+  platforms:
+  - mcu
+  - mpu
+standards: []
+axiom:
+  dotted_name: axiom.generic-embedded.bom.mechanical.enclosure
+  domain: generic-embedded
+  maturity: experimental
+  related_skills:
+  - axiom-board-profiles-pin-planning
+  - axiom-power-budget-rail-design
+  - axiom-hw-interface-control
+  - axiom-hardware-aware-checks
+  lifecycle:
+  - plan
+  - design
+  - implement
+  - verify
+  standards: []
+  artifact_types:
+  - bill of materials
+  - mechanical envelope
+  - parametric enclosure model
+  - fit-test evidence
+  risk_level: medium
+  review_required: true
+  safety_critical: false

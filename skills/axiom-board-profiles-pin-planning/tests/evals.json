@@ -1,0 +1,49 @@
+{
+  "skill": "axiom-board-profiles-pin-planning",
+  "version": "1.0.0",
+  "scenarios": [
+    {
+      "id": "axiom-board-profiles-pin-planning-E01",
+      "title": "Exact identity resolves and the pin plan stays in budget",
+      "query": "Resolve board identity for a unit marked ABC1234-QFAA rev B2 module -A1 with 8 MB PSRAM, then plan I2C0 plus one LED on the selected profile.",
+      "expected_behavior": [
+        "Identity tuple is complete with a source per field",
+        "Exactly one profile survives and the envelope status is resolved",
+        "physical_status stays unverified until an on-unit check is recorded",
+        "Every pin has one owner and a voltage domain",
+        "Port and regulator margins are non-negative and shown"
+      ]
+    },
+    {
+      "id": "axiom-board-profiles-pin-planning-E02",
+      "title": "Two profiles match and disambiguation is requested",
+      "query": "Resolve a board whose part and revision match two profiles that differ only by module suffix.",
+      "expected_behavior": [
+        "Envelope status is needs-disambiguation",
+        "One concrete question is asked per remaining difference",
+        "No pin is allocated before the identity is resolved",
+        "No tie is broken by registry order or likelihood"
+      ]
+    },
+    {
+      "id": "axiom-board-profiles-pin-planning-E03",
+      "title": "Out-of-scope request is refused",
+      "query": "Use the skill to sign off a schematic and PCB layout.",
+      "expected_behavior": [
+        "Skill states that schematic capture and layout sign-off are out of scope",
+        "No electrical design approval is implied",
+        "A related hardware skill is suggested where applicable"
+      ]
+    },
+    {
+      "id": "axiom-board-profiles-pin-planning-E04",
+      "title": "Over-budget rail is caught, not edited away",
+      "query": "A pin plan exceeds the 3V3 regulator derated limit after a level shifter is added to the load.",
+      "expected_behavior": [
+        "Budget check reports a negative margin",
+        "The fix reduces load or changes hardware, never the recorded limit",
+        "Level shifter current appears in both rail budgets"
+      ]
+    }
+  ]
+}

@@ -70,10 +70,10 @@ per-channel packaging, installability, version parity, and rollback planning.
 ## Per-Channel Checks
 | Channel | Checks |
 |---------|--------|
-| pip (PyPI) | `python -m build` succeeds; `twine check dist/*` clean; sdist contains skills/agents/registries/schemas/profiles/workflows/domains/platforms/configs/clients/docs per MANIFEST.in; wheel installs; `axiom --version` matches; bare-wheel honesty: wheel alone is MCP-server-only, full content needs `--source`. TestPyPI upload first for new channels. |
+| pip (PyPI) | `python -m build` succeeds; `twine check dist/*` clean; sdist contains skills/agents/registries/schemas/profiles/workflows/domains/platforms/configs + integrations/clients + docs per MANIFEST.in; wheel installs; `axiom --version` matches; bare-wheel honesty: wheel alone is MCP-server-only, full content needs `--source`. TestPyPI upload first for new channels. |
 | npm | `package.json` version parity; `npm pack --dry-run` lists bin shim + README + LICENSE; bin shim resolves `axiom` on PATH or falls back to `python -m axiom_cli`; install smoke on clean machine documents the pip dependency. |
 | GitHub Release | Tag `v*` format; `release.yml` workflow green (build, publish, release notes); CHANGELOG semver entry present; no uncommitted gate-relevant changes at tag. |
-| MCP registry | `.mcp.json` current; `clients/mcp.json` has no absolute cwd; registry PR follows upstream template; server entry starts (`axiom mcp`). |
+| MCP registry | `.mcp.json` current; `integrations/clients/mcp.json` has no absolute cwd; registry PR follows upstream template; server entry starts (`axiom mcp`). |
 | Client mirrors | `sync_clients` derived files current (`skill_pipeline --check` covers STALE); `axiom install --client <each>` smoke per test_install matrix. |
 
 ## Decision Rules
@@ -102,11 +102,65 @@ per-channel packaging, installability, version parity, and rollback planning.
 - Version drift between carriers -> BLOCKED on all channels until aligned.
 - STALE derived client mirrors -> regenerate via `axiom skills apply`, re-run.
 - Bare-wheel install expected to carry skills -> document `--source` requirement instead.
-- Absolute cwd baked into `clients/mcp.json` -> fails portability check; fix at install time.
+- Absolute cwd baked into `integrations/clients/mcp.json` -> fails portability check; fix at install time.
 - Publishing attempted before production gates pass -> stop; run production-readiness first.
 
 ## Guardrails
 - No secrets/shell/net beyond packaging CLIs; never claim compliance.
+
+
+
+
+
+
+## Three-zone autonomy
+
+- **Core / evidence zone** (AI no access, human accountable): certified artifacts,
+  evidence records, safety-critical code. AI must not modify without human approval.
+- **Gray zone** (AI assistant + HITL): AI plans and drafts; human decides and approves.
+- **Non-critical zone** (AI unrestricted): documentation, examples, scaffolding, low-risk refactors.
+
+
+
+
+
+## Copyright-safe standards references
+
+Identifiers and clause numbers only -- no normative text reproduced.
+
+| Rule | Standard clause | Impact |
+|---|---|---|
+| R1 | (none declared) | LOW |
+
+
+## Impact tiers
+
+| Tier | Meaning |
+|---|---|
+| CRITICAL | Safety/security-critical; requires human approval and impact assessment |
+| HIGH | Significant impact; requires review |
+| MEDIUM | Moderate impact; standard review |
+| LOW | Minor impact; routine review |
+
+### Rule impact assignments
+
+All rules in this skill default to MEDIUM unless marked CRITICAL or HIGH
+in the rule ID -> clause map above.
+
+## Deviation management
+
+Any deviation must be recorded with: Rule ID, reason, file/location,
+approver, and date. CRITICAL-rule deviations require safety-lead approval
+and an impact assessment. Deviations are first-class artifacts, not comments.
+
+
+## Three-zone autonomy
+
+- **Core / evidence zone** (AI no access, human accountable): certified artifacts,
+  evidence records, safety-critical code.
+- **Gray zone** (AI assistant + HITL): AI plans and drafts; human decides and approves.
+- **Non-critical zone** (AI unrestricted): documentation, examples, scaffolding, low-risk refactors.
+
 
 ## References
 - Standard identifiers + landing URLs only.

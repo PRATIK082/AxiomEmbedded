@@ -1,6 +1,6 @@
 # AxiomEmbedded Global Release Plan
 
-**Status:** Plan (user-handled deployment). **Branch:** `feat/skill-ecosystem-strengthening`. **Skills:** 259 (197 `axiom-*`). **License:** Apache-2.0.
+**Status:** Plan (user-handled deployment). **Branch:** `feat/skill-ecosystem-strengthening`. **Skills:** 277 (215 `axiom-*`). **License:** Apache-2.0.
 
 All content in this repository is original. No third-party skill text, code, or reference links are included. Release steps below are self-contained for this repository only.
 

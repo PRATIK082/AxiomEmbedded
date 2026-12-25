@@ -2,10 +2,21 @@
   "schema_version": "1.0",
   "rule_groups": [
     "baseline",
-    "safety",
-    "security",
     "c",
+    "c-safe",
     "cpp",
-    "testing"
+    "cpp-safe",
+    "embedded-baseline",
+    "framework-quality",
+    "hardware-mapping",
+    "profile-routing",
+    "safety",
+    "secure-development",
+    "security",
+    "skill-quality",
+    "skill-risk",
+    "skill-update-gates",
+    "testing",
+    "traceability-baseline"
   ]
 }
