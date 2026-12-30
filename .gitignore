@@ -26,4 +26,23 @@ docs/internal/
 docs/agent-steps/
 *.local.md
 .design/
+docs/analysis/
+_local_notes/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+credentials.json
+
+# OS junk, editor state and logs
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.log
 
