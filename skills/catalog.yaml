@@ -298,6 +298,7 @@ skills:
   dependencies: []
   related_skills:
   - axiom-vehicle-cybersecurity
+  - axiom-automotive-vehicle-security
   path: skills/automotive-cybersecurity
   enabled: true
   sub_skills:
@@ -1867,6 +1868,87 @@ skills:
   mcp_tools: []
   risk_level: medium
   review_required: true
+- id: axiom-automotive-vehicle-security
+  name: axiom.automotive.vehicle.security.assessment
+  title: Automotive and Vehicle Security Assessment
+  version: 1.2.0
+  domain: automotive
+  subdomain: cybersecurity
+  category: security
+  maturity: experimental
+  owner: axiom-embedded
+  tags:
+  - automotive
+  - cybersecurity
+  - vehicle-security
+  - can
+  - uds
+  - hsm
+  - secure-boot
+  inputs:
+  - authorized scope and rules of engagement
+  - vehicle and ECU inventory
+  - laboratory or bench access
+  - safety plan
+  - objective and constraints
+  outputs:
+  - assessment plan
+  - test matrix
+  - finding records
+  - security assessment report
+  - run manifest
+  dependencies: []
+  related_skills:
+  - automotive-cybersecurity
+  - axiom-vehicle-cybersecurity
+  - security
+  - axiom-diagnostics-uds
+  - axiom-can-network-design
+  - axiom-v2x-communication
+  - axiom-hardware-security
+  path: skills/axiom-automotive-vehicle-security
+  enabled: true
+  sub_skills: []
+  activity: cybersecurity
+  capability_kind: domain-specific
+  primary_domain: automotive
+  risk_class: high
+  lifecycle_phases:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standard_ids:
+  - iso-sae-21434
+  - unece-r155
+  - unece-r156
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards:
+  - ISO/SAE 21434
+  - UNECE R155
+  - UNECE R156
+  - ISO 14229-1
+  - ISO 11898
+  - ISO 15765-2
+  - ISO 15118
+  - ISO 14230
+  artifact_types:
+  - assessment plan
+  - test matrix
+  - finding record
+  - security assessment report
+  - detection rule
+  mcp_tools:
+  - run_skill
+  - validate_skill
+  risk_level: high
+  review_required: true
 - id: axiom-automotive-verification
   name: axiom-automotive-verification
   title: Automotive verification
@@ -2719,6 +2801,7 @@ skills:
   - automotive-networks
   - axiom-automotive-ethernet-someip
   - axiom-can-stack-integration
+  - axiom-automotive-vehicle-security
   path: skills/axiom-can-network-design
   enabled: true
   extends: automotive-networks
@@ -3991,6 +4074,7 @@ skills:
   related_skills:
   - automotive-diagnostics
   - axiom-diagnostics-doip
+  - axiom-automotive-vehicle-security
   path: skills/axiom-diagnostics-uds
   enabled: true
   extends: automotive-diagnostics
@@ -4610,6 +4694,7 @@ skills:
   related_skills:
   - axiom-validation-orchestrator
   - axiom-modbus-register-map-lifecycle
+  - axiom-hardware-security
   path: skills/axiom-firmware-lifecycle
   enabled: true
   lifecycle:
@@ -5438,6 +5523,89 @@ skills:
   - validation
   - release
   standard_ids: []
+- id: axiom-hardware-security
+  name: axiom.all.hardware.security.assessment
+  title: Hardware and Embedded Security Assessment
+  version: 1.2.0
+  domain: all
+  subdomain: cybersecurity
+  category: security
+  maturity: experimental
+  owner: axiom-embedded
+  tags:
+  - hardware-security
+  - embedded-security
+  - hsm
+  - secure-element
+  - firmware
+  - side-channel
+  - fault-injection
+  - rfid
+  inputs:
+  - authorized scope and rules of engagement
+  - device and firmware inventory
+  - laboratory or bench access
+  - safety plan
+  - rework authorization
+  - objective and constraints
+  outputs:
+  - assessment plan
+  - test matrix
+  - finding records
+  - HSM readiness review
+  - security assessment report
+  - run manifest
+  dependencies: []
+  related_skills:
+  - security
+  - fault-injection
+  - debugging
+  - hardware-bringup
+  - bootloader
+  - axiom-firmware-lifecycle
+  - axiom-automotive-vehicle-security
+  path: skills/axiom-hardware-security
+  enabled: true
+  sub_skills: []
+  activity: cybersecurity
+  capability_kind: domain-specific
+  primary_domain: all
+  risk_class: high
+  lifecycle_phases:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standard_ids:
+  - iso-sae-21434
+  - unece-r155
+  - iec-62443
+  lifecycle:
+  - discover
+  - plan
+  - implement
+  - verify
+  - evidence
+  standards:
+  - NIST SP 800-115
+  - NIST SP 800-193
+  - ISO/SAE 21434
+  - UNECE R155
+  - IEC 62443
+  - FIPS 140-3
+  - ISO 26262
+  artifact_types:
+  - assessment plan
+  - test matrix
+  - finding record
+  - security assessment report
+  - HSM readiness review
+  mcp_tools:
+  - run_skill
+  - validate_skill
+  risk_level: high
+  review_required: true
 - id: axiom-hazard-risk
   name: axiom.assurance.hazard_risk
   title: Hazard Analysis and Risk Assessment
@@ -12623,7 +12791,8 @@ skills:
   - run report
   - run manifest
   dependencies: []
-  related_skills: []
+  related_skills:
+  - axiom-automotive-vehicle-security
   path: skills/axiom-v2x-communication
   enabled: true
   lifecycle:
@@ -12813,6 +12982,7 @@ skills:
   related_skills:
   - automotive-cybersecurity
   - security
+  - axiom-automotive-vehicle-security
   path: skills/axiom-vehicle-cybersecurity
   enabled: true
   extends: automotive-cybersecurity
@@ -13361,6 +13531,7 @@ skills:
   related_skills:
   - axiom-embedded-firmware-bringup
   - axiom-storage-and-memory
+  - axiom-hardware-security
   path: skills/bootloader
   enabled: true
   sub_skills:
@@ -13689,6 +13860,7 @@ skills:
   related_skills:
   - axiom-trace-analysis
   - git
+  - axiom-hardware-security
   path: skills/debugging
   enabled: true
   sub_skills:
@@ -14059,6 +14231,7 @@ skills:
   dependencies: []
   related_skills:
   - axiom-sensor-diagnostics
+  - axiom-hardware-security
   path: skills/fault-injection
   enabled: true
   activity: validation
@@ -14245,6 +14418,7 @@ skills:
   - axiom-embedded-firmware-bringup
   - axiom-hardware-aware-checks
   - axiom-storage-and-memory
+  - axiom-hardware-security
   path: skills/hardware-bringup
   enabled: true
   sub_skills:
@@ -15085,6 +15259,8 @@ skills:
   related_skills:
   - axiom-threat-model
   - axiom-vehicle-cybersecurity
+  - axiom-automotive-vehicle-security
+  - axiom-hardware-security
   path: skills/security
   enabled: true
   sub_skills:

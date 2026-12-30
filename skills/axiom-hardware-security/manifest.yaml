@@ -1,0 +1,27 @@
+id: axiom-hardware-security
+version: 1.2.0
+contract_version: 1
+type: reusable-skill
+source_of_truth:
+  instructions: SKILL.md
+  contract: manifest.yaml
+facets:
+  domains:
+  - all
+  platforms:
+  - mcu
+  - mpu
+  - embedded-linux
+  - generic
+standards:
+- NIST SP 800-115
+- NIST SP 800-193
+- ISO/SAE 21434
+- UNECE R155
+- IEC 62443
+- FIPS 140-3
+- ISO 26262
+axiom:
+  dotted_name: axiom.all.hardware.security.assessment
+  maturity: experimental
+  category: security

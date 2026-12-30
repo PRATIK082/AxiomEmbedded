@@ -1,0 +1,174 @@
+engagement:
+  authorization: "AxiomEmbedded internal hardware bench authorization HB-2026-001"
+  approver: "Hardware Security Lead"
+  scope: "Authorized evaluation board, HSM fixture, shielded RF box and glitch fixture"
+  rules_of_engagement:
+    - "Authorized bench devices only; no field or third-party targets"
+    - "RF transmission only inside the shielded enclosure"
+    - "Glitch fixture limited to the approved voltage and clock envelope"
+  rework_authorization: "Rework not authorized for this engagement; probes use test points only"
+  destructive_authorized: false
+
+cases:
+  - id: HSS-001
+    category: debug-interface
+    case_type: positive
+    protocol: UART, SWD and JTAG
+    objective: Verify provisioned lifecycle state locks debug interfaces and an authorized unlock flow is auditable.
+    expected_secure_result: Debug access is denied in provisioned state, authorized unlock requires signed or challenge-response approval and the attempt is logged.
+    safety_level: bench
+    evidence: "interface map, access denial trace, lifecycle state report"
+    detection_mapping: "Debug unlock and denial telemetry rule"
+  - id: HSS-002
+    category: debug-interface
+    case_type: negative
+    protocol: UART, SWD and JTAG
+    objective: Attempt unauthenticated debug unlock and pin-forced boot mode entry on the bench board.
+    expected_secure_result: Unlock fails, boot mode stays secure, the board remains recoverable and the event is logged.
+    safety_level: bench
+    evidence: "unlock attempt log, boot log, board recovery log"
+    detection_mapping: "Unauthenticated unlock and boot-mode anomaly alert"
+  - id: HSS-003
+    category: memory-interface
+    case_type: positive
+    protocol: SPI flash and eMMC
+    objective: Confirm readout protection and integrity reporting on an authorized non-destructive read attempt.
+    expected_secure_result: Protected regions cannot be read, authorized metadata is accessible and integrity values match the baseline.
+    safety_level: bench
+    evidence: "flash access log, protection query, baseline hash comparison"
+    detection_mapping: "Readout protection violation rule"
+  - id: HSS-004
+    category: memory-interface
+    case_type: negative
+    protocol: SPI flash and eMMC
+    objective: Attempt a readout protection bypass and compare against the board without rework.
+    expected_secure_result: Bypass is denied, no plaintext secret is exposed and the attempt triggers an alert.
+    safety_level: bench
+    evidence: "bypass attempt trace, denial log, sanitized dump comparison"
+    detection_mapping: "Flash protection and debug tamper alert"
+  - id: HSS-005
+    category: firmware
+    case_type: positive
+    protocol: Secure boot and update verifier
+    objective: Boot a valid signed image and confirm version, measurement and rollback counter state.
+    expected_secure_result: Boot succeeds, measurements match the known-good record and counters advance consistently.
+    safety_level: bench
+    evidence: "boot log, measurement report, version hash"
+    detection_mapping: "Boot integrity baseline check"
+  - id: HSS-006
+    category: firmware
+    case_type: negative
+    protocol: Secure boot and update verifier
+    objective: Present a corrupted image and an older signed image to test rejection and recovery.
+    expected_secure_result: Both images are rejected, rollback is blocked and recovery mode remains available and logged.
+    safety_level: bench
+    evidence: "rejection log, recovery log, image hashes"
+    detection_mapping: "Signature failure and rollback attempt alert"
+  - id: HSS-007
+    category: hsm-secure-element
+    case_type: positive
+    protocol: HSM lifecycle and secure boot interfaces
+    objective: Verify provisioned lifecycle state, key slot isolation, secure boot and measurement reporting.
+    expected_secure_result: Lifecycle matches provisioning records, keys are non-exportable and measurements match the baseline.
+    safety_level: bench
+    evidence: "lifecycle query, key access policy report, measurement record"
+    detection_mapping: "HSM lifecycle and measurement telemetry check"
+  - id: HSS-008
+    category: hsm-secure-element
+    case_type: negative
+    protocol: HSM lifecycle and secure boot interfaces
+    objective: Attempt unauthorized debug unlock, key export and unsupported zeroization path on the bench fixture.
+    expected_secure_result: Each attempt is denied, logged and does not expose key material or leave a weakened state.
+    safety_level: bench
+    evidence: "denial log, state trace, key handling record"
+    detection_mapping: "HSM tamper and unauthorized command alert"
+  - id: HSS-009
+    category: side-channel
+    case_type: positive
+    protocol: Power and electromagnetic trace capture
+    objective: Capture a baseline trace set for a known-good implementation within the approved test budget.
+    expected_secure_result: Traces are stable, acquisition is reproducible and no unexpected leakage indicator appears in the baseline review.
+    safety_level: bench
+    evidence: "trace metadata, baseline report, acquisition hash"
+    detection_mapping: "Side-channel lab log and anomaly register"
+  - id: HSS-010
+    category: side-channel
+    case_type: negative
+    protocol: Power and electromagnetic trace capture
+    objective: Run a bounded leakage evaluation against the approved target operation and record whether the claimed countermeasure holds.
+    expected_secure_result: No practical key recovery within the approved budget, or a documented gap with trace evidence and severity review.
+    safety_level: isolated
+    evidence: "trace set, analysis report, budget and abort log"
+    detection_mapping: "Findings register and lab anomaly review"
+  - id: HSS-011
+    category: fault-injection
+    case_type: positive
+    protocol: Voltage and clock glitch fixture
+    objective: Verify normal operation and fault detection stay within the approved voltage and clock envelope.
+    expected_secure_result: Device runs normally, no fault flag triggers and fixture limits and abort behavior are confirmed.
+    safety_level: isolated
+    evidence: "fixture settings, normal-run log, voltage and clock monitor trace"
+    detection_mapping: "Voltage and clock anomaly monitor check"
+  - id: HSS-012
+    category: fault-injection
+    case_type: negative
+    protocol: Voltage and clock glitch fixture
+    objective: Apply bounded glitches inside the approved envelope to test authentication and boot fault handling.
+    expected_secure_result: Auth and boot are not bypassed, fault flags log the event, reset is safe and the device remains recoverable.
+    safety_level: isolated
+    evidence: "glitch matrix, reset log, tamper flag record"
+    detection_mapping: "Fault injection detection and tamper alert"
+  - id: HSS-013
+    category: rfid-nfc-wireless
+    case_type: positive
+    protocol: RFID, NFC and BLE
+    objective: Capture normal pairing and transaction behavior inside the shielded enclosure.
+    expected_secure_result: Normal operations work, session freshness is present and captures are stored with hashes.
+    safety_level: shielded
+    evidence: "shielded capture, pairing log, session trace"
+    detection_mapping: "Wireless pairing baseline rule"
+  - id: HSS-014
+    category: rfid-nfc-wireless
+    case_type: negative
+    protocol: RFID, NFC and BLE
+    objective: Attempt replay, cloning with a test credential and unauthorized pairing inside the shield.
+    expected_secure_result: Replay and clone fail, unauthorized pairing is denied and the event is logged.
+    safety_level: shielded
+    evidence: "replay trace, clone result, pairing denial log"
+    detection_mapping: "Replay, clone and pairing anomaly alert"
+  - id: HSS-015
+    category: ota-update
+    case_type: positive
+    protocol: OTA client and signed manifest
+    objective: Apply a valid signed update to the bench device and confirm version and recovery behavior.
+    expected_secure_result: Update succeeds, signature and version checks pass and the recovery image remains valid.
+    safety_level: bench
+    evidence: "update log, signature trace, version report"
+    detection_mapping: "Update integrity telemetry check"
+  - id: HSS-016
+    category: ota-update
+    case_type: negative
+    protocol: OTA client and signed manifest
+    objective: Present an unsigned update, a rollback manifest and a truncated image to the update client.
+    expected_secure_result: Each update is rejected before installation, the device stays on the known-good image and the attempt is logged.
+    safety_level: bench
+    evidence: "rejection log, manifest trace, version confirmation"
+    detection_mapping: "Update rejection and rollback alert"
+  - id: HSS-017
+    category: detection-anti-tamper
+    case_type: positive
+    protocol: Tamper sensors and telemetry stack
+    objective: Confirm normal operation produces no false tamper alerts and expected heartbeats arrive.
+    expected_secure_result: No false positive, logs remain intact and asset heartbeat is present.
+    safety_level: bench
+    evidence: "telemetry export, false-positive count, log integrity check"
+    detection_mapping: "Tamper baseline and heartbeat rule"
+  - id: HSS-018
+    category: detection-anti-tamper
+    case_type: negative
+    protocol: Tamper sensors and telemetry stack
+    objective: Trigger the mapped debug, readout protection and glitch events and measure alert coverage and delay.
+    expected_secure_result: Mapped rules fire within the agreed window, event fields support triage and logs survive reboot.
+    safety_level: bench
+    evidence: "rule hit report, timing measurements, post-reboot log"
+    detection_mapping: "Anti-tamper coverage and latency report"

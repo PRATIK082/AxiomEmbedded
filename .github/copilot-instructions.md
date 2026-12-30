@@ -18,7 +18,7 @@ Surface the plan first; never execute pushes, releases, destructive
 commands, or safety/security-critical changes without recorded human
 approval. Never claim certification or compliance from a heuristic check.
 
-## Skills (292)
+## Skills (294)
 
 - `adas` -- ADAS/AD perception-to-control pipeline, sensor fusion, SOTIF and ASIL decomposition, Euro-NCAP, data closed-loop, OpenSCENARIO/OpenDRIVE HIL. Use for L0-L4 driver assistance and automated driving. Use when adas tasks arise in automotive projects.
 
@@ -93,6 +93,8 @@ approval. Never claim certification or compliance from a heuristic check.
 - `axiom-automotive-requirements-analysis` -- Analyze automotive stakeholder and system inputs into verifiable software requirements with allocation, ASIL-aware tagging and traceability hooks. Use when decomposing ECU, AUTOSAR or vehicle functions into SHALL-level software requirements under Automotive SPICE SWE.1.
 
 - `axiom-automotive-standards-applicability` -- Automotive Standards Applicability workflow for automotive. Use when automotive standards applicability tasks arise in automotive projects.
+
+- `axiom-automotive-vehicle-security` -- Plans and executes authorized hands-on security verification for vehicles, ECUs, in-vehicle networks, IVI systems, RF entry, EV charging and HSM-backed secure boot. Produces a scoped test matrix, finding records and a detection- aware assessment report. Use when an automotive or vehicle security assessment, red-team bench validation or HSM secure boot readiness review must be performed in an authorized laboratory.
 
 - `axiom-automotive-verification` -- ASPICE SWE.4/SWE.5/SWE.6 requirements-driven verification closure for automotive software. Use when proving every allocated software requirement is verified with bidirectional traceability, coverage accounting, and a machine-checkable verdict.
 
@@ -223,6 +225,8 @@ approval. Never claim certification or compliance from a heuristic check.
 - `axiom-handoff-bundle-verifier` -- Verifies a handoff bundle before it is trusted: validates the manifest schema, enforces a role allowlist, requires lowercase sha256 digests, rejects unsafe paths, hardens verification against time-of-check to time-of-use races, and hashes the retrieved copy instead of trusting the producer workspace. Use when artifacts move between teams, agents, or machines and the receiver must prove that what arrived is what was sent. Near-miss triggers: "verify this bundle", "did the files transfer intact", "checksum mismatch", "is this path safe to extract".
 
 - `axiom-hardware-aware-checks` -- Performs pre-generation checks for firmware projects against a declared hardware profile: target MCU/MPU/SoC, board, architecture, peripherals, pin assignments, clock configuration, memory, OS, framework, toolchain, external components, electrical constraints, interfaces, timing, and debug interfaces. Detects pin, peripheral, DMA, and clock conflicts, resource exhaustion, unsupported peripherals, invalid framework combinations, voltage and timing incompatibility. Never invents missing hardware data; records assumptions and open questions. Produces a check report with evidence. Use when hardware aware checks tasks arise in all projects.
+
+- `axiom-hardware-security` -- Plans and executes authorized hardware and embedded security testing across debug interfaces, memory and firmware extraction, HSM and secure element lifecycle, side-channel analysis, fault injection, RFID/NFC/wireless and OTA update paths. Produces an assessment plan, validated test matrix, finding records, HSM readiness review and detection-aware report. Use when embedded device, hardware or HSM security assessment, bench physical-interface review or secure element readiness must be performed in an authorized laboratory.
 
 - `axiom-hazard-risk` -- Use when a team must identify system hazards and assess risk for an embedded or cyber-physical product. Trigger phrases include "perform hazard analysis", "create a risk assessment", "identify system hazards", and "assess safety risks".
 

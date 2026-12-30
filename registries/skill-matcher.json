@@ -427,6 +427,23 @@
       "weight": 1.0
     },
     {
+      "id": "axiom-automotive-vehicle-security",
+      "keywords": [
+        "assessment",
+        "automotive",
+        "can",
+        "cybersecurity",
+        "hsm",
+        "secure-boot",
+        "security",
+        "uds",
+        "vehicle",
+        "vehicle-security"
+      ],
+      "path": "skills/axiom-automotive-vehicle-security",
+      "weight": 1.0
+    },
+    {
       "id": "axiom-automotive-verification",
       "keywords": [
         "automotive",
@@ -1295,6 +1312,26 @@
         "verification"
       ],
       "path": "skills/axiom-hardware-aware-checks",
+      "weight": 1.0
+    },
+    {
+      "id": "axiom-hardware-security",
+      "keywords": [
+        "assessment",
+        "cybersecurity",
+        "embedded",
+        "embedded-security",
+        "fault-injection",
+        "firmware",
+        "hardware",
+        "hardware-security",
+        "hsm",
+        "rfid",
+        "secure-element",
+        "security",
+        "side-channel"
+      ],
+      "path": "skills/axiom-hardware-security",
       "weight": 1.0
     },
     {

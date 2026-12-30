@@ -1,11 +1,11 @@
 # Skill Catalog (summary)
 
-Machine source: `skills/catalog.yaml` (292 skills). Facet index: `skills/registry.yaml`.
+Machine source: `skills/catalog.yaml` (294 skills). Facet index: `skills/registry.yaml`.
 
-## axiom-* workflow skills (230 total; production: 7, beta: 4, experimental: 219)
+## axiom-* workflow skills (232 total; production: 7, beta: 4, experimental: 221)
 
 The table below lists the original 30-skill scaffold set; the authoritative
-list of all 230 `axiom-*` skills is `skills/catalog.yaml`.
+list of all 232 `axiom-*` skills is `skills/catalog.yaml`.
 
 | Skill | Maturity |
 |---|---|

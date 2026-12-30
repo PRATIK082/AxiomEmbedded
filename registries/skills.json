@@ -150,6 +150,10 @@
       "path": "skills/axiom-automotive-standards-applicability"
     },
     {
+      "id": "axiom-automotive-vehicle-security",
+      "path": "skills/axiom-automotive-vehicle-security"
+    },
+    {
       "id": "axiom-automotive-verification",
       "path": "skills/axiom-automotive-verification"
     },
@@ -408,6 +412,10 @@
     {
       "id": "axiom-hardware-aware-checks",
       "path": "skills/axiom-hardware-aware-checks"
+    },
+    {
+      "id": "axiom-hardware-security",
+      "path": "skills/axiom-hardware-security"
     },
     {
       "id": "axiom-hazard-risk",

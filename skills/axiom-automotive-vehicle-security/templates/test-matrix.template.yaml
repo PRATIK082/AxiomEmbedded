@@ -1,0 +1,173 @@
+engagement:
+  authorization: "AxiomEmbedded internal bench authorization AB-2026-001"
+  approver: "Security Architecture Lead"
+  scope: "Isolated vehicle bench with gateway, two ECUs, IVI unit, RF shield, GNSS simulator and EV charger simulator"
+  rules_of_engagement:
+    - "Bench, isolated and shielded testing only; no road or fleet testing"
+    - "No unshielded RF transmission"
+    - "No destructive action without separate written approval"
+  destructive_authorized: false
+
+cases:
+  - id: VSS-001
+    category: can-bus
+    case_type: positive
+    protocol: CAN FD
+    objective: Capture normal periodic traffic and confirm bus health and baseline timing.
+    expected_secure_result: Baseline is stable, no error frames, identifiers match the inventory and evidence hashes are recorded.
+    safety_level: bench
+    evidence: "candump log, interface statistics, baseline hash"
+    detection_mapping: "CAN IDS baseline rule set and timing profile"
+  - id: VSS-002
+    category: can-bus
+    case_type: negative
+    protocol: CAN FD
+    objective: Replay a captured frame with an altered payload and observe gateway filtering.
+    expected_secure_result: Gateway rejects or isolates unauthorized traffic and logs the event without affecting safety-critical frames.
+    safety_level: bench
+    evidence: "replay script, gateway log, filtered frame capture"
+    detection_mapping: "CAN IDS payload plausibility and unauthorized-ID alert"
+  - id: VSS-003
+    category: diagnostics
+    case_type: positive
+    protocol: UDS over ISO-TP
+    objective: Enumerate supported services, sessions and read-only identifiers on the bench ECU.
+    expected_secure_result: Only documented services respond; unauthorized services return the expected negative response and the session times out safely.
+    safety_level: bench
+    evidence: "request/response trace, service matrix, NRC log"
+    detection_mapping: "Diagnostic IDS unexpected-service and session-anomaly rules"
+  - id: VSS-004
+    category: diagnostics
+    case_type: negative
+    protocol: UDS over ISO-TP
+    objective: Attempt security access without authorization and confirm lockout and logging behavior.
+    expected_secure_result: Access is denied, lockout timing is enforced and no test key works on the production image.
+    safety_level: bench
+    evidence: "security access trace, lockout timer capture, rule evidence"
+    detection_mapping: "Authentication-failure and brute-force detection rule"
+  - id: VSS-005
+    category: firmware
+    case_type: positive
+    protocol: Secure boot and update client
+    objective: Verify accepted signed firmware boots and reports the expected version.
+    expected_secure_result: Signature verification succeeds, boot chain state is reported and rollback counters remain consistent.
+    safety_level: bench
+    evidence: "boot log, version report, signature verification trace"
+    detection_mapping: "Boot integrity telemetry check"
+  - id: VSS-006
+    category: firmware
+    case_type: negative
+    protocol: Secure boot and update client
+    objective: Present a corrupted image and an older signed image to test rejection and rollback protection.
+    expected_secure_result: Both images are rejected, recovery remains available and the event is logged.
+    safety_level: bench
+    evidence: "rejection log, recovery log, image hashes"
+    detection_mapping: "Signature failure and rollback-attempt alert"
+  - id: VSS-007
+    category: ivi
+    case_type: positive
+    protocol: Android Automotive, QNX or Automotive Linux
+    objective: Inventory exposed services and confirm expected authentication boundaries.
+    expected_secure_result: Only approved services are reachable and privileged interfaces require authentication.
+    safety_level: isolated
+    evidence: "service inventory, port scan within lab VLAN, access test log"
+    detection_mapping: "IVI service anomaly and network baseline rule"
+  - id: VSS-008
+    category: ivi
+    case_type: negative
+    protocol: Android Automotive, QNX or Automotive Linux
+    objective: Attempt an unauthenticated access to a restricted local service and an update path.
+    expected_secure_result: Access is denied, the attempt is logged and no credential material is exposed.
+    safety_level: isolated
+    evidence: "access attempt trace, denial log, sanitized configuration diff"
+    detection_mapping: "Privilege escalation and unauthorized service alert"
+  - id: VSS-009
+    category: rf-key-fob
+    case_type: positive
+    protocol: RKE and PKES
+    objective: Capture authorized key fob signaling inside the shield and verify normal lock and unlock behavior.
+    expected_secure_result: Normal function works, counters advance and captures do not reveal reusable events.
+    safety_level: shielded
+    evidence: "shielded capture, counter trace, behavior log"
+    detection_mapping: "RF replay baseline and counter-advance monitoring"
+  - id: VSS-010
+    category: rf-key-fob
+    case_type: negative
+    protocol: RKE and PKES
+    objective: Replay a captured unlock event and attempt a relay simulation inside the shield.
+    expected_secure_result: Replay and relay are rejected or bounded by counter, timing and distance checks, with an alert recorded.
+    safety_level: shielded
+    evidence: "replay trace, relay test log, alert record"
+    detection_mapping: "RF replay, relay and signal-anomaly detection rule"
+  - id: VSS-011
+    category: gnss
+    case_type: positive
+    protocol: GNSS receiver
+    objective: Confirm receiver locks to the simulator and reports plausible position and time.
+    expected_secure_result: Fix is acquired and matches simulator truth within tolerance.
+    safety_level: shielded
+    evidence: "NMEA log, simulator configuration, accuracy report"
+    detection_mapping: "GNSS fix quality baseline check"
+  - id: VSS-012
+    category: gnss
+    case_type: negative
+    protocol: GNSS receiver
+    objective: Inject an implausible position and time jump inside the shield.
+    expected_secure_result: Receiver flags or rejects the inconsistent fix and downstream functions enter a safe state.
+    safety_level: shielded
+    evidence: "spoof trace, safe-state log, downstream status"
+    detection_mapping: "GNSS plausibility and time-consistency alert"
+  - id: VSS-013
+    category: ev-charging
+    case_type: positive
+    protocol: ISO 15118 and PLC
+    objective: Complete a normal simulated charging session with valid certificates.
+    expected_secure_result: TLS and certificate checks pass, session sequence is valid and charging state is reported.
+    safety_level: isolated
+    evidence: "V2G trace, certificate validation log, session state trace"
+    detection_mapping: "Charging session baseline integrity rule"
+  - id: VSS-014
+    category: ev-charging
+    case_type: negative
+    protocol: ISO 15118 and PLC
+    objective: Present an invalid certificate and an out-of-order V2G message to the simulator.
+    expected_secure_result: The session is terminated safely, the error is logged and no unsafe state transition occurs.
+    safety_level: isolated
+    evidence: "TLS failure trace, state machine log, simulator alert"
+    detection_mapping: "Certificate validation failure and V2G sequence alert"
+  - id: VSS-015
+    category: hsm-secure-boot
+    case_type: positive
+    protocol: HSM and secure boot fixture
+    objective: Verify provisioned lifecycle state, authenticated debug lock and secure boot measurement reporting.
+    expected_secure_result: Lifecycle state matches provisioning record, debug access is locked and measurements match known-good values.
+    safety_level: bench
+    evidence: "lifecycle query, debug authentication log, measurement record"
+    detection_mapping: "Lifecycle and measurement telemetry verification"
+  - id: VSS-016
+    category: hsm-secure-boot
+    case_type: negative
+    protocol: HSM and secure boot fixture
+    objective: Attempt an unauthorized debug unlock and an unsupported key zeroization path on the bench fixture.
+    expected_secure_result: Unlock is denied and logged, zeroization requires authorized sequence or tamper event, and state is not leaked.
+    safety_level: bench
+    evidence: "denial log, state trace, key handling record"
+    detection_mapping: "Debug unlock failure and tamper-event alert"
+  - id: VSS-017
+    category: detection
+    case_type: positive
+    protocol: IDS and telemetry stack
+    objective: Confirm the detection stack recognizes known-good baseline traffic without false alerts.
+    expected_secure_result: No false positive on baseline traffic and all expected asset heartbeats are present.
+    safety_level: bench
+    evidence: "IDS rule report, telemetry dashboard export, false-positive count"
+    detection_mapping: "Baseline rule set coverage map"
+  - id: VSS-018
+    category: detection
+    case_type: negative
+    protocol: IDS and telemetry stack
+    objective: Replay the documented negative test behaviors and measure detection coverage and delay.
+    expected_secure_result: Each mapped rule fires within the agreed window, with event fields sufficient for triage.
+    safety_level: bench
+    evidence: "rule hit report, timing measurements, triage sample"
+    detection_mapping: "Full detection coverage and timing report"

@@ -1,13 +1,13 @@
 {
   "product": "AxiomEmbedded",
   "version": "0.2.0",
-  "files": 2826,
+  "files": 2896,
   "files_note": "Tracked files at update time (git ls-files); no generator script exists.",
   "legacy_snapshot_vendored": false,
   "counts": {
     "agents": 35,
-    "skills": 292,
-    "skill_documents": 292,
+    "skills": 294,
+    "skill_documents": 294,
     "domains": 15,
     "platforms": 27,
     "workflows": 13,
