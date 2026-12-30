@@ -5,7 +5,7 @@ platform overlay -- this file only links them.
 
 Facet metadata is owned by `skills/catalog.yaml` plus each skill's `SKILL.md`
 frontmatter; `registries/skill-index.json` is the generated lookup view
-(rebuild: `python scripts/sync_skill_index.py`). `registries/skill-facets.yaml`
+(rebuild: `python scripts/skill_pipeline.py`). `registries/skill-facets.yaml`
 is a separate facet table consumed by `scripts/add_frontmatter.py`; it is not
 the canonical metadata store.
 
