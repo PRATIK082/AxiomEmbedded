@@ -76,6 +76,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -89,6 +90,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -111,7 +113,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 72,
+        "skill_count": 74,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -1119,6 +1121,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -1132,6 +1135,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -1153,7 +1157,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 71,
+        "skill_count": 73,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -2168,6 +2172,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -2181,6 +2186,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -2202,7 +2208,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 71,
+        "skill_count": 73,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -3216,6 +3222,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -3229,6 +3236,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -3251,7 +3259,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 71,
+        "skill_count": 73,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -4258,6 +4266,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -4271,6 +4280,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -4293,7 +4303,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 71,
+        "skill_count": 73,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -5300,6 +5310,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -5313,6 +5324,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -5335,7 +5347,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 71,
+        "skill_count": 73,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -6343,6 +6355,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -6356,6 +6369,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -6378,7 +6392,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 72,
+        "skill_count": 74,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -7386,6 +7400,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -7399,6 +7414,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -7421,7 +7437,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 72,
+        "skill_count": 74,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -8432,6 +8448,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -8445,6 +8462,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -8467,7 +8485,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 71,
+        "skill_count": 73,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -9482,6 +9500,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -9495,6 +9514,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -9516,7 +9536,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 71,
+        "skill_count": 73,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -10531,6 +10551,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -10544,6 +10565,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -10565,7 +10587,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 71,
+        "skill_count": 73,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -11580,6 +11602,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -11593,6 +11616,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -11615,7 +11639,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 72,
+        "skill_count": 74,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -12627,6 +12651,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -12640,6 +12665,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -12662,7 +12688,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 72,
+        "skill_count": 74,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -13676,6 +13702,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -13689,6 +13716,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -13711,7 +13739,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 72,
+        "skill_count": 74,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -14719,6 +14747,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -14732,6 +14761,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -14754,7 +14784,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 72,
+        "skill_count": 74,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -15762,6 +15792,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -15775,6 +15806,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -15797,7 +15829,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 72,
+        "skill_count": 74,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -16811,6 +16843,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -16824,6 +16857,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -16846,7 +16880,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 72,
+        "skill_count": 74,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -17858,6 +17892,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -17871,6 +17906,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -17892,7 +17928,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 71,
+        "skill_count": 73,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -18907,6 +18943,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -18920,6 +18957,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -18942,7 +18980,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 72,
+        "skill_count": 74,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -19950,6 +19988,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -19963,6 +20002,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -19984,7 +20024,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 71,
+        "skill_count": 73,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -20999,6 +21039,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -21012,6 +21053,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -21033,7 +21075,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 71,
+        "skill_count": 73,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -22048,6 +22090,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -22061,6 +22104,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -22082,7 +22126,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 71,
+        "skill_count": 73,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -23097,6 +23141,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -23110,6 +23155,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -23132,7 +23178,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 72,
+        "skill_count": 74,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -24139,6 +24185,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -24152,6 +24199,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -24174,7 +24222,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 71,
+        "skill_count": 73,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -25183,6 +25231,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -25196,6 +25245,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -25218,7 +25268,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 71,
+        "skill_count": 73,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -26228,6 +26278,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -26241,6 +26292,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -26263,7 +26315,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 71,
+        "skill_count": 73,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -27270,6 +27322,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -27283,6 +27336,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -27305,7 +27359,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 71,
+        "skill_count": 73,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -28313,6 +28367,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -28326,6 +28381,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -28348,7 +28404,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 72,
+        "skill_count": 74,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -29362,6 +29418,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -29375,6 +29432,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -29397,7 +29455,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 72,
+        "skill_count": 74,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -30411,6 +30469,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -30424,6 +30483,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -30445,7 +30505,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 71,
+        "skill_count": 73,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -31460,6 +31520,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -31473,6 +31534,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -31494,7 +31556,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 71,
+        "skill_count": 73,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -32509,6 +32571,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -32522,6 +32585,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -32544,7 +32608,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 72,
+        "skill_count": 74,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -33556,6 +33620,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -33569,6 +33634,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -33591,7 +33657,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 72,
+        "skill_count": 74,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -34604,6 +34670,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -34617,6 +34684,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -34639,7 +34707,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 72,
+        "skill_count": 74,
         "platforms": [
           "mcu",
           "autosar-classic",
@@ -35651,6 +35719,7 @@
           "axiom-automotive-requirements-allocation",
           "axiom-automotive-requirements-analysis",
           "axiom-automotive-standards-applicability",
+          "axiom-automotive-vehicle-security",
           "axiom-automotive-verification",
           "axiom-autosar-adaptive-deployment",
           "axiom-autosar-classic-architecture",
@@ -35664,6 +35733,7 @@
           "axiom-deployment-readiness",
           "axiom-diagnostics-doip",
           "axiom-evidence-loop-production-gate",
+          "axiom-hardware-security",
           "axiom-hazard-risk",
           "axiom-hazard-risk-review",
           "axiom-ota-fleet-management",
@@ -35686,7 +35756,7 @@
           "traceability",
           "validation"
         ],
-        "skill_count": 72,
+        "skill_count": 74,
         "platforms": [
           "mcu",
           "autosar-classic",
