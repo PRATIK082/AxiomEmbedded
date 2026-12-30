@@ -1,0 +1,25 @@
+gates:
+  - id: authorization
+    text: Written authorization, signer, target serials, scope, dates and stop contact recorded
+  - id: rework
+    text: Rework and destructive approval recorded with spare target and recovery plan
+  - id: lab-safety
+    text: ESD, power limits, isolation, shielding, abort rules and safety approver recorded
+  - id: scope
+    text: Device, board, debug, memory, HSM, RF and update targets match the authorized scope
+  - id: method
+    text: Non-invasive baseline completed before active, glitch, RF or destructive steps
+  - id: matrix
+    text: Assessment matrix checker passes; every category has positive and negative cases
+  - id: findings
+    text: Findings use severity vocabulary, evidence hashes, remediation and retest status
+  - id: hsm
+    text: HSM and secure element readiness reviewed and recorded when HSM scope applies
+  - id: detection
+    text: Anti-tamper and detection mappings and false positives recorded for executed cases
+  - id: evidence
+    text: Evidence hashed, secrets redacted, temporary secret copies scheduled for destruction
+  - id: cleanup
+    text: Bench restored, boards accounted for, data remanence handled and cleanup checked
+  - id: review
+    text: Independent reviewer and human accountable approval recorded before release

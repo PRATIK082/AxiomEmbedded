@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased -- Vehicle and hardware security skills (2026-12-30)
+
+- 2 new original security assessment skills (experimental, v1.2.0): axiom-automotive-vehicle-security, axiom-hardware-security, with HSM and secure-element readiness and future extension hooks.
+- Catalogue now 294 skills (232 axiom-*, 62 legacy-compatible); maturity 69 production, 4 beta, 221 experimental.
+
 ## Unreleased -- Phase H skills (2026-12-15)
 
 - 15 new embedded engineering skills (all experimental, v1.0.0): axiom-board-profiles-pin-planning, axiom-bom-mechanical-enclosure, axiom-cloud-device-management, axiom-edge-ml-inference-integration, axiom-evidence-loop-production-gate, axiom-framework-micropython, axiom-framework-pico-sdk, axiom-framework-stm32cube, axiom-handoff-bundle-verifier, axiom-ml-data-operations, axiom-modbus-register-map-lifecycle, axiom-ota-fleet-management, axiom-power-budget-rail-design, axiom-renode-model-fidelity, axiom-rpc-ipc-protocol-design.

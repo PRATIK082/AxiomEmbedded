@@ -148,6 +148,10 @@ skills:
   path: skills/axiom-automotive-standards-applicability
   domain: automotive
   maturity: experimental
+- name: axiom.automotive.vehicle.security.assessment
+  path: skills/axiom-automotive-vehicle-security
+  domain: automotive
+  maturity: experimental
 - name: axiom.automotive.automotive.verification
   path: skills/axiom-automotive-verification
   domain: automotive
@@ -407,6 +411,10 @@ skills:
 - name: axiom.platform.hardware.aware.checks
   path: skills/axiom-hardware-aware-checks
   domain: platform
+  maturity: experimental
+- name: axiom.all.hardware.security.assessment
+  path: skills/axiom-hardware-security
+  domain: all
   maturity: experimental
 - name: axiom.industrial.hazard.risk
   path: skills/axiom-hazard-risk

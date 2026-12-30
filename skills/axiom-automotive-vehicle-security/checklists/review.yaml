@@ -1,0 +1,23 @@
+gates:
+  - id: authorization
+    text: Written authorization, signer, scope, dates and stop contact are recorded
+  - id: lab-safety
+    text: Bench safety plan, isolation, power limits, recovery and destructive approval are recorded
+  - id: scope
+    text: Vehicle, ECU, bus, RF, charging and HSM targets match the authorized scope
+  - id: method
+    text: Methodology phases executed in order with passive baseline before active stimulus
+  - id: matrix
+    text: Test matrix checker passes; every selected category has positive and negative cases
+  - id: findings
+    text: Findings use severity vocabulary, evidence hashes, remediation and retest status
+  - id: hsm
+    text: HSM and secure boot readiness reviewed and recorded when HSM scope applies
+  - id: detection
+    text: Detection mappings and false-positive observations are recorded for executed cases
+  - id: evidence
+    text: Evidence is hashed, secrets redacted and stored in the agreed secure location
+  - id: cleanup
+    text: Bench restored, temporary credentials and secret copies destroyed, cleanup checked
+  - id: review
+    text: Independent reviewer and human accountable approval recorded before release
