@@ -3740,7 +3740,7 @@ skills:
 - id: axiom-debugging-wizard
   name: axiom-debugging-wizard
   title: Debugging Wizard
-  version: 1.2.0
+  version: 1.3.0
   domain: all
   subdomain: all
   category: implementation
@@ -3754,7 +3754,8 @@ skills:
   outputs:
   - report
   dependencies: []
-  related_skills: []
+  related_skills:
+  - debugging
   path: skills/axiom-debugging-wizard
   enabled: true
   sub_skills: []
@@ -3764,7 +3765,9 @@ skills:
   - implement
   - verify
   - evidence
-  standards: []
+  standards:
+  - IEEE 1044
+  - Arm CoreSight
   artifact_types:
   - report
   - manifest
@@ -13843,7 +13846,7 @@ skills:
 - id: debugging
   name: axiom.legacy.debugging
   title: debugging
-  version: 1.2.0
+  version: 1.3.0
   domain: all
   subdomain: legacy
   category: legacy
@@ -13861,6 +13864,7 @@ skills:
   - axiom-trace-analysis
   - git
   - axiom-hardware-security
+  - axiom-debugging-wizard
   path: skills/debugging
   enabled: true
   sub_skills:
@@ -13882,7 +13886,9 @@ skills:
   - implement
   - verify
   - evidence
-  standards: []
+  standards:
+  - IEEE 1044
+  - Arm CoreSight
   artifact_types:
   - report
   - manifest

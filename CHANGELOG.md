@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased -- Embedded debugging standard (2026-12-31)
+
+- Consolidated complete embedded debugging standard in existing `debugging` skill (v1.3.0): compiler/toolchain, probe/debugger, serial/trace/bus/network observation, request router, fault playbooks, fix/update/verification gates, validator and original reference matrices.
+- Rewrote existing `axiom-debugging-wizard` as thin routing/orchestration workflow (v1.3.0) aligned to `debugging`, with intake, subgroup selection, evidence/fix plans, validation gates and tailored evals.
+- No new skills added; catalogue remains 294 skills.
+
 ## Unreleased -- Vehicle and hardware security skills (2026-12-30)
 
 - 2 new original security assessment skills (experimental, v1.2.0): axiom-automotive-vehicle-security, axiom-hardware-security, with HSM and secure-element readiness and future extension hooks.

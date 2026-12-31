@@ -162,7 +162,7 @@ approval. Never claim certification or compliance from a heuristic check.
 
 - `axiom-dataset-documentation-review` -- Documents robotics datasets: provenance, licensing, splits, labeling protocol, sensor calibration notes, and known biases. Use when dataset documentation review tasks arise in robotics projects.
 
-- `axiom-debugging-wizard` -- Debugging Wizard workflow for all. Use when debugging wizard tasks arise in all projects.
+- `axiom-debugging-wizard` -- Entry workflow that routes embedded debugging requests to the canonical debugging standard, selects compiler/toolchain, probe/debugger, observation/bus and fix/verify subgroups, and plans evidence-led execution. Use when a request asks to reproduce, build, flash, observe, diagnose, fix, update or verify an embedded project.
 
 - `axiom-declaration-of-conformity` -- Assembles the declaration-of-conformity evidence pack: applicable legislation, standards applied, responsible person, and artifact pointers. Use when declaration of conformity tasks arise in industrial projects.
 
@@ -528,7 +528,7 @@ approval. Never claim certification or compliance from a heuristic check.
 
 - `coverage` -- Structural coverage metrics per level, MC/DC practice, and exclusion discipline. Use when measuring or arguing test completeness.
 
-- `debugging` -- Reproduce-isolate-root-cause method with silicon testimony and mandatory regression tests. Use when hunting field or lab failures.
+- `debugging` -- Complete embedded debugging standard covering reproducible diagnosis, toolchain and compiler selection, debug probes, serial/trace/bus/network observation, evidence-led fixes, updates and regression verification. Use when diagnosing, building, flashing, observing, fixing or verifying embedded hardware, firmware or toolchain failures.
 
 - `documentation` -- Docs-as-code, versioned-with-product docs, tested examples. Use when writing manuals, API docs, or runbooks.
 
