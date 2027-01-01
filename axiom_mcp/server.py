@@ -376,6 +376,43 @@ def tool_flash(args: dict) -> dict:
                  chip=args.get("chip"), remote=args.get("remote"))
 
 
+def tool_debug_plan(args: dict) -> dict:
+    from packages.debugger import plan_debug_request
+    return plan_debug_request(
+        args["request"],
+        target=args.get("target", ""),
+        toolchain=args.get("toolchain", ""),
+        probe=args.get("probe", ""),
+    )
+
+
+def tool_debug_tool_matrix(args: dict) -> dict:
+    from packages.debugger import debug_tool_matrix
+    return debug_tool_matrix(args.get("groups"))
+
+
+def tool_debug_fault_decode(args: dict) -> dict:
+    from packages.debugger import decode_fault_snapshot
+    return decode_fault_snapshot(args["snapshot"])
+
+
+def tool_debug_session_preview(args: dict) -> dict:
+    from packages.debugger import preview_debug_session
+    return preview_debug_session(
+        target=args.get("target", ""),
+        backend=args.get("backend", ""),
+        actions=args.get("actions"),
+        address=args.get("address"),
+        size=args.get("size"),
+        firmware=args.get("firmware"),
+        elf=args.get("elf"),
+        data=args.get("data"),
+        probe=args.get("probe"),
+        speed_khz=args.get("speed_khz"),
+        confirm_mutating=bool(args.get("confirm_mutating", False)),
+    )
+
+
 TOOLS: dict[str, dict] = {
     "version": {
         "description": "Axiom version (mirrors `axiom version`).",
@@ -852,6 +889,66 @@ TOOLS: dict[str, dict] = {
         ),
         "handler": lambda args: axiom_sdk.link_skill(
             args["kind"], args["skill_id"], args.get("values", [])),
+    },
+    "debug_plan": {
+        "description": "Route an embedded debugging request to subgroups, playbooks, required inputs and next actions (read-only; boundary requests are refused).",
+        "inputSchema": _schema(
+            {
+                "request": _str_prop("Debugging request or symptom description."),
+                "target": _opt_str_prop("Optional board or SoC target context."),
+                "toolchain": _opt_str_prop("Optional compiler or toolchain context."),
+                "probe": _opt_str_prop("Optional debug probe context."),
+            },
+            required=["request"],
+        ),
+        "handler": tool_debug_plan,
+    },
+    "debug_tool_matrix": {
+        "description": "Read-only discovery of debug toolchains, probes, observers and simulators grouped by debugging subgroup.",
+        "inputSchema": _schema(
+            {
+                "groups": {"type": "array", "items": {"type": "string"},
+                           "description": "Optional subset of tool groups to inspect."},
+            },
+        ),
+        "handler": tool_debug_tool_matrix,
+    },
+    "debug_fault_decode": {
+        "description": "Decode an Armv7-M fault register snapshot into structured evidence bits, warnings and follow-up checks; never claims a root cause.",
+        "inputSchema": _schema(
+            {
+                "snapshot": {
+                    "oneOf": [
+                        {"type": "object", "description": "Register mapping such as CFSR, HFSR, MMFAR, BFAR, SHCSR, PC, SP, LR."},
+                        {"type": "string", "description": "Log text with register=value or register: value lines."},
+                    ],
+                    "description": "Fault register mapping or log text.",
+                },
+            },
+            required=["snapshot"],
+        ),
+        "handler": tool_debug_fault_decode,
+    },
+    "debug_session_preview": {
+        "description": "Build a dry-run debug session preview (argv plans, preconditions, stop conditions) for openocd, jlink, probe-rs or gdb; nothing is executed and mutating actions require confirmation.",
+        "inputSchema": _schema(
+            {
+                "target": _str_prop("Target board or chip identifier."),
+                "backend": _str_prop("Preview backend: openocd, jlink, probe-rs or gdb."),
+                "actions": {"type": "array", "items": {"type": "string"},
+                            "description": "Ordered actions such as inspect_registers, read_memory, flash."},
+                "address": {"type": "integer", "description": "Optional 32-bit target address."},
+                "size": {"type": "integer", "description": "Optional bounded memory size in bytes."},
+                "firmware": _opt_str_prop("Optional repo-relative firmware artifact path."),
+                "elf": _opt_str_prop("Optional repo-relative ELF path for gdb previews."),
+                "data": _opt_str_prop("Optional hex bytes for write_memory or text for rtt_write."),
+                "probe": _opt_str_prop("Optional probe identifier."),
+                "speed_khz": {"type": "integer", "description": "Optional probe speed in kHz."},
+                "confirm_mutating": {"type": "boolean", "description": "Whether human approval was recorded for mutating actions."},
+            },
+            required=["target", "backend", "actions"],
+        ),
+        "handler": tool_debug_session_preview,
     },
 }
 

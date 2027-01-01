@@ -1,10 +1,13 @@
 {
   "id": "debugging",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "contract_version": 1,
   "purpose": "Reproduces faults and drives root-cause analysis.",
   "capabilities": [
-    "debugging"
+    "debugging",
+    "embedded-debugging",
+    "debug-evidence-triage",
+    "debug-session-planning"
   ],
   "inputs": [
     "project_profile",
@@ -14,7 +17,10 @@
   "outputs": [
     "findings",
     "artifact_updates",
-    "evidence"
+    "evidence",
+    "debug_plan",
+    "fault_evidence",
+    "session_preview"
   ],
   "permissions": {
     "filesystem": "read-write",
@@ -36,7 +42,13 @@
       "group_cap": 12,
       "max_context_files": 8
     },
-    "clarify_when": "needs_clarification=true (fallback or repo/prompt conflict)"
+    "clarify_when": "needs_clarification=true (fallback or repo/prompt conflict)",
+    "entry_skill": "axiom-debugging-wizard",
+    "reference_skills": [
+      "debugging",
+      "axiom-debugging-wizard",
+      "axiom-trace-analysis"
+    ]
   },
   "output_contract": [
     "verdict",
@@ -47,5 +59,45 @@
     "evidence_refs",
     "approval_gate",
     "followups"
-  ]
+  ],
+  "mcp_tools": [
+    "debug_plan",
+    "debug_tool_matrix",
+    "debug_fault_decode",
+    "debug_session_preview",
+    "route",
+    "read_skill",
+    "run_skill",
+    "validate_skill",
+    "analyze_trace"
+  ],
+  "debug_workflow": {
+    "intake": "Resolve Step 0 domain context, then call debug_plan to classify the request and refuse boundary requests.",
+    "discovery": "Call debug_tool_matrix for read-only compiler, probe, observer and simulator availability.",
+    "canonical_playbooks": "Load the debugging skill for subgroup matrices, fault playbooks, fix rules and acceptance criteria.",
+    "evidence": "Call debug_fault_decode for Armv7-M snapshots; treat decoded bits as evidence, never as a root-cause claim.",
+    "session": "Call debug_session_preview before any target action; mutating actions require recorded human approval before execution.",
+    "execution_boundary": "MCP debug tools are read-only or dry-run previews; actual build, flash, probe or serial execution uses approved repo commands under human gate.",
+    "verification": "Require before/after evidence, regression check and reviewer sign-off before closing the debugging record."
+  },
+  "safety": {
+    "read_only_discovery_allowed": true,
+    "mutating_actions_require_human_approval": [
+      "halt",
+      "run",
+      "reset",
+      "step",
+      "write_memory",
+      "set_breakpoint",
+      "clear_breakpoint",
+      "flash",
+      "rtt_write"
+    ],
+    "refuse": [
+      "safety interlock bypass",
+      "security control bypass",
+      "production key extraction",
+      "unauthorized or live target access"
+    ]
+  }
 }

@@ -35,7 +35,7 @@
 ## 0.2 Distribution (done)
 
 - Installable wheel (pipx install ., axiom entry point) -- done.
-- axiom_mcp/ stdio server with typed tools (43 tools) -- done.
+- axiom_mcp/ stdio server with typed tools (47 tools) -- done.
 - skills/agents as single source of truth + generated client files + CI check -- done.
 - axiom install --client for 10 clients -- done.
 - OpenCode runtime layer (launcher, slash commands, policy plugin, subagents) -- done.
@@ -47,7 +47,7 @@
 - C/C++ symbol/dependency extraction adapters. (partial -- file/include indexing, no symbol extraction)
 - Real workflow state machine and evidence store. (partial -- workflow schema loader + evidence ledger)
 - Schema-driven CLI/API. (partial -- artifact schemas exist, CLI is hand-written argparse)
-- MCP server implementation behind a stable tool/resource registry. (partial -- 43 typed tools, no MCP resources)
+- MCP server implementation behind a stable tool/resource registry. (partial -- 47 typed tools, no MCP resources)
 
 ## 0.4 Engineering automation
 

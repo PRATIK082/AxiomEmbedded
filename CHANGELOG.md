@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased -- Embedded debugging MCP and agent (2027-01-01)
+- Added original `packages/debugger` helpers and four read-only MCP tools:
+  `debug_plan`, `debug_tool_matrix`, `debug_fault_decode` and
+  `debug_session_preview` (MCP surface now 47 tools).
+- Added matching `axiom debug plan|tools|decode-fault|session-preview` CLI
+  commands with JSON output.
+- Updated `agents/debugging` (v1.1.0) with the embedded debugging MCP
+  workflow, approval gates and links to `debugging` and
+  `axiom-debugging-wizard`.
+- Added `docs/mcp-debug-tools.md` and tests in `tests/test_debugger.py` and
+  `tests/test_debug_mcp.py` (routing, boundary refusal, fault evidence,
+  tool discovery, dry-run previews and confirmation gates).
+
 ## Unreleased -- Embedded debugging standard (2026-12-31)
 
 - Consolidated complete embedded debugging standard in existing `debugging` skill (v1.3.0): compiler/toolchain, probe/debugger, serial/trace/bus/network observation, request router, fault playbooks, fix/update/verification gates, validator and original reference matrices.

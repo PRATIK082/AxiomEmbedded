@@ -30,7 +30,7 @@ AxiomEmbedded supports work from early requirements through architecture, implem
 | Specialist agents | **35** |
 | Domains | **15** |
 | Platforms | **27** |
-| MCP tools | **43** |
+| MCP tools | **47** |
 
 The skill catalogue currently contains 232 `axiom-*` entries and 62 legacy-compatible entries. Each skill has its own maturity status; experimental and beta skills should be reviewed for suitability before being used in a production engineering workflow.
 

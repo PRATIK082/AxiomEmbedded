@@ -21,6 +21,12 @@ from packages.skills.engage import engage
 from packages.axiom_ops import get_status, plan_fix, plan_feature
 from packages.launcher import execute as oc_execute, opencode_status, RESEARCH_PREAMBLE
 from packages.toolchain import run_build, run_tests, run_coverage, run_static, capture_serial, flash
+from packages.debugger import (
+    debug_tool_matrix,
+    decode_fault_snapshot,
+    plan_debug_request,
+    preview_debug_session,
+)
 from packages.requirements import import_requirements, write_requirements_artifact
 from packages.requirements.traceability import generate_matrix, write_matrix_csv
 from packages.release import generate_changelog
@@ -208,6 +214,77 @@ def flash_cmd(tool: str, firmware: str) -> int:
     res = flash(tool, firmware)
     print(json.dumps(res, indent=2))
     return 0 if res.get("status") == "ok" else 1
+
+
+def _auto_int(value: str) -> int:
+    return int(str(value), 0)
+
+
+def debug_cmd(args) -> int:
+    action = getattr(args, "debug_cmd", None)
+    if action == "plan":
+        res = plan_debug_request(
+            args.request, target=args.target or "",
+            toolchain=args.toolchain or "", probe=args.probe or "",
+        )
+        print(json.dumps(res, indent=2))
+        return 0 if res.get("status") == "ok" else 1
+    if action == "tools":
+        groups = None
+        if args.groups:
+            groups = [item.strip() for item in args.groups.split(",") if item.strip()]
+        res = debug_tool_matrix(groups)
+        print(json.dumps(res, indent=2))
+        return 0 if res.get("status") == "ok" else 1
+    if action == "decode-fault":
+        snapshot = None
+        if args.snapshot:
+            raw = pathlib.Path(args.snapshot).read_text(encoding="utf-8")
+            try:
+                parsed = json.loads(raw)
+            except ValueError:
+                parsed = raw
+            snapshot = parsed
+        registers = {}
+        for item in args.register or []:
+            if "=" not in item:
+                print(json.dumps({"status": "error", "errors": [f"invalid register assignment: {item}"]}, indent=2))
+                return 1
+            key, raw_value = item.split("=", 1)
+            try:
+                registers[key.strip()] = _auto_int(raw_value.strip())
+            except ValueError:
+                print(json.dumps({"status": "error", "errors": [f"invalid register value for {key.strip()}"]}, indent=2))
+                return 1
+        if isinstance(snapshot, dict):
+            snapshot.update(registers)
+        elif snapshot is None:
+            snapshot = registers if registers else ""
+        elif registers:
+            extra = "\n".join(f"{k}={hex(v)}" for k, v in registers.items())
+            snapshot = f"{snapshot}\n{extra}"
+        res = decode_fault_snapshot(snapshot)
+        print(json.dumps(res, indent=2))
+        return 0 if res.get("status") == "ok" else 1
+    if action == "session-preview":
+        actions = [item.strip() for item in args.actions.split(",") if item.strip()]
+        res = preview_debug_session(
+            target=args.target,
+            backend=args.backend,
+            actions=actions,
+            address=args.address,
+            size=args.size,
+            firmware=args.firmware,
+            elf=args.elf,
+            data=args.data,
+            probe=args.probe,
+            speed_khz=args.speed_khz,
+            confirm_mutating=bool(args.confirm_mutating),
+        )
+        print(json.dumps(res, indent=2))
+        return 0 if res.get("status") == "dry-run" else 1
+    print("usage: axiom debug {plan,tools,decode-fault,session-preview}")
+    return 2
 
 def changelog_cmd(repo: str, output: str | None, version: str | None, since: str | None) -> int:
     text = generate_changelog(repo, since, version)
@@ -572,6 +649,30 @@ def main() -> int:
     fl = sp.add_parser("flash", help="Flash firmware via probe (approval required)")
     fl.add_argument("--tool", default="openocd", choices=["openocd"])
     fl.add_argument("--firmware", required=True)
+    dg = sp.add_parser("debug", help="Embedded debugging plan, tools, fault decode and session preview")
+    dg_sub = dg.add_subparsers(dest="debug_cmd")
+    dg_plan = dg_sub.add_parser("plan", help="Route a debugging request to subgroups and playbooks")
+    dg_plan.add_argument("request")
+    dg_plan.add_argument("--target", default="")
+    dg_plan.add_argument("--toolchain", default="")
+    dg_plan.add_argument("--probe", default="")
+    dg_tools = dg_sub.add_parser("tools", help="Read-only debug tool discovery")
+    dg_tools.add_argument("--groups", default=None)
+    dg_decode = dg_sub.add_parser("decode-fault", help="Decode Armv7-M fault snapshot")
+    dg_decode.add_argument("--snapshot", default=None, help="JSON or log snapshot file")
+    dg_decode.add_argument("--register", action="append", default=[], help="Register assignment KEY=VALUE")
+    dg_preview = dg_sub.add_parser("session-preview", help="Dry-run debug session preview")
+    dg_preview.add_argument("--target", required=True)
+    dg_preview.add_argument("--backend", required=True, choices=["openocd", "jlink", "probe-rs", "gdb"])
+    dg_preview.add_argument("--actions", required=True, help="Comma-separated action list")
+    dg_preview.add_argument("--address", type=_auto_int, default=None)
+    dg_preview.add_argument("--size", type=int, default=None)
+    dg_preview.add_argument("--firmware", default=None)
+    dg_preview.add_argument("--elf", default=None)
+    dg_preview.add_argument("--data", default=None)
+    dg_preview.add_argument("--probe", default=None)
+    dg_preview.add_argument("--speed-khz", type=int, default=None)
+    dg_preview.add_argument("--confirm-mutating", action="store_true")
     hz = sp.add_parser("hazard", help="Scaffold a hazard-risk assurance artifact")
     hz.add_argument("artifact_id"); hz.add_argument("--output", default="hazard.yaml")
     hz.add_argument("--domain", default="industrial")
@@ -748,6 +849,7 @@ def main() -> int:
     if args.cmd == "impact": return impact(args.path)
     if args.cmd == "workflow" and args.workflow_cmd == "plan": return workflow_plan(args.profile, args.entry)
     if args.cmd == "route": print(route(args.request)); return 0
+    if args.cmd == "debug": return debug_cmd(args)
     if args.cmd == "engage": return engage_cmd(args.domain, args.platform, args.group, args.limit or 0, args.activity)
     if args.cmd == "packs": return packs_cmd(args.domain, args.platform, args.standards or [])
     if args.cmd == "eval":
