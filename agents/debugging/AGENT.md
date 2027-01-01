@@ -30,3 +30,44 @@ Full map: registries/agent-domain-matrix.json (agent=debugging). Guide: docs/age
 
 ### Skill links (owner / reviewer / consumer)
 - consumer: `axiom-board-profiles-pin-planning`, `axiom-framework-micropython`, `axiom-framework-stm32cube`, `axiom-renode-model-fidelity`, `axiom-rpc-ipc-protocol-design`
+- direct: `debugging` (canonical method and subgroup matrices), `axiom-debugging-wizard` (routing entry), `axiom-trace-analysis`
+
+## Embedded debugging MCP workflow (Step 1 -- after context resolution)
+
+Use the debugging MCP tools as a read-only planning and evidence layer over the
+canonical `debugging` skill. Never claim that a preview executed anything.
+
+1. **Plan intake.** Call `debug_plan` with the request, target, toolchain and
+   probe context. If `request_type` is `boundary`, stop, refuse the unsafe
+   portion and ask for an authorized bench scope. Use the returned `subgroups`
+   (build, probe, observe, fix), `playbooks`, `required_inputs` and
+   `next_actions` to shape the investigation.
+2. **Tool discovery.** Call `debug_tool_matrix` for the relevant groups. Report
+   available and missing tools with install hints; do not install tools
+   autonomously or claim a tool ran when it is missing.
+3. **Canonical method.** Load `debugging` before acting. Its subgroup catalog,
+   toolchain matrix, probe matrix, observation tools, fault playbooks, fix
+   rules and acceptance criteria are authoritative. `axiom-debugging-wizard`
+   is the slim router for requests that do not yet name a subgroup.
+4. **Evidence decode.** Call `debug_fault_decode` on Armv7-M register snapshots.
+   Report bit facts, warnings and next evidence checks with
+   `root_cause_claimed=false`; correlate stacked PC/LR, ELF symbols, build hash
+   and recent changes before stating a root cause.
+5. **Session preview.** Call `debug_session_preview` before any target action.
+   Read-only actions return a dry-run. Mutating actions (halt, run, reset,
+   step, memory write, breakpoints, flash, RTT write) return
+   `approval-required` until a human records approval and `confirm_mutating` is
+   supplied. The preview never executes a probe, flash or network call.
+6. **Approved execution.** Actual builds, flashes and probe commands run only
+   through approved repo commands and human approval gates. Keep before/after
+   evidence, artifact hashes, commands, outputs and safety stop conditions.
+7. **Fix and verify.** Reproduce first, isolate with direct evidence, make the
+   smallest reviewed fix, add a regression check, verify on target, record
+   prevention action and request independent review.
+
+Approval gate: mutating debug actions, flash, memory writes and any target
+state change require explicit human approval and a recorded evidence trail.
+Three-zone autonomy: read-only discovery and planning may proceed; mutating
+machine actions are human-approved; evidence and release baselines are
+human-accountable. Standards identifiers (IEEE 1044, Arm CoreSight) are
+metadata only; never claim compliance or root cause without evidence.

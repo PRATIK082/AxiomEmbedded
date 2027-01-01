@@ -9,7 +9,7 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
 [![Skills](https://img.shields.io/badge/skills-294-16865b.svg)](skills/catalog.yaml)
 [![skills.sh](https://skills.sh/b/PRATIK082/AxiomEmbedded)](https://skills.sh/PRATIK082/AxiomEmbedded)
-[![MCP tools](https://img.shields.io/badge/MCP_tools-43-16865b.svg)](axiom_mcp/server.py)
+[![MCP tools](https://img.shields.io/badge/MCP_tools-47-16865b.svg)](axiom_mcp/server.py)
 [![AllMCPs Verified](https://allmcps.com/api/badge/axiomembedded)](https://allmcps.com/mcp/axiomembedded?verify=97940e0b-14e3-4221-b7d0-8c880b91fb26)
 
 AxiomEmbedded brings domain-aware engineering skills, specialist agents, lifecycle workflows, platform knowledge and validation tools into one reusable engineering environment. It helps teams work across the product lifecycle—from requirements and architecture to implementation, verification, validation and maintenance—while keeping project context and engineering evidence connected.
@@ -24,7 +24,7 @@ The platform is designed to work with different AI coding agents and local engin
 | Specialist agents | **35** |
 | Domains | **15** |
 | Platforms | **27** |
-| MCP tools | **43** |
+| MCP tools | **47** |
 | AI client integrations | **10** |
 
 The skill catalogue contains 232 `axiom-*` skills and 62 legacy-compatible entries. Skill maturity is tracked individually: 69 production, 4 beta and 221 experimental entries in the current registry. Maturity describes the state of the skill package; it is not a certification or compliance claim.

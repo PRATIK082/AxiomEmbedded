@@ -23,7 +23,7 @@ AxiomEmbedded/
 │   └── schemas/           # stable machine-readable contracts
 ├── Runtime, interfaces and tooling
 │   ├── axiom_cli/         # CLI entry point
-│   ├── axiom_mcp/         # MCP server (43 tools)
+│   ├── axiom_mcp/         # MCP server (47 tools)
 │   ├── packages/          # reusable runtime/core libraries
 │   ├── bin/               # install helpers
 │   ├── commands/          # slash-command definitions

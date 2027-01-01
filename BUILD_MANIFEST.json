@@ -1,7 +1,7 @@
 {
   "product": "AxiomEmbedded",
   "version": "0.2.0",
-  "files": 2896,
+  "files": 2905,
   "files_note": "Tracked files at update time (git ls-files); no generator script exists.",
   "legacy_snapshot_vendored": false,
   "counts": {
