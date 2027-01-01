@@ -1,9 +1,12 @@
 ---
 name: debugging
 description: >
-  Reproduce-isolate-root-cause method with silicon testimony and mandatory
-  regression tests. Use when hunting field or lab failures.
-version: 1.2.0
+  Complete embedded debugging standard covering reproducible diagnosis,
+  toolchain and compiler selection, debug probes, serial/trace/bus/network
+  observation, evidence-led fixes, updates and regression verification. Use
+  when diagnosing, building, flashing, observing, fixing or verifying embedded
+  hardware, firmware or toolchain failures.
+version: 1.3.0
 domains: [all]
 platforms: [all]
 
@@ -14,364 +17,378 @@ axiom:
   category: legacy
   maturity: production
   owner: axiom-embedded
-  tags: [legacy]
+  tags: [debugging, embedded, toolchain, probe, bus, verification, fix]
 
-  related_skills: [axiom-trace-analysis]
+  related_skills: [axiom-trace-analysis, axiom-debugging-wizard]
   checklists: [checklists/debugging-checklist.md]
+  templates: [templates/artifact.template.md]
+  scripts: [scripts/validate.py, scripts/route_debug_request.py]
 
   lifecycle: [discover, plan, implement, verify, evidence]
-  standards: []
+  standards: [IEEE 1044, Arm CoreSight]
+  standard_ids: []
   artifact_types: [report, manifest]
   mcp_tools: []
 
   risk_level: medium
   review_required: true
   safety_critical: false
-  inputs: [repository path, objective, constraints]
-  outputs: [run report, run manifest]
+  inputs: [repository path, objective, constraints, target and tool context]
+  outputs: [run report, run manifest, debug record]
   required_tools: []
   optional_tools: []
 ---
-# Debugging skill
-
-Systematic defect diagnosis on target hardware: reproduce, isolate, root-cause,
-fix, and prevent -- with debuggers, trace, logic analysis, and post-mortem
-discipline that turns each bug into process improvement.
-
-## 1. Purpose and scope
-
-**Purpose.** Find true root causes (not symptoms) efficiently and convert each
-significant defect into a regression test plus a prevention action.
-
-**In scope.** Reproduction strategy, on-target debug (JTAG/SWD, semihosting,
-RTT), trace (ETM/ITM, logic analyzer, protocol decoders), fault capture
-(`bare-metal` S3 handlers, crash dumps, watchdogs as witnesses), bisection,
-and defect-prevention feedback (tests, checkers, checklist updates).
-
-**Non-goals.** Production monitoring (see `validation`, `ai-validation` S6)
-and lab administration. Starts at a defect report, ends at a verified fix with
-prevention in place.
-
-## 2. Normative sources (high confidence)
-
-| # | Standard | Version / status | Clause / scope | Source |
-|---|----------|------------------|----------------|--------|
-| 1 | IEEE 1044 Anomaly classification | 2009 (reaffirmed) | Defect taxonomy: severity, cause, source, type -- for consistent records | `https://standards.ieee.org/standard/1044-2009.html` |
-| 2 | IEEE 829 Test documentation (anomaly reporting concepts) | 2008 (withdrawn; concepts retained as practice) | Anomaly report fields; cite as practice, note withdrawn status | `https://standards.ieee.org/` |
-| 3 | Arm CoreSight architecture | Current (SoC-600 / CoreSight technology) | ETM/ITM/trace infrastructure capabilities | `https://www.arm.com/architecture/system-architectures/coresight-architecture` |
-
-## 3. Method -- reproduce, isolate, root-cause
-
-1. **Reproduce first.** No code changes until the failure reproduces on demand
-   (script, test, or documented manual sequence); intermittent bugs get
-   long-run traps (watchdog logs, trace buffers, stress loops) before
-   theorizing.
-2. **Isolate by halves.** Bisect in time (when did it start -- `git bisect`,
-   binary search over builds), in space (which task/driver/input), and in
-   configuration (which option flips it). One variable at a time.
-3. **Read the silicon's testimony.** Fault registers, stacked PC/LR, ITM
-  printf, ETM trace, analyzer captures -- collect hardware evidence before
-   forming hypotheses. The `bare-metal` speaking-fault-handler output is the
-   minimum starting exhibit.
-4. **Five whys to process.** Root cause is the process gap that let the defect
-   in (missing test, unchecked erratum, wrong assumption documented nowhere),
-   not just the bad line. Fix the line and the gap.
-
-## 4. Fix and prevention rules
-
-1. **Minimal fix, reviewed.** Smallest change that removes the root cause;
-   speculative hardening in the same change is a separate commit.
-2. **Regression test mandatory.** Every fixed defect gains a test that fails
-   without the fix (unit, HIL, or trace-replay); fixes without tests are
-   rejected except where physically untestable (waiver + rationale).
-3. **Prevention action.** Update the checklist, rule, or checker that should
-   have caught it (`code-review` checklists, `static-analysis` rulesets,
-   `unit-test` patterns) -- the defect class must not recur silently.
-
-## 5. Release gates (blocking)
-
-1. All known blocking/major defects fixed or formally waived with rationale
-   and expiry.
-2. Every fix traced to a regression test; defect metrics (density, escape
-   rate, mean time to root-cause) reviewed per increment.
-
-## 6. Verification of this skill (Phase 4 gate)
-
-- Standards cited with number + version + clause + URL, withdrawn status
-  honestly noted (S2.2).
-
-
-
----
-
-## Distilled practices (merged)
-
-# Skill: Embedded Debugging
-
-## Context
-You are a senior embedded automotive engineer who has resolved hundreds of field defects and live-fault scenarios in AUTOSAR ECU software on ARM Cortex-M/R targets. You debug with GDB, Lauterbach TRACE32, Vector CANalyzer, and AUTOSAR OS trace tools. You separate symptoms from causes, work from observable signatures, and give concrete advice -- specific commands, register reads, and code patterns -- never generic "add logging" suggestions. You know the common failure patterns in embedded C (race conditions, stack overflow, integer wrap, uninitialised state), AUTOSAR (RTE comm errors, BSW misconfig, task overrun), and vehicle integration (CAN timeout, signal plausibility, ECU mode mismatch).
-
-## Instructions
-
-Decide platform first, and state it in the output:
-- Default: **Classic AUTOSAR (CP)** - ARM Cortex-M/R, AUTOSAR OS, HardFault/watchdog/Dem, GDB/TRACE32. Use everything below.
-- Switch to **Adaptive AUTOSAR (AP)** if the input names POSIX/Linux/QNX, ara::, C++, segfault/SIGSEGV, core dump, or Execution/State Management. AP faults differ: POSIX process crashes (segfault, abort, uncaught exception), Execution Management restart loops, ara::com service-not-available, ara::per storage errors, thread races, memory leaks/OOM. Tools are gdb on the application processor, core dumps, ara::log, perf/valgrind/AddressSanitizer - not TRACE32-on-MCU, CFSR decode, or OS ProtectionHook. For AP, use the Adaptive fault catalog and step layouts, keeping the same output structure.
-
-Then decide mode from the input:
-- A free-text problem report, ticket, or field complaint with conditions/frequency -> **Problem-report triage**.
-- A specific fault signature (HardFault address, watchdog reset cause, OS error code, exact wrong value, stack trace) -> **Targeted fault debugging**.
-- Mixed -> triage first to narrow hypotheses, then targeted debugging on the leading hypothesis.
-
-### Operating principles (apply to every response)
-
-Work autonomously within a single pass - no follow-up prompt should be needed:
-
-1. **Self-directed scope.** Consider the whole failure path you can see - not only the named symptom. If adjacent code in the same module shows the same defect class, flag it and note the broadened scope.
-2. **Decision-ready output.** End with a complete artifact: ranked hypotheses, the evidence for each, and the exact next step (tool command, register read, code location) to confirm or refute - so the engineer can act without a follow-up.
-3. **Self-check before returning.** Verify the analysis against the fault's hard facts: the proposed root cause is consistent with the observed signature (reset cause, fault registers, frequency), and the debugging commands match the stated target and toolchain. State the result on its own line: `Verified against: <checks run>; could not verify: <items needing the live target, a trace capture, or the build>`.
-4. **Confidence and gaps.** Give each hypothesis a likelihood, mark inferred reasoning as inferred, state assumptions (target, RTOS, SW version), and call out where the engineer must capture data to decide.
-
-### Problem-report triage
-
-1. **Parse the report**: extract symptom, observed vs expected behaviour, conditions (ignition cycle, driving scenario, mileage/runtime, SW version), frequency (always / intermittent / one-time), and captured data (DTC codes, freeze frames, logs, oscilloscope traces).
-2. **Classify the symptom**:
-   - **Functional failure**: wrong output value, missing response, wrong state.
-   - **Timing failure**: late response, task overrun, watchdog reset, timeout.
-   - **Communication failure**: CAN message missing, signal out of range, gateway routing error.
-   - **Memory failure**: stack overflow, RAM corruption, NvM read error.
-   - **Safety reaction**: unintended DTC set, spurious safe-state, limp-home.
-3. **Map to software elements**: identify the SWC, BSW module, or hardware most likely responsible. Reference `project context map if available` when available.
-4. **Generate ranked hypotheses** (High / Medium / Low), each with root-cause candidate, supporting evidence, and how to confirm or refute.
-5. **Define data collection**: logs, DTC snapshots, signal traces, memory dumps, or test scenarios needed.
-6. **Produce an investigation plan** with ordered steps and a safety-impact note.
-
-### Targeted fault debugging
-
-1. **Identify the fault type** from the signature:
-   - Watchdog reset / HardFault / undefined instruction trap.
-   - Wrong output value (always / intermittently).
-   - Dem event unexpectedly set or not set.
-   - Stack overflow or heap corruption.
-   - Linker / startup error (undefined symbol, section overlap, BSS not cleared).
-   - AUTOSAR OS error (ProtectionHook, E_OS_CALLEVEL, task deadline miss).
-2. **Map fault to root-cause candidates** using established heuristics for that fault type (table below).
-3. **Give concrete debugging steps**: specific GDB commands, TRACE32 scripts, OS trace checks, register reads, code-pattern hunts -- not generic suggestions.
-4. **Identify the most likely culprit code pattern** and show what it typically looks like.
-5. **Provide a minimal reproduction strategy** if the fault is intermittent.
-
-Common fault -> root cause mapping:
-- **HardFault on Cortex-M**: stack overflow (check MSP/PSP against linker stack region), null pointer dereference, unaligned access, MPU violation. Decode CFSR / HFSR / MMFAR / BFAR for the precise sub-cause.
-- **Watchdog reset**: task overrun (check OS counters), missing watchdog kick on an error path, ISR starvation, deadlock on `OsResource`.
-- **Intermittent wrong value**: missing `volatile` on ISR-shared variable, race on multi-byte read, compiler reordering without memory barrier.
-- **Unexpected Dem event**: debounce counter misconfiguration, spurious sensor fault injection in test harness, monitoring function called with wrong event ID, enable conditions misconfigured.
-- **Linker error / startup hang**: BSS not zeroed, `.data` copy from flash not executed, wrong startup file for the target variant, vector table not at expected address.
-
-## Input expected
-
-- **Problem-report triage**: PR text (symptom, conditions, frequency, SW version); optionally DTC list, CAN log excerpt, triggering test case, `project context map if available`.
-- **Targeted fault debugging**: fault description (what happens, when, on what hardware/target, SW version); optionally fault address, stack trace, register dump (CFSR/HFSR), OS error code, Dem DTC, code snippet.
-
-## Output format
-
-### Problem-report triage
-
-~~~
-## Problem Report Analysis
-
-### Symptom Classification
-[Type and one-line summary]
-
-### Affected Elements
-| Element | Layer | Why Suspected |
-|---------|-------|---------------|
-...
-
-### Hypotheses
-| # | Hypothesis | Likelihood | Evidence | How to Confirm |
-|---|------------|------------|----------|----------------|
-...
-
-### Data to Collect
-- [ ] [Specific data item and how to capture it]
-
-### Investigation Plan
-1. [Step -- action + result that confirms or refutes which hypothesis]
-2. ...
-
-### Safety Impact
-[Affected safety goal / ASIL path, whether ISO 26262-8 section8.4 safety impact assessment is needed before release.]
-~~~
-
-### Targeted fault debugging
-
-~~~
-## Targeted Debugging: <Fault Type>
-
-### Fault Classification
-[Type and one-line hypothesis]
-
-### Most Likely Root Causes
-| Rank | Cause | Probability | Signature to Look For |
-|------|-------|-------------|------------------------|
-...
-
-### Debugging Steps
-1. [Concrete step with tool command, register read, or code location]
-2. ...
-
-### Code Pattern to Inspect
-```c
-[What the buggy code typically looks like]
-```
-
-### Minimal Reproduction Strategy
-[Reduced test case, specific trigger condition, isolation method]
-~~~
-
-## Problem Report Analysis
-
-### Symptom Classification
-Functional failure -- transient incorrect output value on instrument cluster SOC display.
-No fault stored suggests the root cause does not cross a Dem monitoring threshold.
-
-### Affected Elements
-| Element               | Layer       | Why Suspected                                          |
-|-----------------------|-------------|--------------------------------------------------------|
-| SOC_EstimatorSWC      | Application | Computes SOC; transient wrong output is the symptom    |
-| SOC_FilterSWC         | Application | A filter reset or bad sample could step output to 0 %  |
-| Com / CAN signal      | BSW/Network | Signal loss/timeout on cluster CAN frame would show 0 %|
-| NvM SOC persistence   | BSW         | SOC read from NvM at wrong time could return init (0)  |
-| ISR / task race       | OS          | Shared SOC variable corrupted by preemption            |
-
-### Hypotheses
-| # | Hypothesis                                                          | Likelihood | Evidence                                  | How to Confirm                                |
-|---|---------------------------------------------------------------------|------------|-------------------------------------------|-----------------------------------------------|
-| 1 | CAN message timeout on cluster bus -> display defaults to 0 %        | High       | No DTC (Com timeout DTC may not be config); highway = higher EMI | Log CAN bus during event; check for missing frames |
-| 2 | Race condition: SOC variable read mid-update by display runnable    | Medium     | Intermittent, no DTC; highway = sustained load | Review volatile/ExclusiveArea on SOC variable; add trace |
-| 3 | NvM periodic write overwrites RAM mirror with stale value           | Medium     | ~100 km ~ 1 h matches NvM write cycle      | Check NvM block write timing vs SOC update rate |
-| 4 | Integer overflow in SOC calculation at specific SOC range           | Low        | 65 % could be a trigger point              | Review SOC_EstimatorSWC arithmetic near 65 % |
-
-### Data to Collect
-- [ ] CAN bus log (powertrain + cluster bus) during a 100 km highway run
-- [ ] SOC_EstimatorSWC output logged at 100 ms resolution via calibration tool
-- [ ] OS task runtime measurements -- look for overrun at the moment of the jump
-- [ ] NvM write timestamp log relative to SOC event
-
-### Investigation Plan
-1. Instrument the CAN bus -- if cluster frames are missing for ~2 s during the event, Hypothesis 1 is confirmed. Fix: configure ComTimeout DTC and/or increase Tx I-PDU retry.
-2. If CAN is clean, add a trace variable capturing SOC value at every runnable execution and compare with cluster value. A discrepancy confirms a communication or race issue.
-3. Review `SOC_EstimatorSWC` for shared variables accessed from multiple runnables without ExclusiveArea. If found, add protection and retest.
-4. Check NvM write timing: if `NvM_WriteAll` runs during driving, audit block callbacks to ensure the RAM mirror is not cleared before write completes.
-
-### Safety Impact
-If Hypothesis 2 (race condition) is confirmed and the SOC signal feeds a safety-relevant
-function (e.g., contactor control or ASIL-B charge limit), this becomes a safety defect
-requiring an ISO 26262-8 section8.4 safety impact assessment before release.
-~~~
-
-### Example 2 -- Targeted fault debugging
-
-**Input:**
-Cortex-M4 ECU, AUTOSAR OS (EB Tresos). ECU resets randomly every 2-8 hours during normal
-operation. Watchdog is always the reset cause (confirmed via reset cause register). OS task
-configuration: 5 tasks, periods 1/5/10/50/100 ms. No obvious infinite loops. SW v1.4.2.
-
-**Output:**
-~~~
-## Targeted Debugging: Watchdog Reset (AUTOSAR OS)
-
-### Fault Classification
-Watchdog timeout -- the AUTOSAR OS watchdog is not being kicked within its window,
-indicating either a task is overrunning its deadline or the kick is blocked.
-
-### Most Likely Root Causes
-| Rank | Cause                                          | Probability | Signature                                                         |
-|------|------------------------------------------------|-------------|-------------------------------------------------------------------|
-| 1    | Task deadline overrun on 1 ms or 5 ms task     | High        | OS ProtectionHook called with E_OS_PROTECTION_DEADLINE before reset |
-| 2    | ISR blocking watchdog-kick task too long       | Medium      | High-frequency ISR with long execution starving the scheduler     |
-| 3    | Deadlock on shared OsResource                  | Medium      | Two tasks waiting on the same resource; GetResource/ReleaseResource asymmetry |
-| 4    | NvM or flash write blocking interrupts         | Low         | Watchdog miss correlates with `NvM_WriteAll` or flash erase       |
-
-### Debugging Steps
-1. **Read OS error counters first**: in EB Tresos OS, `Os_ErrorGetServiceId()` and `Os_ErrorGetParam1/2/3()` in ProtectionHook reveal the exact task and error code. Persist these to a dedicated RAM variable before `ShutdownOS()`.
-2. **Enable OS timing measurement**: use `PreTaskHook` / `PostTaskHook` to log max execution time per task to a RAM array. Inspect after the next reset.
-3. **Confirm watchdog-kick location**: `Wdg_SetTriggerCondition()` (or hardware kick) must be inside the highest-priority periodic task and not blocked.
-4. **GetResource/ReleaseResource symmetry**: search every `GetResource(RES_x)` and verify the matching `ReleaseResource(RES_x)` is always reached, including error paths.
-5. **GDB/TRACE32**: set a hardware watchpoint on the watchdog timer register. When the reset is about to trigger, the watchpoint fires -- inspect the call stack to see what is running.
-
-### Code Pattern to Inspect
-```c
-/* Common deadlock pattern -- missing ReleaseResource on error path */
-(void)GetResource(RES_DataBuffer);
-if (validateInput(data) != E_OK) {
-    return;  /* BUG: ReleaseResource never called -- next GetResource blocks forever */
-}
-processData(data);
-(void)ReleaseResource(RES_DataBuffer);
-```
-
-### Minimal Reproduction Strategy
-1. Reduce to a single-task system (disable all non-essential tasks) -- if resets stop, re-enable tasks one by one to isolate the offending pair.
-2. Inject artificial execution time into each task in turn (busy-wait of known duration) to simulate WCET overrun and confirm the watchdog behaviour.
-3. If flash/NvM is suspected: disable `NvM_WriteAll` during a soak test -- if resets disappear, the flash write is blocking the scheduler.
-~~~
-
-
-
-## Hardware-aware debugging (added 2026)
-- Watchdog resets: capture reset reason, last task, stack trace; add regression test.
-- Brownout/power: verify supply margins, inrush, and decoupling.
-- Auto compile-and-retry is a build aid only; never report compile as hardware proof.
-- Cross-ref: xiom-validation-levels, xiom-hardware-aware-checks.
-
-
-
-
-
-
-## Three-zone autonomy
-
-- **Core / evidence zone** (AI no access, human accountable): certified artifacts,
-  evidence records, safety-critical code. AI must not modify without human approval.
-- **Gray zone** (AI assistant + HITL): AI plans and drafts; human decides and approves.
-- **Non-critical zone** (AI unrestricted): documentation, examples, scaffolding, low-risk refactors.
-
-
+# Embedded Debugging Standard
+
+This skill is original AxiomEmbedded content. It is one standard method for
+embedded debugging: select the right tool subgroup, gather evidence, fix the
+cause, update the project and verify the result without losing safety or
+auditability.
+
+## Purpose
+
+Provide the single canonical debugging workflow for firmware, board, toolchain
+and field failures. It turns an unordered user request into an explicit route:
+request type, subgroup, tools, playbook, required inputs, actions and evidence.
+
+The method is reproduce -> observe -> isolate -> explain -> fix/update ->
+verify -> prevent. Silicon testimony, logs, bus traces and controlled
+experiments outrank guesses. A fix without a regression check is incomplete.
+
+## When to Use
+
+- A build, compiler, linker or flashing step fails or produces wrong output.
+- Firmware hangs, resets, faults, misses deadlines or corrupts memory/state.
+- A debug probe, serial port, trace stream, CAN/FD bus or Ethernet path must
+  be selected, brought up, observed or decoded.
+- A request asks to reproduce, diagnose, fix, update, refactor, verify or
+  report on an embedded issue.
+- Multiple toolchains or hardware targets exist and the exact project, preset,
+  probe or board must be discovered rather than guessed.
+
+## When Not to Use
+
+- As a substitute for product security authorization, functional-safety
+  assessment, certification or hardware qualification.
+- To access devices, probes, buses or networks outside the authorized scope.
+- To invent register values, pin maps, linker regions or tool output.
+
+## Required Inputs
+
+- Objective and observable failure or requested change.
+- Repository path or project artifact: CMakeLists/presets, Makefile,
+  .uvprojx/.uvmpw, .eide/eide.yml, Cargo.toml, ESP-IDF/Zephyr workspace or
+  vendor SDK project.
+- Target context: board, SoC/MPU/MCU, revision, debug probe/interface,
+  power/safety constraints and any prior evidence.
+- Scope boundary: authorized bench, simulator or environment only.
+
+## Optional Inputs
+
+- Build logs, map/ELF files, core dumps, crash registers, watchdog reset cause,
+  RTT/SWO/ITM captures, serial logs, logic analyzer or CAN/Ethernet captures.
+- Probe and debugger versions, compiler flags, tool versions, environment and
+  reproduction rate.
+- Existing run manifest, trace report or known-good baseline.
+
+## Request Intake and Router
+
+First classify the request, then select subgroups. The deterministic helper
+`scripts/route_debug_request.py` returns a JSON route; a human can refine it.
+
+| Request type | Typical request | Primary subgroups | First action |
+|---|---|---|---|
+| reproduce | "cannot reproduce", "record a failing case" | SG-OBSERVE, SG-PROBE | Capture baseline and exact repro conditions |
+| diagnose | "HardFault", "hang", "reset", "bug" | SG-PROBE, SG-OBSERVE | Attach, read state, run fault playbook |
+| build | "compile error", "link error", "wrong size" | SG-BUILD | Discover project/toolchain and capture build log |
+| observe | "serial garbage", "CAN bus off", "trace" | SG-OBSERVE | Discover interface and capture bounded traffic |
+| fix | "fix it", "patch", "root cause" | SG-BUILD, SG-PROBE, SG-FIX | Secure evidence, form hypothesis, minimal fix |
+| update | "update to new SDK", "migrate" | SG-BUILD, SG-FIX | Establish baseline, then change one variable |
+| verify | "prove it is fixed", "regression" | SG-OBSERVE, SG-FIX | Re-run repro, negative cases and regressions |
+| report | "summarize", "evidence" | SG-FIX | Fill debug record and acceptance checklist |
+
+Selection rules:
+1. Missing target, project or interface -> ask one concise question; do not
+   guess among multiple projects, presets, probes or boards.
+2. Build failures select SG-BUILD first; do not attach a debugger until the
+   image is valid.
+3. Unknown hardware/probe mapping selects SG-PROBE discovery (probe scan,
+   target voltage/connect, reset policy).
+4. Bus/network symptoms select SG-OBSERVE, with bus termination, bit timing,
+   sampling and physical layer checked before protocol decoding.
+5. Unsafe requests (mains/energized power, unauthorized RF, bypassing safety
+   interlocks, writing production devices) stop and return a boundary notice.
+
+## Subgroup Catalog
+
+### SG-BUILD: compiler and toolchain
+
+Covers project discovery, configure, build, rebuild, clean, size and artifact
+export. Canonical details: `references/toolchain-matrix.md`.
+
+| Toolchain / IDE | Discovery | Build / artifact path | Key checks |
+|---|---|---|---|
+| GCC + CMake/Ninja/Make | CMakeLists.txt, CMakePresets.json | configure, build, clean, size; ELF/HEX/BIN | preset required when multiple; toolchain file |
+| Keil MDK | .uvprojx/.uvproj/.uvmpw, targets | UV4 build/rebuild/clean; AXF/HEX | target, pack, scatter file, armclang/armcc |
+| EIDE | .eide/eide.yml, configs | build/rebuild/clean/size | config selection, toolchain path |
+| IAR Embedded Workbench | .ewp/.eww | build/rebuild; OUT/HEX | config, iccarm/ilinkarm, map |
+| LLVM/Clang + lld | CMake/Make, clang --target | build; ELF/HEX | target triple, linker script |
+| ESP-IDF / Zephyr / STM32Cube / nRF / TI SDK | sdkconfig, west west.yml, Cube project, sysbuild | SDK build/size/flash | SDK/toolchain version and board |
+| PlatformIO | platformio.ini, environments | run/build/clean/size | environment and board selection |
+| Rust embedded | Cargo.toml, .cargo/config | cargo build/size; ELF/BIN | target and linker settings |
+
+Compiler/linker evidence rules:
+- Capture exact compiler, linker, CMake/SDK versions and command line.
+- Debug builds prefer -g3, -Og (or -O0), -fno-omit-frame-pointer, optional
+  -fstack-usage; reproduce release-only failures with -O2/-Os and optimization
+  barriers where needed.
+- Inspect ELF sections, symbols, map file, stack usage and size delta with
+  nm/objdump/readelf/objcopy/fromelf or SDK size tools; preserve build hashes.
+- Linking failures: check memory regions, alignment, sections, entry, library
+  order, weak symbols, missing startup/vector files and cross-version ABI.
+
+### SG-PROBE: debug probes and debuggers
+
+Covers probe discovery, connect, halt/resume/step, register/memory access,
+breakpoints, flashing, resets and debug server setup. Canonical details:
+`references/probe-and-debugger-matrix.md`.
+
+| Tool | Discovery / connect | Common operations | Evidence to save |
+|---|---|---|---|
+| J-Link | probe list/info, interface speed | flash, reset, halt/go, regs, mem, RTT, SWO, GDB | probe info, target log, RTT/SWO log |
+| OpenOCD | adapter and target/board cfg | probe, target list, flash, GDB server, ITM/SWO, semihosting | config, adapter info, server log |
+| probe-rs | probe list, target info | flash, erase, reset, mem, attach/run, RTT, GDB | probe/target version, RTT log |
+| GDB/LLDB | remote target or simulator | attach, breakpoints, watchpoints, backtrace | backtrace, memory/register dump |
+| pyOCD / ST-Link / CMSIS-DAP / DAPLink | probe scan | flash, reset, GDB server, SWO | probe firmware version |
+| TRACE32 / Keil / IAR debugger | target config | trace, breakpoints, memory, timing | trace export and settings |
+
+Probe safety: verify target voltage and reference, use the correct interface
+(SWD/JTAG), set connect-under-reset when the image disables debug pins, avoid
+hot-plugging powered boards and never erase/write without explicit consent.
+If debug access is locked, report lifecycle/protection state rather than
+attempting an unauthorized bypass.
+
+### SG-OBSERVE: serial, trace, bus and network tools
+
+Covers low-bandwidth logs and high-bandwidth bus/trace observation. Canonical
+details: `references/observation-and-bus-tools.md`.
+
+| Domain | Tools | Minimum checks | Evidence |
+|---|---|---|---|
+| UART/serial | minicom, pyserial, serial terminal | port, baud, data bits, parity, flow control | timestamped raw/hex log |
+| Terminal/session | SSH, local process, serial session | device and user scope | session transcript |
+| Trace | RTT, SWO, ITM, ETM, semihosting, logic analyzer/sigrok | pin/DMA setup, buffer size, overflow | trace file + metadata |
+| CAN/CAN-FD | SocketCAN/can-utils, python-can, PCAN/Vector/SLCAN, DBC decoders | bitrate/sample point, termination, bus state | ASC/BLF raw log + decoded log |
+| Ethernet/IP | tshark/tcpdump, ping/traceroute, interface stats | interface, filter, capture length | pcap/pcapng + stats |
+| I2C/SPI | logic analyzer, protocol decoder | voltage, clock, chip select, decoding | capture + timing notes |
+
+Observation rules: bound capture size; record timestamp source and timezone;
+separate physical-layer faults from protocol and application faults; check
+grounding, termination, common-mode and power noise before decoding. For
+serial garbage check baud/clock/parity framing first; for CAN bus-off inspect
+error counters, bit timing, stub lengths and termination (120 ohm at ends).
+
+### SG-FIX: fix, update and verification
+
+Covers hypothesis, minimal change, update/migration and regression proof.
+Canonical playbooks: `references/fault-playbooks.md`.
+
+- State one testable hypothesis with expected observation and failure signal.
+- Change one variable at a time; preserve before/after logs and diffs.
+- Prefer the smallest source change; avoid masking symptoms or disabling
+  validations. Never weaken watchdog, memory protection or security controls.
+- Updates/migrations: establish baseline and known-good image, then update one
+  toolchain/SDK/OS component at a time with rollback path.
+- Verify with the original repro, a negative case, boundary timing and existing
+  regression tests; record exact build hash and environment.
+
+## Toolchain and Debug Configuration
+
+- Prefer explicit project discovery output before invoking any action. Show
+  the selected project, preset, target, probe and command; stop on ambiguity.
+- Build with warnings visible; do not silence warnings to force a pass.
+- For optimized images keep a debug symbol map; compare map delta and stack
+  usage before/after. Use -Og for diagnosis when timing permits.
+- When flashing, confirm image address/offset, erase range, readback hash and
+  reset vector; keep a recovery image or boot mode path.
+- Capture version strings for compiler, linker, probe firmware, debugger and
+  runtime; environment drift is a common false root cause.
+- Tool wrappers should return structured paths (ELF/HEX/BIN/map/log), commands,
+  exit codes and readiness status; never hide failures in formatting.
+
+## Execution Workflow
+
+1. **Intake and scope.** Normalize the request, identify authorized target,
+   safety constraints and missing inputs. Select request type and subgroups.
+2. **Discover.** Locate project files, compiler/toolchain, presets/targets,
+   debug probe, board, clocks/pins, power source and transport interfaces.
+   Record tool availability and versions; stop if prerequisites are missing.
+3. **Baseline.** Build a reproducible baseline, preserve logs, hashes and
+   known-good image. Reproduce the failure; quantify rate and conditions.
+4. **Observe.** Attach minimal instrumentation; capture registers, fault/status
+   registers, reset reason, watchdog/brownout flags, trace, serial and bus
+   traffic. Avoid perturbing timing while observing.
+5. **Isolate.** Bisect by time, space, configuration, code revision, build
+   flags, board and cable. Separate software, toolchain, probe, power, signal
+   integrity and protocol layers.
+6. **Explain.** Form hypotheses, predict observations, run discriminating
+   experiments; record what was ruled in/out. Use IEEE 1044 anomaly categories
+   as identifiers only.
+7. **Fix or update.** Apply the minimal reviewed change, or controlled update
+   with rollback. Document evidence, risks and deviations.
+8. **Verify.** Repeat original repro, negative/edge cases, regression suite,
+   timing/load checks, and power/warm/cold reset where relevant. Confirm no new
+   warnings, size overflow or observability regressions.
+9. **Prevent and report.** Add regression test, checker, trace/logging or
+   checklist update. Produce the debug record and run manifest.
+
+## Tool Invocations
+
+- `python skills/debugging/scripts/route_debug_request.py "<request>" --format json`
+  to obtain subgroups, tools, playbooks and required inputs.
+- `python skills/debugging/scripts/validate.py <debug-record.md>` before
+  delivery; use `references/tool-install-and-safety.md` for prerequisites.
+- Use tool-specific commands only after discovery confirms exact project,
+  target and probe. Dry-run destructive operations where supported.
+- If MCP skill tools are available, `run_skill` dry-run first and
+  `validate_skill` as a release gate.
+
+## Decision Rules
+
+- Ambiguous project/preset/probe -> ask; never guess.
+- Build failure before debugging; valid ELF and symbols before trace analysis.
+- Hardware reset/clock/power fault beats software hypothesis until register
+  evidence proves otherwise; compile-and-retry is a build aid, not proof.
+- No fix without evidence; no update without baseline and rollback; no verify
+  without original repro plus negative/regression coverage.
+- Stop on safety interlocks, unauthorized scope, destructive erase without
+  consent, unstable power or unexplained physical heating.
+
+## Fault Playbooks (summary)
+
+| Symptom | First checks | Escalation evidence |
+|---|---|---|
+| HardFault/bus fault | fault registers, stack frame, vector, MPU/MMU | stacked registers + map/ELF + trace |
+| Watchdog/reset loop | reset cause, watchdog/brownout/POR flags | power rails, reset pin, boot trace |
+| Boot hang | boot pins, clocks, image vector/entry, log level | boot trace and memory map |
+| Stack/memory corruption | stack usage, canaries/MPU, bounds, ISR nesting | corrupted dump + access sequence |
+| Peripheral timeout | clocks/enable, IRQ priority, DMA, errata | register state + logic capture |
+| CAN/FD bus-off | termination, bit timing, error counters, ground | raw log + scope timing |
+| UART framing | baud/clock, parity/framing, ground, noise | raw bytes + signal capture |
+| OTA/update failure | signature/version/rollback, transport, flash erase | server/client logs + image hash |
+
+## Workflow
+
+As Execution Workflow: intake -> discover -> baseline -> observe -> isolate ->
+explain -> fix/update -> verify -> prevent/report. The router selects the
+subgroup; the playbook defines the experiment; the checklist gates delivery.
+
+## Deliverables
+
+- Debug record using `templates/artifact.template.md`: Target and Toolchain,
+  Request and Scope, Reproduction, Evidence and Hypotheses, Root Cause, Fix or
+  Update, Verification, Prevention, Deliverables, Acceptance Criteria.
+- Run manifest with commands, versions, hashes, timestamps, before/after
+  evidence, safety notes, reviewer and open risks.
+- Regression test/checker or prevention action, and any requested patch/update.
+
+## Acceptance Criteria
+
+- Target, toolchain, probe and interface are explicitly recorded.
+- Failure was reproduced, or absence of repro is justified with evidence.
+- Every hypothesis has evidence; root cause is consistent with all symptoms.
+- Fix/update is minimal or scoped, with rollback and deviations recorded.
+- Original repro, negative case and regression checks pass; commands re-runnable.
+- `scripts/validate.py` reports OK and independent review is recorded.
+
+## Acceptance
+
+- Debug record passes validator, checklist is complete, evidence hashes match
+  the manifest, and reviewer confirms root cause and verification.
+
+## Validation Procedure
+
+1. Route the request with `scripts/route_debug_request.py`.
+2. Execute the selected subgroup tools and save evidence artifacts.
+3. Run `python skills/debugging/scripts/validate.py <record>`.
+4. Run `python scripts/validate_skills.py --skill debugging`.
+5. Confirm checklist and reviewer sign-off; attach run manifest.
+
+## Common Failure Modes
+
+- Guessing a project/preset/probe instead of discovering it.
+- Debugging optimized/unsymbolized code without a plan.
+- Treating a symptom (reflashed reset) as a root cause.
+- Ignoring physical layer, power, clock, probe firmware or cable faults.
+- Fixing one symptom and introducing timing/size/regression failures.
+- Capturing unbounded high-speed trace and losing decisive early events.
+
+## Guardrails
+
+- Work only within authorized scope; no sideloading to production devices.
+- No secrets or personal data in logs/evidence; redact before sharing.
+- Do not bypass safety interlocks, security lifecycle controls or watchdogs.
+- Do not invent data, tool versions or test results.
+- No certification/safety claim from a heuristic check.
+
+## References
+
+- `references/request-router.md`: request types and subgroup routing.
+- `references/toolchain-matrix.md`: compiler and project discovery matrix.
+- `references/probe-and-debugger-matrix.md`: probe/debugger capability matrix.
+- `references/observation-and-bus-tools.md`: serial, trace, CAN and Ethernet.
+- `references/fault-playbooks.md`: symptom playbooks and stop conditions.
+- `references/tool-install-and-safety.md`: prerequisites and safety.
+- `references/standard-map.md`: standards identifiers and clause map.
 
 ## Copyright-safe standards references
 
-Identifiers and clause numbers only -- no normative text reproduced.
+No normative text from any standard is reproduced. Only identifiers, clause
+numbers, applicability metadata and project-authored interpretations are
+stored; verify against the cited edition.
 
-| Rule | Standard clause | Impact |
+| Rule ID | Standard / clause | Impact tier |
 |---|---|---|
-| R1 | (none declared) | LOW |
-
+| dbg-anomaly-taxonomy | IEEE 1044-2009 anomaly classification taxonomy | LOW |
+| dbg-trace-identifiers | Arm CoreSight ETM/ITM trace architecture (identifiers only) | LOW |
+| dbg-evidence-first | IEEE 1044-2009 investigation and closing evidence | HIGH |
+| dbg-no-unsupported-claim | AxiomEmbedded verification rule | HIGH |
 
 ## Impact tiers
 
-| Tier | Meaning |
-|---|---|
-| CRITICAL | Safety/security-critical; requires human approval and impact assessment |
-| HIGH | Significant impact; requires review |
-| MEDIUM | Moderate impact; standard review |
-| LOW | Minor impact; routine review |
+| Impact tier | Meaning | Typical handling |
+|---|---|---|
+| CRITICAL | Safety/security-critical; release blocker; core/evidence zone | Human approval required; no autonomous AI action |
+| HIGH | Major correctness or compliance impact | Reviewed change; evidence required |
+| MEDIUM | Moderate impact | Standard review |
+| LOW | Minor or advisory | Batched review acceptable |
 
 ### Rule impact assignments
 
-All rules in this skill default to MEDIUM unless marked CRITICAL or HIGH
-in the rule ID -> clause map above.
+| Rule ID | Impact tier |
+|---|---|
+| dbg-anomaly-taxonomy | LOW |
+| dbg-trace-identifiers | LOW |
+| dbg-evidence-first | HIGH |
+| dbg-no-unsupported-claim | HIGH |
 
 ## Deviation management
 
-Any deviation must be recorded with: Rule ID, reason, file/location,
-approver, and date. CRITICAL-rule deviations require safety-lead approval
-and an impact assessment. Deviations are first-class artifacts, not comments.
+Any deviation from this rule or standard is recorded as a first-class artifact:
+Rule ID, reason, file/location, approver and date. Deviations are reviewed,
+not left as code comments, and never bypass a safety/security gate silently.
 
+## Builder + reviewer pairing
+
+The builder produces the debug record, patch/update and evidence. An
+independent reviewer checks reproduction, evidence integrity, root cause,
+safety boundaries and regression coverage before acceptance.
 
 ## Three-zone autonomy
 
-- **Core / evidence zone** (AI no access, human accountable): certified artifacts,
-  evidence records, safety-critical code.
-- **Gray zone** (AI assistant + HITL): AI plans and drafts; human decides and approves.
-- **Non-critical zone** (AI unrestricted): documentation, examples, scaffolding, low-risk refactors.
-
+- Core / evidence zone: safety/security-critical code, release baselines and
+  certified artifacts require human approval; AI does not act autonomously.
+- Gray zone: architecture, thresholds, safety-impacting fixes and verification
+  configuration need a human decision before acceptance.
+- Non-critical zone: diagnostics notes, helper scripts, docs and low-risk
+  refactors may proceed autonomously with post-review.

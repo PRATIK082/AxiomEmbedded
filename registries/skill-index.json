@@ -131,7 +131,7 @@
       ]
     },
     "debugging": {
-      "description": "Reproduce-isolate-root-cause method with silicon testimony and mandatory regression tests. Use when hunting field or lab failures.\n",
+      "description": "Complete embedded debugging standard covering reproducible diagnosis, toolchain and compiler selection, debug probes, serial/trace/bus/network observation, evidence-led fixes, updates and regression verification. Use when diagnosing, building, flashing, observing, fixing or verifying embedded hardwa",
       "domains": [
         "all"
       ],
@@ -2584,12 +2584,12 @@
       ]
     },
     "axiom-debugging-wizard": {
-      "description": "Debugging Wizard workflow for all. Use when debugging wizard tasks arise in all projects.\n",
+      "description": "Entry workflow that routes embedded debugging requests to the canonical debugging standard, selects compiler/toolchain, probe/debugger, observation/bus and fix/verify subgroups, and plans evidence-led execution. Use when a request asks to reproduce, build, flash, observe, diagnose, fix, update or ve",
       "domains": [
         "all"
       ],
       "platforms": [
-        "mcu"
+        "all"
       ]
     },
     "axiom-legacy-modernizer": {
@@ -3379,6 +3379,7 @@
       "automotive-cybersecurity",
       "automotive-spice",
       "automotive-vcycle",
+      "axiom-debugging-wizard",
       "axiom-mil-sil-hil-testing",
       "axiom-misra-c-cpp-review",
       "build-system",
@@ -3527,7 +3528,6 @@
       "axiom-cto-advisor",
       "axiom-data-pipeline",
       "axiom-database-optimization",
-      "axiom-debugging-wizard",
       "axiom-declaration-of-conformity",
       "axiom-declaration-of-conformity-review",
       "axiom-deployment-readiness",

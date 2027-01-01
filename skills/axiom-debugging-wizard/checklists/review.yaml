@@ -1,5 +1,17 @@
 gates:
   - id: scope
-    text: Scope recorded
+    text: Authorized target, scope and safety constraints are recorded; boundary requests were refused.
+  - id: intake
+    text: Request was normalized and missing project, target or tool context was requested or discovered.
+  - id: subgroups
+    text: Subgroups, canonical references and tool discovery status are explicit without guessing.
+  - id: evidence
+    text: Evidence plan, baseline, hypotheses and stop conditions are recorded before changes.
+  - id: fix
+    text: Fix or update is minimal or scoped with rollback path and safety review where needed.
+  - id: verification
+    text: Original reproduction, negative cases, regression checks and canonical validator pass.
+  - id: review
+    text: Independent reviewer sign-off is recorded and secrets are redacted.
   - id: validate
-    text: Validation green
+    text: Wizard validation is green.
